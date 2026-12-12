@@ -1,0 +1,1335 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #080d18;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+}
+
+.header {
+    min-height: 75px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #0d1423;
+    border-bottom: 1px solid #1c2a40;
+}
+
+.logo {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #2589ff;
+}
+
+.navigation {
+    display: flex;
+    gap: 30px;
+}
+
+.navigation a {
+    color: #bdc9dc;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.navigation a:hover {
+    color: #2589ff;
+}
+
+.language-button {
+    background: #2589ff;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    padding: 10px 17px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.hero {
+    min-height: 480px;
+    padding: 110px 10%;
+
+    background:
+    linear-gradient(
+        90deg,
+        rgba(8, 13, 24, 0.95),
+        rgba(8, 13, 24, 0.35)
+    ),
+    url("images/gaming-pc.jpg");
+
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
+}
+
+.tag {
+    color: #3296ff;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 65px);
+    line-height: 1.12;
+    margin-bottom: 22px;
+}
+
+.hero-description {
+    max-width: 550px;
+    color: #aab8cd;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.main-button {
+    display: inline-block;
+    background: #2589ff;
+    color: white;
+    text-decoration: none;
+    padding: 14px 24px;
+    border-radius: 7px;
+    font-weight: bold;
+}
+
+.main-button:hover {
+    background: #0870e8;
+}
+
+.categories,
+.articles {
+    padding: 75px 8%;
+}
+
+.categories h2,
+.articles h2 {
+    font-size: 32px;
+    margin-bottom: 30px;
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.category-card {
+    background: #111c2e;
+    border: 1px solid #24344c;
+    padding: 25px;
+    border-radius: 12px;
+    transition: 0.2s;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+    border-color: #2589ff;
+}
+
+.category-icon {
+    font-size: 35px;
+    margin-bottom: 18px;
+}
+
+.category-card h3 {
+    margin-bottom: 10px;
+}
+
+.category-card p,
+.articles > p:last-child {
+    color: #9eacc1;
+    line-height: 1.6;
+}
+
+.articles {
+    background: #0d1423;
+}
+
+footer {
+    padding: 30px 8%;
+    display: flex;
+    justify-content: space-between;
+    color: #8290a5;
+    font-size: 13px;
+    border-top: 1px solid #1c2a40;
+}
+
+@media (max-width: 800px) {
+    .header {
+        padding: 20px 5%;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .navigation {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 18px;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero {
+        padding: 80px 7%;
+    }
+}
+
+@media (max-width: 480px) {
+    .category-grid {
+        grid-template-columns: 1fr;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+.article-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.article-card {
+    background: #111c2e;
+    border: 1px solid #24344c;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.25s;
+}
+
+.article-card:hover {
+    transform: translateY(-6px);
+    border-color: #2589ff;
+}
+
+.article-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    display: block;
+}
+
+.article-content {
+    padding: 22px;
+}
+
+.article-content span {
+    color: #3296ff;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.article-content h3 {
+    margin: 14px 0;
+    line-height: 1.4;
+}
+
+.article-content p {
+    color: #9eacc1;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.article-content a {
+    display: inline-block;
+    margin-top: 20px;
+    color: #3296ff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+@media (max-width: 800px) {
+    .article-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.back-link {
+    color: #3296ff;
+    text-decoration: none;
+    display: inline-block;
+    margin-bottom: 35px;
+}
+
+.review-heading {
+    margin-bottom: 30px;
+}
+
+.review-heading h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    line-height: 1.2;
+    margin: 15px 0;
+}
+
+.review-heading p {
+    color: #aab8cd;
+    line-height: 1.7;
+}
+
+.review-image {
+    width: 100%;
+    max-height: 480px;
+    object-fit: cover;
+    border-radius: 14px;
+    margin-bottom: 35px;
+}
+
+.review-content {
+    max-width: 850px;
+    margin: auto;
+}
+
+.review-content h2 {
+    margin: 35px 0 15px;
+    font-size: 25px;
+}
+
+.review-content h3 {
+    margin: 22px 0 10px;
+    color: #3296ff;
+}
+
+.review-content p {
+    color: #b5c2d5;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.spec-table {
+    background: #111c2e;
+    border: 1px solid #24344c;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.spec-table div {
+    display: flex;
+    justify-content: space-between;
+    padding: 17px 20px;
+    border-bottom: 1px solid #24344c;
+    gap: 15px;
+}
+
+.spec-table div:last-child {
+    border-bottom: none;
+}
+
+.spec-table span {
+    color: #aab8cd;
+}
+
+.spec-table strong {
+    color: #ffffff;
+    text-align: right;
+}
+
+.source-note {
+    background: #111c2e;
+    border-left: 3px solid #2589ff;
+    padding: 22px;
+    margin-top: 40px;
+    border-radius: 8px;
+}
+
+.source-note a {
+    color: #3296ff;
+}
+
+@media (max-width: 600px) {
+    .review-page {
+        padding: 30px 18px 55px;
+    }
+
+    .spec-table div {
+        padding: 14px;
+    }
+}
+.article-search {
+    max-width: 500px;
+    margin: 30px auto;
+}
+
+.article-search input {
+    width: 100%;
+    padding: 16px 20px;
+    background: #101c30;
+    color: white;
+    border: 1px solid #345477;
+    border-radius: 10px;
+    font-size: 16px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.article-search input:focus {
+    border-color: #3985ff;
+    box-shadow: 0 0 12px rgba(57, 133, 255, 0.2);
+}
+
+.article-search input::placeholder {
+    color: #8295b1;
+}
+
+.article-card.hidden {
+    display: none;
+}
+.article-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 25px auto 35px;
+}
+
+.filter-button {
+    padding: 11px 22px;
+    background: #101c30;
+    color: #c8d8f3;
+    border: 1px solid #345477;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.filter-button:hover {
+    border-color: #3985ff;
+    color: white;
+}
+
+.filter-button.active {
+    background: #2469d8;
+    border-color: #3985ff;
+    color: white;
+}
+
+.article-card.hidden {
+    display: none;
+}
+
+/* CIKKEK ELRENDEZÉSE */
+.articles {
+    padding: 70px 7%;
+}
+
+.article-search {
+    max-width: 600px;
+    margin: 30px auto;
+}
+
+.article-search input {
+    width: 100%;
+    padding: 17px 22px;
+    background: #101c30;
+    color: white;
+    border: 1px solid #345477;
+    border-radius: 12px;
+    font-size: 16px;
+    outline: none;
+    transition: 0.25s;
+}
+
+.article-search input:focus {
+    border-color: #3985ff;
+    box-shadow: 0 0 18px rgba(57,133,255,0.2);
+}
+
+.article-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 25px auto 30px;
+}
+
+.filter-button {
+    padding: 12px 24px;
+    background: #101c30;
+    color: #c8d8f3;
+    border: 1px solid #345477;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.25s;
+}
+
+.filter-button:hover {
+    background: #1b3455;
+    border-color: #3985ff;
+}
+
+.filter-button.active {
+    background: linear-gradient(135deg, #3985ff, #1760ce);
+    border-color: #3985ff;
+    color: white;
+}
+
+/* RENDEZÉS */
+.article-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    max-width: 1150px;
+    margin: 0 auto 25px;
+}
+
+.article-sort {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.article-sort label {
+    color: #c8d8f3;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.article-sort select {
+    padding: 12px 38px 12px 15px;
+    background: #101c30;
+    color: white;
+    border: 1px solid #345477;
+    border-radius: 9px;
+    font-size: 14px;
+    cursor: pointer;
+    outline: none;
+}
+
+.article-sort select:focus {
+    border-color: #3985ff;
+}
+
+/* CIKKKÁRTYÁK */
+.article-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 28px;
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+.article-card {
+    background: linear-gradient(145deg, #142238, #0e192a);
+    border: 1px solid #263d5a;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform 0.25s, border-color 0.25s,
+                box-shadow 0.25s;
+}
+
+.article-card:hover {
+    transform: translateY(-6px);
+    border-color: #3985ff;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+}
+
+.article-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    display: block;
+}
+
+.article-content {
+    padding: 24px;
+}
+
+.article-content span {
+    display: inline-block;
+    color: #55a1ff;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.2px;
+    margin-bottom: 14px;
+}
+
+.article-content h3 {
+    color: white;
+    font-size: 20px;
+    line-height: 1.4;
+    margin-bottom: 12px;
+}
+
+.article-content p {
+    color: #a9bdd8;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+.article-content a {
+    color: #55a1ff;
+    font-weight: bold;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.article-content a:hover {
+    color: #8bbcff;
+}
+
+.article-card.hidden {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .articles {
+        padding: 45px 5%;
+    }
+
+    .article-toolbar {
+        justify-content: flex-start;
+    }
+
+    .article-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* CIKKOLDAL ELRENDEZÉSE */
+.review-page {
+    max-width: 1050px;
+    margin: 50px auto;
+    padding: 40px;
+    background: #101a2b;
+    border: 1px solid #263d5a;
+    border-radius: 18px;
+}
+
+/* CIKK CÍME */
+.review-page h1 {
+    font-size: 38px;
+    line-height: 1.2;
+    margin: 15px 0;
+    color: white;
+}
+
+.review-intro {
+    color: #a9bdd8;
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+/* FŐKÉP */
+.review-hero-image {
+    width: 100%;
+    max-height: 430px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    margin: 25px 0 40px;
+}
+
+/* CIKKSZÖVEG */
+.review-section {
+    margin: 35px 0;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #263d5a;
+}
+
+.review-section h2 {
+    color: #55a1ff;
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.review-section p {
+    color: #c1cee0;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 20px;
+    color: #55a1ff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.back-link:hover {
+    color: #8bbcff;
+}
+
+@media (max-width: 700px) {
+    .review-page {
+        margin: 20px 12px;
+        padding: 22px;
+    }
+
+    .review-page h1 {
+        font-size: 29px;
+    }
+
+    .review-hero-image {
+        max-height: 260px;
+    }
+}
+
+/* AMD VS INTEL TÁBLÁZAT */
+
+.cpu-table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin: 25px 0;
+    border: 1px solid #345477;
+    border-radius: 12px;
+}
+
+.cpu-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 550px;
+    background: #101c30;
+}
+
+.cpu-table th {
+    background: #1b3455;
+    color: #70adff;
+    padding: 18px;
+    text-align: left;
+    font-size: 15px;
+}
+
+.cpu-table td {
+    padding: 17px 18px;
+    color: #c8d8f3;
+    border-top: 1px solid #263d5a;
+    font-size: 14px;
+}
+
+.cpu-table tbody tr {
+    transition: background 0.2s;
+}
+
+.cpu-table tbody tr:hover {
+    background: #192b44;
+}
+
+.cpu-table-note {
+    color: #8fa6c4;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-top: 15px;
+}
+
+/* AMD VS INTEL ELŐNYÖK ÉS HÁTRÁNYOK */
+
+.cpu-pros-cons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 25px;
+}
+
+.cpu-info-card {
+    padding: 25px;
+    background: linear-gradient(145deg, #172b47, #0d192c);
+    border: 1px solid #345477;
+    border-radius: 14px;
+    transition: transform 0.25s, border-color 0.25s;
+}
+
+.cpu-info-card:hover {
+    transform: translateY(-4px);
+    border-color: #3985ff;
+}
+
+.cpu-info-card h3 {
+    color: #70adff;
+    font-size: 22px;
+    margin-bottom: 24px;
+}
+
+.cpu-info-card h4 {
+    font-size: 15px;
+    margin: 18px 0 12px;
+}
+
+.pros-title {
+    color: #55c994;
+}
+
+.cons-title {
+    color: #ff7777;
+}
+
+.cpu-info-card ul {
+    padding-left: 20px;
+    color: #c8d8f3;
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+@media (max-width: 700px) {
+    .cpu-pros-cons {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* KONKRÉT CPU ÖSSZEHASONLÍTÁS */
+
+.cpu-model-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin: 25px 0;
+}
+
+.cpu-model-card {
+    padding: 26px;
+    background: linear-gradient(145deg, #172b47, #0d192c);
+    border: 1px solid #345477;
+    border-radius: 15px;
+    transition: 0.25s;
+}
+
+.cpu-model-card:hover {
+    transform: translateY(-4px);
+    border-color: #3985ff;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.cpu-brand {
+    color: #55a1ff;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.cpu-model-card h3 {
+    color: white;
+    font-size: 23px;
+    margin: 12px 0 5px;
+}
+
+.cpu-model-subtitle {
+    color: #8fa6c4;
+    font-size: 14px;
+}
+
+.cpu-model-highlight {
+    background: #1b3455;
+    color: #70adff;
+    padding: 14px;
+    border-radius: 9px;
+    text-align: center;
+    font-size: 19px;
+    font-weight: bold;
+    margin: 22px 0;
+}
+
+.cpu-model-card ul {
+    padding-left: 20px;
+    color: #c8d8f3;
+    font-size: 14px;
+    line-height: 2;
+}
+
+.cpu-model-card li strong {
+    color: white;
+}
+
+.cpu-subheading {
+    color: #70adff;
+    font-size: 21px;
+    margin: 30px 0 15px;
+}
+
+.cpu-sources {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+    padding: 18px;
+    background: #0c1728;
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+.cpu-sources strong {
+    color: #c8d8f3;
+    width: 100%;
+}
+
+.cpu-sources a {
+    color: #55a1ff;
+    text-decoration: none;
+}
+
+.cpu-sources a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 700px) {
+    .cpu-model-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* TECHCORE FEATURED ARTICLE */
+
+.featured-article {
+    position: relative;
+    min-height: 430px;
+    max-width: 1250px;
+    margin: 45px auto;
+    padding: 60px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    border-radius: 20px;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(5, 12, 25, 0.97) 0%,
+            rgba(5, 12, 25, 0.82) 48%,
+            rgba(5, 12, 25, 0.15) 100%
+        ),
+        url("images/rtx5070.jpg") center/cover no-repeat;
+    border: 1px solid #345477;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+}
+
+.featured-content {
+    position: relative;
+    z-index: 1;
+    max-width: 560px;
+}
+
+.featured-label {
+    color: #55a1ff;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.featured-content h2 {
+    color: white;
+    font-size: 42px;
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+.featured-content p {
+    color: #c8d8f3;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 28px;
+}
+
+.featured-button {
+    display: inline-block;
+    padding: 14px 26px;
+    background: linear-gradient(135deg, #3985ff, #1760ce);
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 9px;
+    transition: 0.25s;
+}
+
+.featured-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(57,133,255,0.3);
+}
+
+@media (max-width: 700px) {
+    .featured-article {
+        margin: 25px 12px;
+        padding: 35px 25px;
+        min-height: 380px;
+        background-position: center;
+    }
+
+    .featured-content h2 {
+        font-size: 30px;
+    }
+
+    .featured-content p {
+        font-size: 14px;
+    }
+}
+
+.fps-ranking-section {
+    margin-top: 35px;
+    padding: 25px;
+    background: #101a2b;
+    border: 1px solid #263b59;
+    border-radius: 14px;
+}
+
+.fps-ranking-section h2 {
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+.fps-ranking-section p {
+    color: #aab8ca;
+}
+
+.fps-ranking-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+.fps-ranking-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 550px;
+    color: #ffffff;
+}
+
+.fps-ranking-table th,
+.fps-ranking-table td {
+    padding: 13px;
+    border-bottom: 1px solid #293a52;
+    text-align: left;
+}
+
+.fps-ranking-table th {
+    background: #172942;
+    color: #60a5fa;
+}
+
+.fps-ranking-table tbody tr:hover {
+    background: #1b2c45;
+}
+
+.fps-ranking-table td strong {
+    color: #60a5fa;
+}
+
+.fps-ranking-section .fps-disclaimer {
+    margin-top: 18px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* ===== TECHCORE FPS RANGLISTA – ÚJ DIZÁJN ===== */
+
+.fps-ranking-section {
+    margin-top: 40px;
+    padding: 30px;
+    background: linear-gradient(145deg, #111c30, #0b1424);
+    border: 1px solid #263d5e;
+    border-radius: 18px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+}
+
+.fps-ranking-section h2 {
+    color: #ffffff;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.fps-ranking-section p {
+    color: #9fb0c7;
+    line-height: 1.6;
+}
+
+#fpsRankingFilter {
+    width: 100%;
+    max-width: 320px;
+    padding: 13px 16px;
+    margin: 15px 0;
+    background: #172942;
+    color: #ffffff;
+    border: 1px solid #345477;
+    border-radius: 10px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+#fpsRankingFilter:focus {
+    outline: none;
+    border-color: #3b9cff;
+    box-shadow: 0 0 0 3px rgba(59, 156, 255, 0.15);
+}
+
+.fps-ranking-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 22px;
+    border: 1px solid #263d5e;
+    border-radius: 12px;
+}
+
+.fps-ranking-table {
+    width: 100%;
+    min-width: 580px;
+    border-collapse: collapse;
+    color: #e8f0fc;
+}
+
+.fps-ranking-table th {
+    padding: 17px;
+    background: #192c47;
+    color: #72b5ff;
+    text-align: left;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+}
+
+.fps-ranking-table td {
+    padding: 16px 17px;
+    border-bottom: 1px solid #26364d;
+    font-size: 14px;
+}
+
+.fps-ranking-table tbody tr {
+    background: #101d30;
+    transition: background 0.2s ease;
+}
+
+.fps-ranking-table tbody tr:nth-child(even) {
+    background: #142239;
+}
+
+.fps-ranking-table tbody tr:hover {
+    background: #203b5e;
+}
+
+.fps-ranking-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.fps-ranking-table td:first-child {
+    color: #8da7c7;
+    font-weight: bold;
+    width: 55px;
+}
+
+.fps-ranking-table td strong {
+    color: #55adff;
+    font-size: 17px;
+    white-space: nowrap;
+}
+
+/* Első három helyezett */
+
+.fps-ranking-table tbody tr:nth-child(1) td:first-child {
+    color: #ffd166;
+    font-size: 19px;
+}
+
+.fps-ranking-table tbody tr:nth-child(2) td:first-child {
+    color: #c5d3e2;
+    font-size: 18px;
+}
+
+.fps-ranking-table tbody tr:nth-child(3) td:first-child {
+    color: #d99a70;
+    font-size: 18px;
+}
+
+/* Megjegyzés a ranglista alatt */
+
+.fps-ranking-section .fps-disclaimer {
+    margin-top: 20px;
+    padding: 14px;
+    background: rgba(59, 130, 246, 0.07);
+    border-left: 3px solid #398cff;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+/* Mobilnézet */
+
+@media (max-width: 650px) {
+    .fps-ranking-section {
+        padding: 18px;
+    }
+
+    .fps-ranking-section h2 {
+        font-size: 21px;
+    }
+
+    #fpsRankingFilter {
+        max-width: 100%;
+    }
+}
+
+.reviews-section {
+    margin: 40px auto;
+    padding: 28px;
+    max-width: 1000px;
+    background: #101a2b;
+    border: 1px solid #263d5e;
+    border-radius: 16px;
+    color: #fff;
+}
+
+.reviews-section h2 {
+    margin-bottom: 22px;
+}
+
+#reviewForm {
+    display: grid;
+    gap: 12px;
+}
+
+#reviewForm input,
+#reviewForm select,
+#reviewForm textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #345477;
+    border-radius: 9px;
+    background: #172942;
+    color: white;
+    font: inherit;
+}
+
+#reviewForm textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+#reviewForm button {
+    padding: 14px;
+    border: 0;
+    border-radius: 9px;
+    background: #2388f5;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#reviewForm button:hover {
+    background: #0873df;
+}
+
+#reviewForm button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.review-card {
+    margin-top: 16px;
+    padding: 18px;
+    background: #172942;
+    border: 1px solid #29415f;
+    border-radius: 10px;
+}
+
+.review-stars {
+    color: #ffc857;
+    font-size: 19px;
+}
+
+.review-summary {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 18px 0 25px;
+    padding: 18px;
+    background: #172942;
+    border: 1px solid #29415f;
+    border-radius: 12px;
+}
+
+.review-average {
+    color: #ffffff;
+    font-size: 30px;
+}
+
+.review-summary-stars {
+    color: #ffc857;
+    font-size: 24px;
+    letter-spacing: 2px;
+}
+
+.review-summary p {
+    width: 100%;
+    margin: 0;
+    color: #9fb0c7;
+    font-size: 13px;
+}
+
+/* MOBIL MENÜ GOMB */
+.mobile-menu-button {
+    display: none;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 27px;
+    cursor: pointer;
+    padding: 5px;
+}
+
+/* MOBIL NÉZET */
+@media (max-width: 700px) {
+
+    .header {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .mobile-menu-button {
+        display: block;
+        order: 2;
+    }
+
+    .language-button {
+        order: 3;
+    }
+
+    .navigation {
+        display: none;
+        order: 4;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 10px 0;
+        border-top: 1px solid #263b59;
+    }
+
+    .navigation.is-open {
+        display: flex;
+    }
+
+    .navigation a {
+        display: block;
+        padding: 13px 10px;
+        font-size: 15px;
+        border-radius: 6px;
+    }
+
+    .navigation a:hover {
+        background: #172942;
+    }
+}

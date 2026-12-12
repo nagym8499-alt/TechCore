@@ -1,0 +1,720 @@
+
+<!DOCTYPE html>
+<html lang="hu">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GPU összehasonlító – Videókártyák és FPS tesztek | TechCore</title>
+
+    <meta name="description"
+          content="Hasonlítsd össze az NVIDIA GeForce, AMD Radeon és Intel Arc videókártyákat! Műszaki adatok, teljesítmény és játékbeli FPS-becslések a TechCore GPU összehasonlítójában.">
+
+    <meta name="robots" content="index, follow">
+
+    <meta name="theme-color" content="#0b1220">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+  
+<style>
+.fps-result-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin: 25px 0;
+}
+
+
+.fps-card {
+    position: relative;
+    padding: 30px 20px;
+    background: linear-gradient(145deg, #172b47, #0d192c);
+    border: 1px solid #345477;
+    border-radius: 16px;
+    text-align: center;
+    transition: transform 0.25s ease, border-color 0.25s ease,
+                box-shadow 0.25s ease;
+    overflow: hidden;
+}
+
+.fps-card:hover {
+    transform: translateY(-5px);
+    border-color: #3985ff;
+    box-shadow: 0 10px 30px rgba(40, 120, 255, 0.15);
+}
+
+.fps-card h3 {
+    color: #b9cce8;
+    font-size: 15px;
+    margin-bottom: 22px;
+    line-height: 1.5;
+}
+
+.fps-card strong {
+    display: block;
+    color: #55a1ff;
+    font-size: 38px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    text-shadow: 0 0 18px rgba(85, 161, 255, 0.2);
+}
+
+.fps-card p {
+    color: #a9bdd8;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.fps-winner {
+    color: #55c994;
+    margin: 24px 0 12px;
+    text-align: center;
+    font-size: 19px;
+    text-shadow: 0 0 15px rgba(85, 201, 148, 0.15);
+}
+
+
+.fps-results a {
+    display: inline-block;
+    margin-top: 15px;
+    color: #55a1ff;
+    text-decoration: none;
+}
+
+@media (max-width: 600px) {
+    .fps-result-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.fps-section {
+    margin-top: 65px;
+    padding: 35px;
+    background: linear-gradient(145deg, #14233a, #0d1728);
+    border: 1px solid #2b4263;
+    border-radius: 18px;
+}
+
+.fps-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.fps-tag {
+    color: #3987ff;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.fps-heading h2 {
+    font-size: 30px;
+    margin: 15px 0;
+}
+
+.fps-heading p {
+    color: #9eacc1;
+}
+
+
+.fps-controls {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    align-items: end;
+}
+
+.fps-controls > div {
+    min-width: 0;
+}
+
+.fps-controls label {
+    display: block;
+    margin-bottom: 12px;
+    color: #c8d8f3;
+    font-weight: bold;
+}
+
+.fps-controls select {
+    width: 100%;
+    padding: 16px;
+    background: #0c1525;
+    color: white;
+    border: 1px solid #354968;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.fps-controls select:focus {
+    outline: none;
+    border-color: #3985ff;
+    box-shadow: 0 0 0 3px rgba(57, 133, 255, 0.15);
+}
+
+/* Mobilos megjelenés */
+@media (max-width: 700px) {
+    .fps-controls {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+}
+
+
+.fps-results {
+    margin-top: 30px;
+    padding: 25px;
+    text-align: center;
+    color: #aab8cd;
+    background: #101c2e;
+    border: 1px solid #293d59;
+    border-radius: 12px;
+    line-height: 1.7;
+}
+
+.fps-disclaimer {
+    margin-top: 20px;
+    color: #7f91aa;
+    font-size: 12px;
+    text-align: center;
+}
+
+@media (max-width: 700px) {
+    .fps-section {
+        padding: 20px;
+    }
+
+    .fps-controls {
+        grid-template-columns: 1fr;
+    }
+
+    .fps-heading h2 {
+        font-size: 24px;
+    }
+}
+
+.gpu-filter {
+    max-width: 500px;
+    margin: 0 auto 30px;
+    padding: 22px;
+    background: #172235;
+    border: 1px solid #304968;
+    border-radius: 14px;
+}
+
+.gpu-filter label {
+    display: block;
+    margin-bottom: 12px;
+    color: #c8d8f3;
+    font-weight: bold;
+}
+
+.gpu-filter select {
+    width: 100%;
+    padding: 15px;
+    background: #0c1525;
+    color: white;
+    border: 1px solid #354968;
+    border-radius: 9px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.gpu-filter select:focus {
+    outline: none;
+    border-color: #3987ff;
+}
+
+
+.comparison-table td.winner {
+    color: #55a1ff;
+    font-weight: bold;
+    background: rgba(37, 137, 255, 0.13);
+}
+
+.comparison-table td.winner::after {
+    content: " ✓";
+    color: #55a1ff;
+}
+
+.comparison-table td.equal {
+    color: #aab8cd;
+}
+
+.comparison-page {
+    max-width: 1150px;
+    margin: 55px auto;
+    padding: 30px;
+    color: #f5f7ff;
+    background: linear-gradient(145deg, #111827, #0b1120);
+    border: 1px solid #25334b;
+    border-radius: 20px;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+}
+
+.comparison-page h1 {
+    text-align: center;
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.comparison-intro {
+    text-align: center;
+    color: #9caac0;
+    margin-bottom: 45px;
+}
+
+.gpu-selectors {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.gpu-selectors > div {
+    padding: 23px;
+    background: #172235;
+    border: 1px solid #2b3c58;
+    border-radius: 14px;
+    transition: 0.25s;
+}
+
+.gpu-selectors > div:hover {
+    border-color: #3987ff;
+    transform: translateY(-3px);
+}
+
+.gpu-selectors label {
+    font-weight: bold;
+    color: #c8d8f3;
+}
+
+.gpu-selectors select {
+    width: 100%;
+    padding: 15px;
+    margin-top: 15px;
+    background: #0c1525;
+    color: white;
+    border: 1px solid #354968;
+    border-radius: 9px;
+    font-size: 15px;
+}
+
+.compare-button {
+    display: block;
+    margin: 35px auto;
+    padding: 16px 42px;
+    background: linear-gradient(135deg, #3987ff, #1760d5);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.compare-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(35,112,235,0.4);
+}
+
+.comparison-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 35px;
+    border: 1px solid #293a55;
+    border-radius: 13px;
+    overflow: hidden;
+    display: none;
+}
+
+.comparison-table th,
+.comparison-table td {
+    padding: 19px;
+    text-align: center;
+    border-bottom: 1px solid #29364c;
+}
+
+.comparison-table th {
+    background: #1b2b44;
+    color: white;
+}
+
+.comparison-table td {
+    background: #111c2e;
+    color: #dce6f7;
+}
+
+.comparison-table td:first-child {
+    color: #62a4ff;
+    font-weight: bold;
+}
+
+.comparison-table tbody tr:hover td {
+    background: #1b2b44;
+}
+
+.comparison-error {
+    text-align: center;
+    color: #ff7777;
+}
+
+@media (max-width: 700px) {
+    .comparison-page {
+        margin: 20px 10px;
+        padding: 18px;
+    }
+
+    .comparison-page h1 {
+        font-size: 25px;
+    }
+
+    .gpu-selectors {
+        grid-template-columns: 1fr;
+    }
+
+    .comparison-table th,
+    .comparison-table td {
+        padding: 11px 6px;
+        font-size: 12px;
+    }
+}
+
+/* TECHCORE GPU COMPARISON - DESIGN UPDATE */
+
+.comparison-page {
+    width: min(1150px, calc(100% - 40px));
+    max-width: 1150px;
+    margin: 65px auto;
+    padding: 45px;
+    min-height: 480px;
+    background: linear-gradient(145deg, #121d30, #0b1220);
+    border: 1px solid #293d5c;
+    border-radius: 20px;
+    box-shadow: 0 15px 55px rgba(0, 0, 0, 0.35);
+}
+
+.comparison-page h1 {
+    font-size: clamp(28px, 4vw, 38px);
+    letter-spacing: -1px;
+    margin-bottom: 15px;
+}
+
+.comparison-intro {
+    font-size: 16px;
+    margin-bottom: 50px;
+}
+
+.gpu-selectors {
+    gap: 30px;
+}
+
+.gpu-selectors > div {
+    padding: 30px;
+    min-height: 125px;
+    background: linear-gradient(145deg, #1a2a42, #142034);
+    border: 1px solid #304968;
+    border-radius: 15px;
+}
+
+.gpu-selectors label {
+    font-size: 16px;
+}
+
+.gpu-selectors select {
+    padding: 17px;
+    font-size: 16px;
+    border-radius: 10px;
+}
+
+.compare-button {
+    padding: 18px 48px;
+    font-size: 17px;
+    border-radius: 10px;
+    margin: 40px auto;
+}
+
+.comparison-table {
+    margin-top: 45px;
+    font-size: 16px;
+}
+
+.comparison-table th,
+.comparison-table td {
+    padding: 22px;
+}
+
+.comparison-table th {
+    font-size: 17px;
+    background: linear-gradient(135deg, #1d3454, #172943);
+}
+
+.comparison-table td:first-child {
+    color: #55a1ff;
+    font-size: 16px;
+}
+
+.comparison-table tbody tr:hover td {
+    background: #203653;
+    transition: 0.2s;
+}
+
+@media (max-width: 700px) {
+    .comparison-page {
+        width: calc(100% - 24px);
+        margin: 25px auto;
+        padding: 22px 16px;
+    }
+
+    .gpu-selectors {
+        gap: 16px;
+    }
+
+    .gpu-selectors > div {
+        padding: 20px;
+    }
+
+    .comparison-table th,
+    .comparison-table td {
+        padding: 12px 7px;
+        font-size: 13px;
+    }
+}
+
+</style>
+
+</head>
+<body>
+
+
+
+<header class="header">
+    <a href="index.html" class="logo">
+        <span>TC</span> TechCore
+    </a>
+
+    <button
+        class="mobile-menu-button"
+        id="mobileMenuButton"
+        aria-label="Menü megnyitása"
+        aria-expanded="false"
+        aria-controls="mainNavigation">
+        ☰
+    </button>
+
+    <nav class="navigation" id="mainNavigation">
+        <a href="index.html"
+           data-hu="Főoldal"
+           data-en="Home">Főoldal</a>
+
+        <a href="index.html#articles"
+           data-hu="Cikkek"
+           data-en="Articles">Cikkek</a>
+
+        <a href="comparison.html"
+           data-hu="GPU összehasonlító"
+           data-en="GPU Comparison">GPU összehasonlító</a>
+    </nav>
+
+    <button id="languageButton" class="language-button">
+        EN
+    </button>
+</header>
+
+
+
+    
+<main class="comparison-page">
+
+    <h1 data-hu="Videókártya összehasonlító"
+        data-en="Graphics Card Comparison">
+        Videókártya összehasonlító
+    </h1>
+
+    <p class="comparison-intro"
+       data-hu="Válassz ki két videókártyát, és hasonlítsd össze a specifikációikat!"
+       data-en="Choose two graphics cards and compare their specifications!">
+        Válassz ki két videókártyát, és hasonlítsd össze a specifikációikat!
+    </p>
+
+    <div class="gpu-selectors">
+
+        <div class="gpu-filter">
+            <label for="gpuFilter"
+                   data-hu="Videókártya gyártója"
+                   data-en="Graphics Card Manufacturer">
+                Videókártya gyártója
+            </label>
+
+            <select id="gpuFilter">
+                <option value="all"
+                        data-hu="Összes gyártó"
+                        data-en="All manufacturers">
+                    Összes gyártó
+                </option>
+                <option value="NVIDIA">NVIDIA</option>
+                <option value="AMD">AMD Radeon</option>
+                <option value="Intel">Intel</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="gpu1"
+                   data-hu="Első videókártya"
+                   data-en="First Graphics Card">
+                Első videókártya
+            </label>
+            <select id="gpu1"></select>
+        </div>
+
+        <div>
+            <label for="gpu2"
+                   data-hu="Második videókártya"
+                   data-en="Second Graphics Card">
+                Második videókártya
+            </label>
+            <select id="gpu2"></select>
+        </div>
+
+    </div>
+
+    <button class="compare-button"
+            onclick="compareGPUs()"
+            data-hu="Összehasonlítás"
+            data-en="Compare">
+        Összehasonlítás
+    </button>
+
+    <p id="error" class="comparison-error"></p>
+
+    <table class="comparison-table" id="comparisonTable">
+        <thead>
+            <tr>
+                <th data-hu="Specifikáció"
+                    data-en="Specification">
+                    Specifikáció
+                </th>
+                <th id="name1"></th>
+                <th id="name2"></th>
+            </tr>
+        </thead>
+        <tbody id="comparisonBody"></tbody>
+    </table>
+
+    <section class="fps-section">
+
+        <div class="fps-heading">
+            <span class="fps-tag">TECHCORE GAMING</span>
+
+            <h2 data-hu="Játékbeli teljesítmény"
+                data-en="Gaming Performance">
+                Játékbeli teljesítmény
+            </h2>
+
+            <p data-hu="Hasonlítsd össze a videókártyák játékbeli teljesítményét!"
+               data-en="Compare graphics card gaming performance!">
+                Hasonlítsd össze a videókártyák játékbeli teljesítményét!
+            </p>
+        </div>
+
+        <div class="fps-controls">
+
+            <div>
+                <label for="fpsGame"
+                       data-hu="Játék kiválasztása"
+                       data-en="Select a Game">
+                    Játék kiválasztása
+                </label>
+
+                <select id="fpsGame">
+                    <option value="cyberpunk">Cyberpunk 2077</option>
+                    <option value="rdr2">Red Dead Redemption 2</option>
+                    <option value="fortnite">Fortnite</option>
+                    <option value="warzone">Call of Duty: Warzone</option>
+                    <option value="msfs">Microsoft Flight Simulator</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="fpsResolution"
+                       data-hu="Felbontás"
+                       data-en="Resolution">
+                    Felbontás
+                </label>
+
+                <select id="fpsResolution">
+                    <option value="1080p">1920 × 1080 (1080p)</option>
+                    <option value="1440p" selected>2560 × 1440 (1440p)</option>
+                    <option value="4k">3840 × 2160 (4K)</option>
+                </select>
+            </div>
+
+            <div id="fortniteModeContainer" style="display: none;">
+                <label for="fortniteMode"
+                       data-hu="Fortnite grafikai mód"
+                       data-en="Fortnite Graphics Mode">
+                    Fortnite grafikai mód
+                </label>
+
+                <select id="fortniteMode">
+                    <option value="performance">Performance Mode</option>
+                    <option value="dx12">DirectX 12 – Epic</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button class="compare-button"
+                onclick="compareFPS()"
+                data-hu="FPS összehasonlítása"
+                data-en="Compare FPS">
+            FPS összehasonlítása
+        </button>
+
+        <div id="fpsResults" class="fps-results">
+            <p data-hu="Válassz két videókártyát a fenti összehasonlítóban, majd indítsd el az FPS-tesztet!"
+               data-en="Choose two graphics cards in the comparison above, then start the FPS test!">
+                Válassz két videókártyát a fenti összehasonlítóban, majd indítsd el az FPS-tesztet!
+            </p>
+        </div>
+        <section class="fps-ranking-section">
+     <h2 data-hu="Videókártyák FPS-ranglistája"
+        data-en="Graphics Card FPS Ranking">
+        Videókártyák FPS-ranglistája
+     </h2>
+
+     <p data-hu="A kiválasztott játék és felbontás alapján."
+       data-en="Based on the selected game and resolution.">
+        A kiválasztott játék és felbontás alapján.
+     </p>
+     <select id="fpsRankingFilter" class="gpu-filter">
+     <option value="all">Összes gyártó / All manufacturers</option>
+     <option value="NVIDIA">NVIDIA</option>
+     <option value="AMD">AMD Radeon</option>
+     <option value="Intel">Intel</option>
+     </select>
+     <button id="showFPSRanking" class="compare-button"
+            data-hu="Ranglista megjelenítése"
+            data-en="Show ranking">
+        Ranglista megjelenítése
+     </button>
+
+     <div id="fpsRankingResults"></div>
+     </section>
+
+        <p class="fps-disclaimer"
+           data-hu="Az FPS-eredmények csak ellenőrzött benchmarkadatok alapján jelennek meg."
+           data-en="FPS results are displayed only when verified benchmark data is available.">
+            Az FPS-eredmények csak ellenőrzött benchmarkadatok alapján jelennek meg.
+        </p>
+
+    </section>
+
+</main>
+    <script src="script.js"></script>
+    <script src="comparison.js"></script>
+</body>
+</html>
