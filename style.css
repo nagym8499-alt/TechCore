@@ -71,7 +71,7 @@ body {
         rgba(8, 13, 24, 0.95),
         rgba(8, 13, 24, 0.35)
     ),
-    url("images/gaming-pc.jpg");
+    url("gaming-pc.jpg");
 
 background-size: cover;
 background-position: center;
@@ -911,7 +911,7 @@ footer {
             rgba(5, 12, 25, 0.82) 48%,
             rgba(5, 12, 25, 0.15) 100%
         ),
-        url("images/rtx5070.jpg") center/cover no-repeat;
+        url("rtx5070.jpg") center/cover no-repeat;
     border: 1px solid #345477;
     box-shadow: 0 15px 40px rgba(0,0,0,0.3);
 }
@@ -1333,10 +1333,4 @@ footer {
         background: #172942;
     }
 }
-.featured-image {
-    width: 100%;
-    max-height: 300px;
-    object-fit: cover;
-    border-radius: 12px;
-    margin-bottom: 20px;
-}
+
