@@ -1,15 +1,20 @@
-
+<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
     <url>
         <loc>https://nagym8499-alt.github.io/TechCore/</loc>
     </url>
+
     <url>
         <loc>https://nagym8499-alt.github.io/TechCore/comparison.html</loc>
     </url>
+
     <url>
         <loc>https://nagym8499-alt.github.io/TechCore/rtx5070.html</loc>
     </url>
+
     <url>
-        <loc>https://nagym8499-alt.github.io/TechCore/processors.html</loc>
+        <loc>https://nagym8499-alt.github.io/TechCore/ryzen-vs-intel.html</loc>
     </url>
+
 </urlset>
