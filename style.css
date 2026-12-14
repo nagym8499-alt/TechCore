@@ -911,7 +911,7 @@ footer {
             rgba(5, 12, 25, 0.82) 48%,
             rgba(5, 12, 25, 0.15) 100%
         ),
-        url("rtx5070.jpg") center/cover no-repeat;
+        url("rtx5070.jpg") right center / 55% auto no-repeat;
     border: 1px solid #345477;
     box-shadow: 0 15px 40px rgba(0,0,0,0.3);
 }
