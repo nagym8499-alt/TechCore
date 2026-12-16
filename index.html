@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="hu">
+
+<head>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WGJHFP78"></script>
+    <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+   </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TechCore – PC hardverek, GPU tesztek és processzorok</title>
+
+    <meta name="description"
+          content="Fedezd fel a PC hardverek világát! Videókártya-tesztek, GPU összehasonlítások, AMD Ryzen és Intel processzorok, valamint PC építési útmutatók a TechCore-on.">
+
+    <meta name="robots" content="index, follow">
+
+    <meta name="theme-color" content="#0b1220">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    
+    <header class="header">
+    <a href="#" class="logo">
+        <span>TC</span> TechCore
+    </a>
+
+    <button
+        class="mobile-menu-button"
+        id="mobileMenuButton"
+        aria-label="Menü megnyitása"
+        aria-expanded="false"
+        aria-controls="mainNavigation">
+        ☰
+    </button>
+
+    <nav class="navigation" id="mainNavigation">
+        <a href="#home" data-hu="Főoldal" data-en="Home">Főoldal</a>
+        <a href="#categories" data-hu="Kategóriák" data-en="Categories">Kategóriák</a>
+        <a href="#articles" data-hu="Cikkek" data-en="Articles">Cikkek</a>
+        <a href="comparison.html"
+           data-hu="GPU összehasonlító"
+           data-en="GPU Comparison">
+            GPU összehasonlító
+        </a>
+    </nav>
+
+    <button id="languageButton" class="language-button">
+        EN
+    </button>
+    </header>
+
+
+    <main>
+        <section class="hero" id="home">
+            <p class="tag" data-hu="A PC hardverek világa" data-en="THE WORLD OF PC HARDWARE">
+                A PC hardverek világa
+            </p>
+
+            <h1 data-hu="A technológia<br>következő szintje."
+                data-en="Technology<br>to the next level.">
+                A technológia<br>következő szintje.
+            </h1>
+
+            <p class="hero-description"
+               data-hu="Tesztelj, hasonlíts össze és ismerd meg a számítógépek világát a TechCore segítségével."
+               data-en="Explore, compare and discover the world of PC hardware with TechCore.">
+                Tesztelj, hasonlíts össze és ismerd meg
+                a számítógépek világát a TechCore segítségével.
+            </p>
+
+            <a href="#categories" class="main-button"
+               data-hu="Fedezd fel →"
+               data-en="Explore →">Fedezd fel →</a>
+        </section>
+        
+ <section class="featured-article">
+    <div class="featured-content">
+
+    <span class="featured-label"
+          data-hu="KIEMELT CIKK"
+          data-en="FEATURED ARTICLE">
+        KIEMELT CIKK
+    </span>
+
+    <h2>NVIDIA GeForce RTX 5070</h2>
+
+    <p
+       data-hu="Minden, amit az NVIDIA új generációs videókártyájáról tudni érdemes. Teljesítmény, technológia és részletes bemutató."
+       data-en="Everything you need to know about NVIDIA's next-generation graphics card. Performance, technology and a detailed review.">
+       Minden, amit az NVIDIA új generációs videókártyájáról tudni érdemes.
+       Teljesítmény, technológia és részletes bemutató.
+    </p>
+
+    <a href="rtx5070.html"
+       class="featured-button"
+       data-hu="Elolvasom →"
+       data-en="Read more →">
+       Elolvasom →
+    </a>
+
+    </div>
+ </section>
+        
+
+        <section class="categories" id="categories">
+            <p class="tag" data-hu="Fedezd fel" data-en="EXPLORE">Fedezd fel</p>
+            <h2 data-hu="Hardver kategóriák" data-en="Hardware categories">
+                Hardver kategóriák
+            </h2>
+
+            <div class="category-grid">
+                <article class="category-card">
+                    <div class="category-icon">🎮</div>
+                    <h3 data-hu="Videókártyák" data-en="Graphics Cards">Videókártyák</h3>
+                    <p data-hu="NVIDIA és AMD GPU-k" data-en="NVIDIA and AMD GPUs">NVIDIA és AMD GPU-k</p>
+                </article>
+                
+        </div>
+    </section>           
+                
+<section class="articles" id="articles">
+    <p class="tag"
+       data-hu="TechCore magazin"
+       data-en="TECHCORE MAGAZINE">
+       TechCore magazin
+    </p>
+
+    <h2 data-hu="Legújabb cikkek"
+        data-en="Latest Articles">
+        Legújabb cikkek
+    </h2>
+    <div class="article-search">
+    <input
+    type="text"
+    id="articleSearch"
+    placeholder="Cikk keresése..."
+    data-placeholder-hu="Cikk keresése..."
+    data-placeholder-en="Search articles..."
+    aria-label="Cikk keresése"
+    data-aria-hu="Cikk keresése"
+    data-aria-en="Search articles..."
+    >
+    </div>
+    <div class="article-filters">
+
+    <button class="filter-button active"
+            data-filter="all"
+            data-hu="Összes cikk"
+            data-en="All Articles">
+        Összes cikk
+    </button>
+
+    <button class="filter-button"
+            data-filter="graphics cards"
+            data-hu="Videókártyák"
+            data-en="Graphics Cards">
+        Videókártyák
+    </button>
+
+    <button class="filter-button"
+            data-filter="processors"
+            data-hu="Processzorok"
+            data-en="Processors">
+        Processzorok
+    </button>
+
+    </div>
+    <div class="article-toolbar">
+    <div class="article-sort">
+
+        <label for="articleSort"
+               data-hu="Rendezés:"
+               data-en="Sort by:">
+            Rendezés:
+        </label>
+
+        <select id="articleSort">
+            <option value="newest"
+                    data-hu="Legújabb elöl"
+                    data-en="Newest first">
+                Legújabb elöl
+            </option>
+
+            <option value="oldest"
+                    data-hu="Legrégebbi elöl"
+                    data-en="Oldest first">
+                Legrégebbi elöl
+            </option>
+        </select>
+
+        </div>
+    </div>
+
+    <div class="article-grid">
+
+        <article class="article-card" data-date="2026-12-06">
+            <img src="rtx5070.jpg" alt="NVIDIA RTX 5070">
+            <div class="article-content">
+                <span>GRAPHICS CARDS</span>
+                <h3 data-hu="NVIDIA RTX 5070 – Részletes bemutató"
+                    data-en="NVIDIA RTX 5070 – Full Review">
+                    NVIDIA RTX 5070 – Részletes bemutató
+                </h3>
+                <p data-hu="Minden, amit az NVIDIA új videókártyájáról tudni érdemes."
+                   data-en="Everything you need to know about NVIDIA's graphics card.">
+                   Minden, amit az NVIDIA új videókártyájáról tudni érdemes.
+                </p>
+                <a href="rtx5070.html"
+   data-hu="Elolvasom →"
+   data-en="Read more →">Elolvasom →</a>
+            </div>
+        </article>
+
+
+
+        <article class="article-card" data-date="2026-12-08">
+            <img src="processors.jpg" alt="AMD and Intel processors">
+            <div class="article-content">
+                <span>PROCESSORS</span>
+                <h3 data-hu="AMD Ryzen vs Intel Core"
+                    data-en="AMD Ryzen vs Intel Core">
+                    AMD Ryzen vs Intel Core
+                </h3>
+                <p data-hu="Melyik processzorgyártót válaszd?"
+                   data-en="Which processor brand should you choose?">
+                   Melyik processzorgyártót válaszd?
+                </p>
+                <a href="ryzen-vs-intel.html"
+                data-hu="Elolvasom →"
+                data-en="Read more →">Elolvasom →</a>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+
+
+    </main>
+
+    <footer>
+    <p>© 2026 TechCore</p>
+    <p data-hu="PC hardverek • Játék • Technológia"
+       data-en="PC Hardware • Gaming • Technology">
+        PC hardverek • Játék • Technológia
+    </p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="comparison.js"></script>
+</body>
+</html>
