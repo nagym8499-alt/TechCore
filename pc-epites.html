@@ -1,0 +1,996 @@
+
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PC építési útmutató – TechCore</title>
+    <meta name="description" content="Tanulj meg számítógépet építeni lépésről lépésre a TechCore útmutatójával.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="icon" type="image/png" href="favicon.png">
+
+    <link rel="canonical" href="https://nagym8499-alt.github.io/TechCore/pc-epites.html">
+</head>
+
+<body>
+
+<header class="header">
+    <a href="index.html" class="logo">
+        <span>TC</span> TechCore
+    </a>
+
+    <button
+        class="mobile-menu-button"
+        id="mobileMenuButton"
+        aria-label="Menü megnyitása"
+        aria-expanded="false"
+        aria-controls="mainNavigation">
+        ☰
+    </button>
+
+    <nav class="navigation" id="mainNavigation">
+        <a href="index.html#home" data-hu="Főoldal" data-en="Home">Főoldal</a>
+        <a href="index.html#categories" data-hu="Kategóriák" data-en="Categories">Kategóriák</a>
+        <a href="index.html#articles" data-hu="Cikkek" data-en="Articles">Cikkek</a>
+
+        <a href="comparison.html"
+           data-hu="GPU összehasonlító"
+           data-en="GPU Comparison">
+            GPU összehasonlító
+        </a>
+
+        <a href="pc-epites.html"
+           data-hu="PC építési útmutató"
+           data-en="PC Building Guide">
+            PC építési útmutató
+        </a>
+
+        <a href="contact.html"
+           data-hu="Kapcsolat"
+           data-en="Contact">
+            Kapcsolat
+        </a>
+    </nav>
+
+    <button id="languageButton" class="language-button">
+        EN
+    </button>
+</header>
+
+<main>
+
+    <section class="pc-guide-hero">
+        <h1 data-hu="Hogyan építs saját számítógépet?"
+            data-en="How to Build Your Own PC?">
+            Hogyan építs saját számítógépet?
+        </h1>
+
+        <p data-hu="Ismerd meg a számítógép-építés alapjait, és tanulj meg lépésről lépésre saját PC-t összeállítani!"
+           data-en="Learn the basics of PC building and discover how to assemble your own computer step by step!">
+            Ismerd meg a számítógép-építés alapjait, és tanulj meg lépésről lépésre saját PC-t összeállítani!
+        </p>
+    </section>
+
+ <section class="pc-components" id="components">
+
+    <div class="section-heading">
+        <h2 data-hu="A számítógép legfontosabb alkatrészei"
+            data-en="The Main Components of a Computer">
+            A számítógép legfontosabb alkatrészei
+        </h2>
+
+        <p data-hu="Mielőtt elkezdenénk az építést, ismerjük meg az egyes alkatrészeket!"
+           data-en="Before we start building, let's get to know the components!">
+            Mielőtt elkezdenénk az építést, ismerjük meg az egyes alkatrészeket!
+        </p>
+    </div>
+
+   
+ <div class="components-grid">
+
+    <div class="component-card">
+        <img src="images/cpu.jpg" alt="CPU processzor">
+        <h3>CPU – Processzor</h3>
+        <p data-hu="A számítógép egyik legfontosabb alkatrésze. Elvégzi a programok és műveletek feldolgozását."
+           data-en="One of the most important parts of a computer. It processes instructions and performs calculations.">
+            A számítógép egyik legfontosabb alkatrésze. Elvégzi a programok és műveletek feldolgozását.
+        </p>
+        <button class="component-more" id="cpuMoreButton"
+        data-hu="Tudj meg többet"
+        data-en="Learn more">
+        Tudj meg többet
+        </button>
+    </div>
+
+    <div class="component-card">
+        <img src="images/gpu.jpg" alt="Videókártya">
+        <h3>GPU – Videókártya</h3>
+        <p data-hu="A grafikai feladatokért felel. Különösen fontos játékokhoz, videószerkesztéshez és 3D munkához."
+           data-en="Handles graphics processing. Especially important for gaming, video editing and 3D work.">
+            A grafikai feladatokért felel. Különösen fontos játékokhoz, videószerkesztéshez és 3D munkához.
+        </p>
+
+     <button class="component-more" id="gpuMoreButton"
+     data-hu="Tudj meg többet"
+     data-en="Learn more">
+    Tudj meg többet
+     </button>
+    </div>
+
+    <div class="component-card">
+        <img src="images/ram.jpg" alt="RAM memória">
+        <h3>RAM – Memória</h3>
+        <p data-hu="Ideiglenesen tárolja az éppen használt programok és adatok egy részét."
+           data-en="Temporarily stores data used by currently running programs.">
+            Ideiglenesen tárolja az éppen használt programok és adatok egy részét.
+        </p>
+        <button class="component-more" id="ramMoreButton"
+        data-hu="Tudj meg többet"
+        data-en="Learn more">
+        Tudj meg többet
+        </button>
+    </div>
+
+    <div class="component-card">
+        <img src="images/ssd.jpg" alt="SSD meghajtó">
+        <h3>SSD – Háttértár</h3>
+        <p data-hu="Itt tároljuk a Windowst, a programokat, a játékokat és a fájlokat."
+           data-en="Stores Windows, programs, games and personal files.">
+            Itt tároljuk a Windowst, a programokat, a játékokat és a fájlokat.
+        </p>
+        <button class="component-more" id="ssdMoreButton"
+        data-hu="Tudj meg többet"
+        data-en="Learn more">
+        Tudj meg többet
+        </button>
+    </div>
+
+    <div class="component-card">
+        <img src="images/motherboard.jpg" alt="Számítógép alaplap">
+        <h3>Motherboard – Alaplap</h3>
+        <p data-hu="Összeköti a számítógép alkatrészeit, és biztosítja a kommunikációjukat."
+           data-en="Connects the computer components and allows them to communicate.">
+            Összeköti a számítógép alkatrészeit, és biztosítja a kommunikációjukat.
+        </p>
+        <button class="component-more" id="motherboardMoreButton"
+        data-hu="Tudj meg többet"
+        data-en="Learn more">
+        Tudj meg többet
+        </button>
+    </div>
+
+    <div class="component-card">
+        <img src="images/psu.jpg" alt="Számítógép tápegység">
+        <h3>PSU – Tápegység</h3>
+        <p data-hu="A számítógép alkatrészeinek megfelelő elektromos energiát biztosítja."
+           data-en="Supplies electrical power to the computer components.">
+            A számítógép alkatrészeinek megfelelő elektromos energiát biztosítja.
+        </p>
+        <button class="component-more" id="psuMoreButton"
+        data-hu="Tudj meg többet"
+        data-en="Learn more">
+        Tudj meg többet
+        </button>
+    </div>
+
+    <div class="component-card">
+        <img src="images/case.jpg" alt="Számítógép gépház">
+        <h3>PC Case – Gépház</h3>
+        <p data-hu="Ebben helyezkednek el a számítógép alkatrészei."
+           data-en="Houses and protects the computer components.">
+            Ebben helyezkednek el a számítógép alkatrészei.
+        </p>
+        <button class="component-more" id="caseMoreButton"
+        data-hu="Tudj meg többet"
+        data-en="Learn more">
+        Tudj meg többet
+        </button>
+    </div>
+    <div class="component-card">
+        <img src="images/cooler.jpg" alt="Processzorhűtő">
+        <h3>CPU Cooler – Processzorhűtő</h3>
+        <p data-hu="Segít megfelelő hőmérsékleten tartani a processzort."
+           data-en="Helps keep the processor at a safe operating temperature.">
+            Segít megfelelő hőmérsékleten tartani a processzort.
+        </p>
+        <button class="component-more" id="coolerMoreButton"
+        data-hu="Tudj meg többet"
+        data-en="Learn more">
+        Tudj meg többet
+        </button>
+    </div>
+ <!-- GPU INFORMATION MODAL -->
+ <div class="component-modal" id="gpuModal" hidden>
+    <div class="component-modal-content">
+        <button class="modal-close" id="closeGpuModal" aria-label="Close">&times;</button>
+
+        <h2 data-hu="GPU – Videókártya"
+            data-en="GPU – Graphics Card">GPU – Videókártya</h2>
+
+        <p data-hu="A videókártya felelős a képek, videók és játékok grafikai megjelenítéséért."
+           data-en="The graphics card is responsible for rendering images, videos and game graphics.">
+            A videókártya felelős a képek, videók és játékok grafikai megjelenítéséért.
+        </p>
+
+        <h3 data-hu="Mit érdemes tudni róla?"
+            data-en="What should you know?">Mit érdemes tudni róla?</h3>
+
+        <ul>
+            <li data-hu="VRAM: a videókártya saját memóriája."
+                data-en="VRAM: the graphics card's dedicated memory.">VRAM: a videókártya saját memóriája.</li>
+            <li data-hu="GPU órajel: a grafikus chip működési sebessége."
+                data-en="GPU clock speed: the operating speed of the graphics chip.">GPU órajel: a grafikus chip működési sebessége.</li>
+            <li data-hu="Teljesítmény: fontos a játékok felbontásánál és grafikai beállításainál."
+                data-en="Performance: important for gaming resolution and graphics settings.">Teljesítmény: fontos a játékok felbontásánál és grafikai beállításainál.</li>
+        </ul>
+    </div>
+ </div>
+
+ <!-- CPU INFORMATION MODAL -->
+
+ <div class="component-modal" id="cpuModal" hidden>
+    <div class="component-modal-content">
+
+        <button class="modal-close" id="closeCpuModal"
+            aria-label="Close">&times;</button>
+
+        <h2 data-hu="CPU – Processzor"
+            data-en="CPU – Processor">CPU – Processzor</h2>
+
+        <p data-hu="A processzor a számítógép egyik legfontosabb alkatrésze. Végrehajtja a programok utasításait, és feldolgozza az adatokat."
+           data-en="The processor is one of the most important computer components. It executes program instructions and processes data.">
+            A processzor a számítógép egyik legfontosabb alkatrésze. Végrehajtja a programok utasításait, és feldolgozza az adatokat.
+        </p>
+
+        <h3 data-hu="Mit érdemes tudni róla?"
+            data-en="What should you know?">Mit érdemes tudni róla?</h3>
+
+        <ul>
+            <li data-hu="Magok: a processzor párhuzamos feladatvégzésre képes feldolgozóegységei."
+                data-en="Cores: processing units that allow the CPU to handle multiple tasks.">
+                Magok: a processzor párhuzamos feladatvégzésre képes feldolgozóegységei.
+            </li>
+
+            <li data-hu="Szálak: segítik a processzort több feladat kezelésében."
+                data-en="Threads: help the processor handle multiple tasks.">
+                Szálak: segítik a processzort több feladat kezelésében.
+            </li>
+
+            <li data-hu="Órajel: a processzor működési frekvenciája, amelyet GHz-ben mérünk."
+                data-en="Clock speed: the processor's operating frequency, measured in GHz.">
+                Órajel: a processzor működési frekvenciája, amelyet GHz-ben mérünk.
+            </li>
+
+            <li data-hu="Cache: gyorsítótár, amely segít gyorsan elérni a gyakran használt adatokat."
+                data-en="Cache: memory that helps the CPU quickly access frequently used data.">
+                Cache: gyorsítótár, amely segít gyorsan elérni a gyakran használt adatokat.
+            </li>
+        </ul>
+
+       </div>
+    </div>
+
+ <!-- RAM INFORMATION MODAL -->
+
+ <div class="component-modal" id="ramModal" hidden>
+    <div class="component-modal-content">
+
+        <button class="modal-close" id="closeRamModal"
+            aria-label="Close">&times;</button>
+
+        <h2 data-hu="RAM – Memória"
+            data-en="RAM – Memory">RAM – Memória</h2>
+
+        <p data-hu="A RAM a számítógép ideiglenes memóriája. Itt tárolódnak azok az adatok, amelyekre a processzornak éppen szüksége van."
+           data-en="RAM is the computer's temporary memory. It stores data that the processor currently needs.">
+            A RAM a számítógép ideiglenes memóriája. Itt tárolódnak azok az adatok, amelyekre a processzornak éppen szüksége van.
+        </p>
+
+        <h3 data-hu="Mit érdemes tudni róla?"
+            data-en="What should you know?">Mit érdemes tudni róla?</h3>
+
+        <ul>
+            <li data-hu="Kapacitás: például 8 GB, 16 GB vagy 32 GB."
+                data-en="Capacity: for example 8 GB, 16 GB or 32 GB.">
+                Kapacitás: például 8 GB, 16 GB vagy 32 GB.
+            </li>
+
+            <li data-hu="Sebesség: MHz-ben vagy MT/s-ben adják meg."
+                data-en="Speed: specified in MHz or MT/s.">
+                Sebesség: MHz-ben vagy MT/s-ben adják meg.
+            </li>
+
+            <li data-hu="DDR4 és DDR5: a RAM különböző generációi, amelyek nem kompatibilisek egymással."
+                data-en="DDR4 and DDR5: different RAM generations that are not compatible with each other.">
+                DDR4 és DDR5: a RAM különböző generációi, amelyek nem kompatibilisek egymással.
+            </li>
+
+            <li data-hu="Kétcsatornás memória: két megfelelő memóriamodul használatával növelhető a memória-sávszélesség."
+                data-en="Dual-channel memory: using two compatible memory modules can increase memory bandwidth.">
+                Kétcsatornás memória: két megfelelő memóriamodul használatával növelhető a memória-sávszélesség.
+            </li>
+        </ul>
+
+    </div>
+ </div>
+
+ <!-- SSD INFORMATION MODAL -->
+
+ <div class="component-modal" id="ssdModal" hidden>
+    <div class="component-modal-content">
+
+        <button class="modal-close" id="closeSsdModal"
+            aria-label="Close">&times;</button>
+
+        <h2 data-hu="SSD – Háttértár"
+            data-en="SSD – Storage">SSD – Háttértár</h2>
+
+        <p data-hu="Az SSD a számítógép adattárolója. Itt találhatók az operációs rendszer, a programok, a játékok és a személyes fájlok."
+           data-en="An SSD is the computer's storage device. It stores the operating system, programs, games and personal files.">
+            Az SSD a számítógép adattárolója. Itt találhatók az operációs rendszer, a programok, a játékok és a személyes fájlok.
+        </p>
+
+        <h3 data-hu="Mit érdemes tudni róla?"
+            data-en="What should you know?">Mit érdemes tudni róla?</h3>
+
+        <ul>
+            <li data-hu="Kapacitás: például 500 GB, 1 TB vagy 2 TB."
+                data-en="Capacity: for example 500 GB, 1 TB or 2 TB.">
+                Kapacitás: például 500 GB, 1 TB vagy 2 TB.
+            </li>
+
+            <li data-hu="SATA SSD: hagyományos csatlakozást használó SSD."
+                data-en="SATA SSD: an SSD that uses a traditional SATA connection.">
+                SATA SSD: hagyományos csatlakozást használó SSD.
+            </li>
+
+            <li data-hu="NVMe SSD: PCIe kapcsolaton keresztül működik, általában gyorsabb a SATA SSD-knél."
+                data-en="NVMe SSD: uses a PCIe connection and is generally faster than SATA SSDs.">
+                NVMe SSD: PCIe kapcsolaton keresztül működik, általában gyorsabb a SATA SSD-knél.
+            </li>
+
+            <li data-hu="Olvasási és írási sebesség: megmutatja, milyen gyorsan képes adatokat olvasni és menteni."
+                data-en="Read and write speed: shows how quickly it can read and save data.">
+                Olvasási és írási sebesség: megmutatja, milyen gyorsan képes adatokat olvasni és menteni.
+            </li>
+        </ul>
+
+    </div>
+ </div>
+
+ <!-- MOTHERBOARD INFORMATION MODAL -->
+
+ <div class="component-modal" id="motherboardModal" hidden>
+    <div class="component-modal-content">
+
+        <button class="modal-close" id="closeMotherboardModal"
+            aria-label="Close">&times;</button>
+
+        <h2 data-hu="Motherboard – Alaplap"
+            data-en="Motherboard">Motherboard – Alaplap</h2>
+
+        <p data-hu="Az alaplap kapcsolja össze a számítógép különböző alkatrészeit. Erre csatlakozik többek között a processzor, a memória, a videókártya és a háttértár."
+           data-en="The motherboard connects the different computer components. The CPU, memory, graphics card and storage devices are connected to it.">
+            Az alaplap kapcsolja össze a számítógép különböző alkatrészeit. Erre csatlakozik többek között a processzor, a memória, a videókártya és a háttértár.
+        </p>
+
+        <h3 data-hu="Mit érdemes tudni róla?"
+            data-en="What should you know?">Mit érdemes tudni róla?</h3>
+
+        <ul>
+            <li data-hu="Foglalat (Socket): meghatározza, milyen processzor illik az alaplapba."
+                data-en="Socket: determines which processor is compatible with the motherboard.">
+                Foglalat (Socket): meghatározza, milyen processzor illik az alaplapba.
+            </li>
+
+            <li data-hu="RAM-támogatás: megmutatja, milyen típusú és mennyiségű memóriát kezel."
+                data-en="RAM support: shows which memory types and capacities it supports.">
+                RAM-támogatás: megmutatja, milyen típusú és mennyiségű memóriát kezel.
+            </li>
+
+            <li data-hu="PCIe foglalatok: ide csatlakozhat például a videókártya és egyes SSD-k."
+                data-en="PCIe slots: used for components such as graphics cards and some SSDs.">
+                PCIe foglalatok: ide csatlakozhat például a videókártya és egyes SSD-k.
+            </li>
+
+            <li data-hu="Csatlakozók: USB, SATA, M.2 és egyéb csatlakozási lehetőségek."
+                data-en="Connectors: USB, SATA, M.2 and other connection options.">
+                Csatlakozók: USB, SATA, M.2 és egyéb csatlakozási lehetőségek.
+            </li>
+
+            <li data-hu="Méret: például ATX, Micro-ATX vagy Mini-ITX."
+                data-en="Form factor: for example ATX, Micro-ATX or Mini-ITX.">
+                Méret: például ATX, Micro-ATX vagy Mini-ITX.
+            </li>
+        </ul>
+
+    </div>
+ </div>
+
+ <!-- PSU INFORMATION MODAL -->
+
+ <div class="component-modal" id="psuModal" hidden>
+    <div class="component-modal-content">
+
+        <button class="modal-close" id="closePsuModal"
+            aria-label="Close">&times;</button>
+
+        <h2 data-hu="PSU – Tápegység"
+            data-en="PSU – Power Supply">PSU – Tápegység</h2>
+
+        <p data-hu="A tápegység biztosítja a számítógép alkatrészeinek szükséges elektromos energiát. Átalakítja a hálózati áramot a számítógép által használható feszültségekké."
+           data-en="The power supply provides the electrical energy needed by computer components. It converts mains electricity into voltages the computer can use.">
+            A tápegység biztosítja a számítógép alkatrészeinek szükséges elektromos energiát. Átalakítja a hálózati áramot a számítógép által használható feszültségekké.
+        </p>
+
+        <h3 data-hu="Mit érdemes tudni róla?"
+            data-en="What should you know?">Mit érdemes tudni róla?</h3>
+
+        <ul>
+            <li data-hu="Teljesítmény: wattban (W) adják meg, például 650 W vagy 750 W."
+                data-en="Power: measured in watts (W), for example 650 W or 750 W.">
+                Teljesítmény: wattban (W) adják meg, például 650 W vagy 750 W.
+            </li>
+
+            <li data-hu="80 PLUS minősítés: a tápegység energiahatékonyságáról ad információt."
+                data-en="80 PLUS certification: provides information about the power supply's energy efficiency.">
+                80 PLUS minősítés: a tápegység energiahatékonyságáról ad információt.
+            </li>
+
+            <li data-hu="Moduláris kábelezés: lehetővé teszi a szükségtelen kábelek eltávolítását."
+                data-en="Modular cabling: allows unused cables to be removed.">
+                Moduláris kábelezés: lehetővé teszi a szükségtelen kábelek eltávolítását.
+            </li>
+
+            <li data-hu="Csatlakozók: például 24 tűs alaplapi, CPU és PCIe tápcsatlakozók."
+                data-en="Connectors: for example 24-pin motherboard, CPU and PCIe power connectors.">
+                Csatlakozók: például 24 tűs alaplapi, CPU és PCIe tápcsatlakozók.
+            </li>
+
+            <li data-hu="Védelem: a jó minőségű tápegység különböző elektromos védelmi funkciókkal rendelkezik."
+                data-en="Protection: a good-quality power supply includes various electrical protection features.">
+                Védelem: a jó minőségű tápegység különböző elektromos védelmi funkciókkal rendelkezik.
+            </li>
+        </ul>
+
+    </div>
+ </div>
+
+ <!-- PC CASE INFORMATION MODAL -->
+
+ <div class="component-modal" id="caseModal" hidden>
+    <div class="component-modal-content">
+
+        <button class="modal-close" id="closeCaseModal"
+            aria-label="Close">&times;</button>
+
+        <h2 data-hu="PC Case – Gépház"
+            data-en="PC Case – Computer Case">PC Case – Gépház</h2>
+
+        <p data-hu="A számítógépház tárolja és védi a számítógép alkatrészeit. Megfelelő elrendezést és légáramlást biztosít a rendszer számára."
+           data-en="The computer case houses and protects the computer components. It provides proper layout and airflow for the system.">
+            A számítógépház tárolja és védi a számítógép alkatrészeit. Megfelelő elrendezést és légáramlást biztosít a rendszer számára.
+        </p>
+
+        <h3 data-hu="Mit érdemes tudni róla?"
+            data-en="What should you know?">Mit érdemes tudni róla?</h3>
+
+        <ul>
+            <li data-hu="Méret: például ATX, Micro-ATX vagy Mini-ITX alaplapokhoz."
+                data-en="Size: for example, cases designed for ATX, Micro-ATX or Mini-ITX motherboards.">
+                Méret: például ATX, Micro-ATX vagy Mini-ITX alaplapokhoz.
+            </li>
+
+            <li data-hu="Légáramlás: a ventilátorok segítenek a meleg levegő eltávolításában."
+                data-en="Airflow: fans help remove warm air from the case.">
+                Légáramlás: a ventilátorok segítenek a meleg levegő eltávolításában.
+            </li>
+
+            <li data-hu="Hűtés: fontos, hogy elegendő hely legyen a ventilátoroknak és a radiátoroknak."
+                data-en="Cooling: there should be enough space for fans and radiators.">
+                Hűtés: fontos, hogy elegendő hely legyen a ventilátoroknak és a radiátoroknak.
+            </li>
+
+            <li data-hu="Videókártya helye: ellenőrizni kell a maximális GPU-hosszt."
+                data-en="GPU clearance: check the maximum supported graphics card length.">
+                Videókártya helye: ellenőrizni kell a maximális GPU-hosszt.
+            </li>
+
+            <li data-hu="Kábelmenedzsment: segít rendezetten elvezetni a kábeleket."
+                data-en="Cable management: helps keep cables neatly organized.">
+                Kábelmenedzsment: segít rendezetten elvezetni a kábeleket.
+            </li>
+        </ul>
+
+    </div>
+ </div>
+
+ <!-- CPU COOLER INFORMATION MODAL -->
+
+ <div class="component-modal" id="coolerModal" hidden>
+    <div class="component-modal-content">
+
+        <button class="modal-close" id="closeCoolerModal"
+            aria-label="Close">&times;</button>
+
+        <h2 data-hu="CPU Cooler – Processzorhűtő"
+            data-en="CPU Cooler – Processor Cooler">
+            CPU Cooler – Processzorhűtő
+        </h2>
+
+        <p data-hu="A processzorhűtő feladata, hogy elvezesse a CPU működése közben keletkező hőt, és megfelelő hőmérsékleten tartsa a processzort."
+           data-en="The CPU cooler removes the heat generated by the processor and keeps it at a suitable operating temperature.">
+            A processzorhűtő feladata, hogy elvezesse a CPU működése közben keletkező hőt, és megfelelő hőmérsékleten tartsa a processzort.
+        </p>
+
+        <h3 data-hu="Mit érdemes tudni róla?"
+            data-en="What should you know?">
+            Mit érdemes tudni róla?
+        </h3>
+
+        <ul>
+            <li data-hu="Léghűtés: ventilátor és hűtőborda segítségével vezeti el a hőt."
+                data-en="Air cooling: removes heat using a fan and heatsink.">
+                Léghűtés: ventilátor és hűtőborda segítségével vezeti el a hőt.
+            </li>
+
+            <li data-hu="Vízhűtés (AIO): folyadék keringetésével szállítja el a hőt a radiátorhoz."
+                data-en="Liquid cooling (AIO): transfers heat using circulating liquid and a radiator.">
+                Vízhűtés (AIO): folyadék keringetésével szállítja el a hőt a radiátorhoz.
+            </li>
+
+            <li data-hu="Kompatibilitás: ellenőrizni kell a processzor foglalatát és a hűtő támogatását."
+                data-en="Compatibility: check the processor socket and cooler support.">
+                Kompatibilitás: ellenőrizni kell a processzor foglalatát és a hűtő támogatását.
+            </li>
+
+            <li data-hu="Hűtési teljesítmény: fontos, hogy a hűtő elég erős legyen a processzorhoz."
+                data-en="Cooling performance: the cooler must be powerful enough for the processor.">
+                Hűtési teljesítmény: fontos, hogy a hűtő elég erős legyen a processzorhoz.
+            </li>
+
+            <li data-hu="Hővezető paszta: segíti a hő átadását a processzor és a hűtő között."
+                data-en="Thermal paste: helps transfer heat between the processor and the cooler.">
+                Hővezető paszta: segíti a hő átadását a processzor és a hűtő között.
+            </li>
+        </ul>
+
+    </div>
+ </div>
+
+ </div>
+
+ </section>
+
+ <section class="pc-components" id="compatibility">
+
+    <div class="section-heading">
+        <h2 data-hu="Hogyan válassz kompatibilis alkatrészeket?"
+            data-en="How to Choose Compatible Components?">
+            Hogyan válassz kompatibilis alkatrészeket?
+        </h2>
+
+        <p data-hu="Nem minden számítógép-alkatrész működik együtt. Vásárlás előtt ezekre figyelj!"
+           data-en="Not all computer components work together. Keep these things in mind before buying!">
+            Nem minden számítógép-alkatrész működik együtt. Vásárlás előtt ezekre figyelj!
+        </p>
+    </div>
+
+    <div class="components-grid">
+
+        <div class="component-card">
+            <h3 data-hu="1. Processzor és alaplap"
+                data-en="1. CPU and Motherboard">1. Processzor és alaplap</h3>
+            <p data-hu="Ellenőrizd, hogy a processzor foglalata (socket) kompatibilis-e az alaplappal. Figyelj a támogatott processzorokra is!"
+               data-en="Check whether the CPU socket is compatible with the motherboard. Also check CPU support!">
+                Ellenőrizd, hogy a processzor foglalata (socket) kompatibilis-e az alaplappal. Figyelj a támogatott processzorokra is!
+            </p>
+        </div>
+
+        <div class="component-card">
+            <h3 data-hu="2. RAM és alaplap"
+                data-en="2. RAM and Motherboard">2. RAM és alaplap</h3>
+            <p data-hu="Nézd meg, hogy az alaplap DDR4 vagy DDR5 memóriát támogat-e. A két típus nem felcserélhető."
+               data-en="Check whether the motherboard supports DDR4 or DDR5 memory. These types are not interchangeable.">
+                Nézd meg, hogy az alaplap DDR4 vagy DDR5 memóriát támogat-e. A két típus nem felcserélhető.
+            </p>
+        </div>
+
+        <div class="component-card">
+            <h3 data-hu="3. Tápegység"
+                data-en="3. Power Supply">3. Tápegység</h3>
+            <p data-hu="A tápegység teljesítménye legyen elegendő az összes alkatrészhez. Ellenőrizd a szükséges tápcsatlakozókat is."
+               data-en="The power supply must provide enough power for all components. Check the required power connectors too.">
+                A tápegység teljesítménye legyen elegendő az összes alkatrészhez. Ellenőrizd a szükséges tápcsatlakozókat is.
+            </p>
+        </div>
+
+        <div class="component-card">
+            <h3 data-hu="4. Gépház mérete"
+                data-en="4. Case Size">4. Gépház mérete</h3>
+            <p data-hu="Ellenőrizd, hogy az alaplap, a videókártya és a processzorhűtő fizikailag elfér-e a gépházban."
+               data-en="Make sure the motherboard, graphics card and CPU cooler physically fit inside the case.">
+                Ellenőrizd, hogy az alaplap, a videókártya és a processzorhűtő fizikailag elfér-e a gépházban.
+            </p>
+        </div>
+
+        <div class="component-card">
+            <h3 data-hu="5. Hűtés"
+                data-en="5. Cooling">5. Hűtés</h3>
+            <p data-hu="Győződj meg róla, hogy a processzorhűtő megfelelő a processzorhoz, és a gépházban is elfér."
+               data-en="Make sure the CPU cooler is suitable for the processor and fits inside the case.">
+                Győződj meg róla, hogy a processzorhűtő megfelelő a processzorhoz, és a gépházban is elfér.
+            </p>
+        </div>
+
+        <div class="component-card">
+            <h3 data-hu="6. Videókártya"
+                data-en="6. Graphics Card">6. Videókártya</h3>
+            <p data-hu="Ellenőrizd a videókártya hosszát, a tápcsatlakozóit és a tápegység ajánlott teljesítményét."
+               data-en="Check the graphics card length, power connectors and recommended power supply capacity.">
+                Ellenőrizd a videókártya hosszát, a tápcsatlakozóit és a tápegység ajánlott teljesítményét.
+            </p>
+        </div>
+
+    </div>
+ </section>
+
+ <section class="pc-components" id="step1">
+
+    <div class="section-heading">
+        <h2 data-hu="1. lépés – Az alaplap előkészítése"
+            data-en="Step 1 – Preparing the Motherboard">
+            1. lépés – Az alaplap előkészítése
+        </h2>
+
+        <p data-hu="Mielőtt az alaplapot a gépházba szerelnénk, helyezzük be a legfontosabb alkatrészeket."
+           data-en="Before installing the motherboard into the case, let's install its main components.">
+            Mielőtt az alaplapot a gépházba szerelnénk, helyezzük be a legfontosabb alkatrészeket.
+        </p>
+    </div>
+
+    <div class="components-grid">
+
+        <div class="component-card">
+            <h3 data-hu="1. Processzor beszerelése"
+                data-en="1. Installing the CPU">1. Processzor beszerelése</h3>
+
+            <p data-hu="Nyisd ki a processzorfoglalat rögzítőmechanizmusát. Igazítsd a processzor jelölését az alaplap jelöléséhez, majd óvatosan helyezd a helyére. Ne nyomd bele erővel!"
+               data-en="Open the CPU socket retention mechanism. Align the CPU markings with the motherboard and gently place it into position. Never force it!">
+                Nyisd ki a processzorfoglalat rögzítőmechanizmusát. Igazítsd a processzor jelölését az alaplap jelöléséhez, majd óvatosan helyezd a helyére. Ne nyomd bele erővel!
+            </p>
+        </div>
+
+        <div class="component-card">
+            <h3 data-hu="2. RAM memória behelyezése"
+                data-en="2. Installing RAM">2. RAM memória behelyezése</h3>
+
+            <p data-hu="Nyisd ki a memóriafoglalat rögzítőfüleit. Igazítsd a RAM modul bevágását a foglalathoz, majd egyenletesen nyomd le, amíg megfelelően rögzül."
+               data-en="Open the memory slot clips. Align the notch on the RAM module and press evenly until it is securely installed.">
+                Nyisd ki a memóriafoglalat rögzítőfüleit. Igazítsd a RAM modul bevágását a foglalathoz, majd egyenletesen nyomd le, amíg megfelelően rögzül.
+            </p>
+        </div>
+
+        <div class="component-card">
+            <h3 data-hu="3. SSD beszerelése"
+                data-en="3. Installing the SSD">3. SSD beszerelése</h3>
+
+            <p data-hu="Az M.2 SSD-t ferdén illeszd a megfelelő foglalatba, majd óvatosan nyomd le és rögzítsd a csavarral vagy az alaplap saját rögzítőjével."
+               data-en="Insert the M.2 SSD into the slot at an angle, gently lower it and secure it with the screw or motherboard retention mechanism.">
+                Az M.2 SSD-t ferdén illeszd a megfelelő foglalatba, majd óvatosan nyomd le és rögzítsd a csavarral vagy az alaplap saját rögzítőjével.
+            </p>
+        </div>
+
+        <div class="component-card">
+            <h3 data-hu="4. Processzorhűtő felszerelése"
+                data-en="4. Installing the CPU Cooler">4. Processzorhűtő felszerelése</h3>
+
+            <p data-hu="A hűtő felszerelése előtt ellenőrizd a gyártó útmutatóját. Ha szükséges, vigyél fel megfelelő mennyiségű hővezető pasztát, majd rögzítsd a hűtőt."
+               data-en="Before installing the cooler, check the manufacturer's instructions. Apply thermal paste if needed, then secure the cooler.">
+                A hűtő felszerelése előtt ellenőrizd a gyártó útmutatóját. Ha szükséges, vigyél fel megfelelő mennyiségű hővezető pasztát, majd rögzítsd a hűtőt.
+            </p>
+        </div>
+
+    </div>
+ </section>
+
+ <section class="pc-components" id="step2">
+
+    <div class="section-heading">
+        <h2 data-hu="2. lépés – Az alaplap beszerelése"
+            data-en="Step 2 – Installing the Motherboard">
+            2. lépés – Az alaplap beszerelése
+        </h2>
+
+        <p data-hu="Most behelyezzük az előkészített alaplapot a számítógépházba."
+           data-en="Now we install the prepared motherboard into the computer case.">
+            Most behelyezzük az előkészített alaplapot a számítógépházba.
+        </p>
+    </div>
+
+    <div class="components-grid">
+
+        <div class="component-card">
+            <h3 data-hu="1. A gépház előkészítése"
+                data-en="1. Preparing the Case">1. A gépház előkészítése</h3>
+            <p data-hu="Vedd le a gépház oldallapjait, és ellenőrizd, hogy a távtartók az alaplap méretének megfelelő helyen vannak-e."
+               data-en="Remove the case side panels and check that the motherboard standoffs are in the correct positions.">
+                Vedd le a gépház oldallapjait, és ellenőrizd, hogy a távtartók az alaplap méretének megfelelő helyen vannak-e.
+            </p>
+        </div>
+
+        <div class="component-card">
+            <h3 data-hu="2. Hátlapi takarólemez"
+                data-en="2. I/O Shield">2. Hátlapi takarólemez</h3>
+            <p data-hu="Ha az alaplaphoz külön I/O takarólemez tartozik, szereld be a gépház hátuljába. Ha beépített, ezt a lépést kihagyhatod."
+               data-en="If your motherboard has a separate I/O shield, install it at the back of the case. Skip this step if it is integrated.">
+                Ha az alaplaphoz külön I/O takarólemez tartozik, szereld be a gépház hátuljába. Ha beépített, ezt a lépést kihagyhatod.
+            </p>
+        </div>
+
+        <div class="component-card">
+            <h3 data-hu="3. Az alaplap behelyezése"
+                data-en="3. Installing the Motherboard">3. Az alaplap behelyezése</h3>
+            <p data-hu="Óvatosan helyezd az alaplapot a gépházba, igazítsd a csatlakozókat és a rögzítőfuratokat a megfelelő helyre."
+               data-en="Carefully place the motherboard into the case and align its connectors and mounting holes.">
+                Óvatosan helyezd az alaplapot a gépházba, igazítsd a csatlakozókat és a rögzítőfuratokat a megfelelő helyre.
+            </p>
+        </div>
+
+        <div class="component-card">
+            <h3 data-hu="4. Az alaplap rögzítése"
+                data-en="4. Securing the Motherboard">4. Az alaplap rögzítése</h3>
+            <p data-hu="A megfelelő csavarokkal rögzítsd az alaplapot a távtartókhoz. A csavarokat ne húzd túl szorosra."
+               data-en="Secure the motherboard to the standoffs using the correct screws. Do not overtighten them.">
+                A megfelelő csavarokkal rögzítsd az alaplapot a távtartókhoz. A csavarokat ne húzd túl szorosra.
+            </p>
+        </div>
+
+    </div>
+ </section>
+
+ <section class="pc-components" id="step3">
+
+    <div class="section-heading">
+        <h2 data-hu="3. lépés – Tápegység és videókártya"
+            data-en="Step 3 – Power Supply and Graphics Card">
+            3. lépés – Tápegység és videókártya
+        </h2>
+
+        <p data-hu="Most beszereljük a számítógép energiaellátásáért felelős tápegységet és a videókártyát."
+           data-en="Now we install the power supply and the graphics card.">
+            Most beszereljük a számítógép energiaellátásáért felelős tápegységet és a videókártyát.
+        </p>
+    </div>
+
+    <div class="components-grid">
+
+        <div class="component-card">
+            <h3 data-hu="1. Tápegység elhelyezése"
+                data-en="1. Installing the PSU">1. Tápegység elhelyezése</h3>
+            <p data-hu="Helyezd a tápegységet a gépház erre kialakított részébe. Figyelj arra, hogy a ventilátora megfelelő szellőzést kapjon."
+               data-en="Place the power supply in its designated compartment. Make sure its fan has proper ventilation.">
+                Helyezd a tápegységet a gépház erre kialakított részébe. Figyelj arra, hogy a ventilátora megfelelő szellőzést kapjon.
+            </p>
+        </div>
+
+        <div class="component-card">
+            <h3 data-hu="2. Tápegység rögzítése"
+                data-en="2. Securing the PSU">2. Tápegység rögzítése</h3>
+            <p data-hu="A megfelelő csavarokkal rögzítsd a tápegységet a gépházhoz. Moduláris tápegységnél csatlakoztasd a szükséges kábeleket."
+               data-en="Secure the power supply to the case with the correct screws. With a modular PSU, connect the required cables.">
+                A megfelelő csavarokkal rögzítsd a tápegységet a gépházhoz. Moduláris tápegységnél csatlakoztasd a szükséges kábeleket.
+            </p>
+        </div>
+
+        <div class="component-card">
+            <h3 data-hu="3. Alaplap tápkábelei"
+                data-en="3. Motherboard Power Cables">3. Alaplap tápkábelei</h3>
+            <p data-hu="Csatlakoztasd a 24 pines alaplapi tápkábelt és a processzorhoz tartozó EPS tápkábelt a megfelelő csatlakozókhoz."
+               data-en="Connect the 24-pin motherboard power cable and the CPU EPS power cable to their correct connectors.">
+                Csatlakoztasd a 24 pines alaplapi tápkábelt és a processzorhoz tartozó EPS tápkábelt a megfelelő csatlakozókhoz.
+            </p>
+        </div>
+
+        <div class="component-card">
+            <h3 data-hu="4. Videókártya behelyezése"
+                data-en="4. Installing the GPU">4. Videókártya behelyezése</h3>
+            <p data-hu="Nyisd ki a megfelelő PCIe foglalat rögzítőfülét, távolítsd el a szükséges hátlapi takarólemezeket, majd egyenesen helyezd be a videókártyát."
+               data-en="Open the PCIe slot latch, remove the required expansion slot covers, then insert the graphics card straight into the slot.">
+                Nyisd ki a megfelelő PCIe foglalat rögzítőfülét, távolítsd el a szükséges hátlapi takarólemezeket, majd egyenesen helyezd be a videókártyát.
+            </p>
+        </div>
+
+        <div class="component-card">
+            <h3 data-hu="5. Videókártya rögzítése"
+                data-en="5. Securing the GPU">5. Videókártya rögzítése</h3>
+            <p data-hu="Rögzítsd a videókártyát a gépházhoz a megfelelő csavarokkal. Nagyobb kártyáknál használj megfelelő alátámasztást."
+               data-en="Secure the graphics card to the case with the correct screws. Use suitable support for larger cards.">
+                Rögzítsd a videókártyát a gépházhoz a megfelelő csavarokkal. Nagyobb kártyáknál használj megfelelő alátámasztást.
+            </p>
+        </div>
+
+        <div class="component-card">
+            <h3 data-hu="6. Videókártya tápkábele"
+                data-en="6. GPU Power Cable">6. Videókártya tápkábele</h3>
+            <p data-hu="Csatlakoztasd a videókártyához előírt tápkábelt. Ellenőrizd, hogy a csatlakozó teljesen a helyére került-e."
+               data-en="Connect the required GPU power cable. Make sure the connector is fully seated.">
+                Csatlakoztasd a videókártyához előírt tápkábelt. Ellenőrizd, hogy a csatlakozó teljesen a helyére került-e.
+            </p>
+        </div>
+
+    </div>
+ </section>
+
+ <section class="pc-components" id="step4">
+
+    <div class="section-heading">
+        <h2 data-hu="4. lépés – Első bekapcsolás és rendszertelepítés"
+            data-en="Step 4 – First Boot and Operating System Installation">
+            4. lépés – Első bekapcsolás és rendszertelepítés
+        </h2>
+
+        <p data-hu="Az alkatrészek beszerelése után következik az első indítás és a számítógép beállítása."
+           data-en="After installing all components, it is time for the first boot and system setup.">
+            Az alkatrészek beszerelése után következik az első indítás és a számítógép beállítása.
+        </p>
+    </div>
+
+    <div class="components-grid">
+
+        <div class="component-card">
+            <h3 data-hu="1. Ellenőrzés bekapcsolás előtt"
+                data-en="1. Before Powering On">1. Ellenőrzés bekapcsolás előtt</h3>
+            <p data-hu="Ellenőrizd a tápkábeleket, a RAM rögzítését, a videókártyát és a hűtő csatlakozását. Győződj meg róla, hogy nincs bent szerszám vagy felesleges csavar."
+               data-en="Check the power cables, RAM, graphics card and cooler connections. Make sure no tools or loose screws remain inside.">
+                Ellenőrizd a tápkábeleket, a RAM rögzítését, a videókártyát és a hűtő csatlakozását. Győződj meg róla, hogy nincs bent szerszám vagy felesleges csavar.
+            </p>
+        </div>
+
+        <div class="component-card">
+            <h3 data-hu="2. Első bekapcsolás"
+                data-en="2. First Power On">2. Első bekapcsolás</h3>
+            <p data-hu="Csatlakoztasd a monitort, a billentyűzetet és az egeret. Kapcsold be a tápegységet, majd indítsd el a számítógépet."
+               data-en="Connect the monitor, keyboard and mouse. Switch on the power supply and start the computer.">
+                Csatlakoztasd a monitort, a billentyűzetet és az egeret. Kapcsold be a tápegységet, majd indítsd el a számítógépet.
+            </p>
+        </div>
+
+        <div class="component-card">
+            <h3 data-hu="3. BIOS megnyitása"
+                data-en="3. Entering the BIOS">3. BIOS megnyitása</h3>
+            <p data-hu="Indításkor nyomd meg az alaplap kézikönyvében megadott BIOS-gombot, általában a Delete vagy az F2 billentyűt. Ellenőrizd, hogy felismeri-e a processzort, a memóriát és az SSD-t."
+               data-en="During startup, press the BIOS key specified in your motherboard manual, usually Delete or F2. Check whether the CPU, RAM and SSD are detected.">
+                Indításkor nyomd meg az alaplap kézikönyvében megadott BIOS-gombot, általában a Delete vagy az F2 billentyűt. Ellenőrizd, hogy felismeri-e a processzort, a memóriát és az SSD-t.
+            </p>
+        </div>
+
+        <div class="component-card">
+            <h3 data-hu="4. Windows telepítése"
+                data-en="4. Installing Windows">4. Windows telepítése</h3>
+            <p data-hu="Készíts hivatalos Windows telepítő USB-meghajtót. Indítsd el róla a számítógépet, majd kövesd a telepítő utasításait."
+               data-en="Create an official Windows installation USB drive. Boot from it and follow the installation instructions.">
+                Készíts hivatalos Windows telepítő USB-meghajtót. Indítsd el róla a számítógépet, majd kövesd a telepítő utasításait.
+            </p>
+        </div>
+
+        <div class="component-card">
+            <h3 data-hu="5. Illesztőprogramok telepítése"
+                data-en="5. Installing Drivers">5. Illesztőprogramok telepítése</h3>
+            <p data-hu="Telepítsd az alaplaphoz szükséges chipset-, hálózati és hangillesztőprogramokat, valamint a videókártya hivatalos driverét."
+               data-en="Install the required motherboard chipset, network and audio drivers, as well as the official graphics card driver.">
+                Telepítsd az alaplaphoz szükséges chipset-, hálózati és hangillesztőprogramokat, valamint a videókártya hivatalos driverét.
+            </p>
+        </div>
+
+        <div class="component-card">
+            <h3 data-hu="6. Windows Update"
+                data-en="6. Windows Update">6. Windows Update</h3>
+            <p data-hu="Nyisd meg a Windows Update beállításait, telepítsd az elérhető frissítéseket, majd indítsd újra a számítógépet, ha szükséges."
+               data-en="Open Windows Update, install available updates and restart the computer if required.">
+                Nyisd meg a Windows Update beállításait, telepítsd az elérhető frissítéseket, majd indítsd újra a számítógépet, ha szükséges.
+            </p>
+        </div>
+
+    </div>
+ </section>
+
+ <section class="pc-components" id="build-checklist">
+
+    <div class="section-heading">
+        <h2 data-hu="PC-építési ellenőrzőlista"
+            data-en="PC Building Checklist">
+            PC-építési ellenőrzőlista
+        </h2>
+
+        <p data-hu="Jelöld be azokat a lépéseket, amelyeket már elvégeztél!"
+           data-en="Check off the steps you have already completed!">
+            Jelöld be azokat a lépéseket, amelyeket már elvégeztél!
+        </p>
+    </div>
+
+    <div class="checklist-card">
+
+        <div class="checklist-progress">
+            <span id="progressText">0 / 12 kész</span>
+            <div class="progress-track">
+                <div id="progressBar"></div>
+            </div>
+        </div>
+
+        <div class="checklist-items">
+
+            <label class="checklist-item">
+                <input type="checkbox">
+                <span data-hu="A megfelelő alkatrészek kiválasztása" data-en="Choosing compatible components">A megfelelő alkatrészek kiválasztása</span>
+            </label>
+
+            <label class="checklist-item">
+                <input type="checkbox">
+                <span data-hu="A processzor beszerelése" data-en="Installing the CPU">A processzor beszerelése</span>
+            </label>
+
+            <label class="checklist-item">
+                <input type="checkbox">
+                <span data-hu="A RAM memória behelyezése" data-en="Installing the RAM">A RAM memória behelyezése</span>
+            </label>
+
+            <label class="checklist-item">
+                <input type="checkbox">
+                <span data-hu="Az SSD beszerelése" data-en="Installing the SSD">Az SSD beszerelése</span>
+            </label>
+
+            <label class="checklist-item">
+                <input type="checkbox">
+                <span data-hu="A processzorhűtő felszerelése" data-en="Installing the CPU cooler">A processzorhűtő felszerelése</span>
+            </label>
+
+            <label class="checklist-item">
+                <input type="checkbox">
+                <span data-hu="Az alaplap beszerelése" data-en="Installing the motherboard">Az alaplap beszerelése</span>
+            </label>
+
+            <label class="checklist-item">
+                <input type="checkbox">
+                <span data-hu="A tápegység beszerelése" data-en="Installing the power supply">A tápegység beszerelése</span>
+            </label>
+
+            <label class="checklist-item">
+                <input type="checkbox">
+                <span data-hu="A videókártya beszerelése" data-en="Installing the graphics card">A videókártya beszerelése</span>
+            </label>
+
+            <label class="checklist-item">
+                <input type="checkbox">
+                <span data-hu="A kábelek ellenőrzése" data-en="Checking all cables">A kábelek ellenőrzése</span>
+            </label>
+
+            <label class="checklist-item">
+                <input type="checkbox">
+                <span data-hu="Az első bekapcsolás" data-en="First power on">Az első bekapcsolás</span>
+            </label>
+
+            <label class="checklist-item">
+                <input type="checkbox">
+                <span data-hu="A Windows telepítése" data-en="Installing Windows">A Windows telepítése</span>
+            </label>
+
+            <label class="checklist-item">
+                <input type="checkbox">
+                <span data-hu="A driverek és frissítések telepítése" data-en="Installing drivers and updates">A driverek és frissítések telepítése</span>
+            </label>
+
+        </div>
+    </div>
+ </section>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>

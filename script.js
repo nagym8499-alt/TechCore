@@ -223,3 +223,306 @@ if (contactForm && contactStatus) {
                 : "Send message";
     });
 }
+
+
+// PC BUILDING CHECKLIST
+
+const checklistItems = document.querySelectorAll(
+    '#build-checklist .checklist-item input'
+);
+
+const progressBar = document.getElementById('progressBar');
+const progressText = document.getElementById('progressText');
+
+const checklistStorageKey = 'techcore-pc-checklist';
+
+function saveChecklist() {
+    const checkedItems = Array.from(checklistItems).map(item => item.checked);
+
+    localStorage.setItem(
+        checklistStorageKey,
+        JSON.stringify(checkedItems)
+    );
+}
+
+function loadChecklist() {
+    const savedItems = JSON.parse(
+        localStorage.getItem(checklistStorageKey) || '[]'
+    );
+
+    checklistItems.forEach((item, index) => {
+        item.checked = savedItems[index] === true;
+    });
+}
+
+function updateChecklistProgress() {
+    const completed = document.querySelectorAll(
+        '#build-checklist .checklist-item input:checked'
+    ).length;
+
+    const total = checklistItems.length;
+    const percentage = total === 0 ? 0 : (completed / total) * 100;
+
+    progressBar.style.width = percentage + '%';
+    progressText.textContent = `${completed} / ${total} kész`;
+
+    saveChecklist();
+}
+
+loadChecklist();
+updateChecklistProgress();
+
+checklistItems.forEach(item => {
+    item.addEventListener('change', updateChecklistProgress);
+});
+
+/* GPU INFORMATION MODAL */
+
+const gpuModal = document.getElementById('gpuModal');
+const gpuOpenButton = document.getElementById('gpuMoreButton');
+const gpuCloseButton = document.getElementById('closeGpuModal');
+
+if (gpuModal && gpuOpenButton && gpuCloseButton) {
+
+    gpuOpenButton.addEventListener('click', () => {
+        gpuModal.hidden = false;
+    });
+
+    gpuCloseButton.addEventListener('click', () => {
+        gpuModal.hidden = true;
+    });
+
+    gpuModal.addEventListener('click', (event) => {
+        if (event.target === gpuModal) {
+            gpuModal.hidden = true;
+        }
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            gpuModal.hidden = true;
+        }
+    });
+}
+
+/* CPU INFORMATION MODAL */
+
+const cpuModal = document.getElementById('cpuModal');
+const cpuOpenButton = document.getElementById('cpuMoreButton');
+const cpuCloseButton = document.getElementById('closeCpuModal');
+
+if (cpuModal && cpuOpenButton && cpuCloseButton) {
+
+    cpuOpenButton.addEventListener('click', () => {
+        cpuModal.hidden = false;
+    });
+
+    cpuCloseButton.addEventListener('click', () => {
+        cpuModal.hidden = true;
+    });
+
+    cpuModal.addEventListener('click', (event) => {
+        if (event.target === cpuModal) {
+            cpuModal.hidden = true;
+        }
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            cpuModal.hidden = true;
+        }
+    });
+}
+
+/* RAM INFORMATION MODAL */
+
+const ramModal = document.getElementById('ramModal');
+const ramOpenButton = document.getElementById('ramMoreButton');
+const ramCloseButton = document.getElementById('closeRamModal');
+
+if (ramModal && ramOpenButton && ramCloseButton) {
+
+    ramOpenButton.addEventListener('click', () => {
+        ramModal.hidden = false;
+    });
+
+    ramCloseButton.addEventListener('click', () => {
+        ramModal.hidden = true;
+    });
+
+    ramModal.addEventListener('click', (event) => {
+        if (event.target === ramModal) {
+            ramModal.hidden = true;
+        }
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            ramModal.hidden = true;
+        }
+    });
+}
+
+/* SSD INFORMATION MODAL */
+
+const ssdModal = document.getElementById('ssdModal');
+const ssdOpenButton = document.getElementById('ssdMoreButton');
+const ssdCloseButton = document.getElementById('closeSsdModal');
+
+if (ssdModal && ssdOpenButton && ssdCloseButton) {
+
+    ssdOpenButton.addEventListener('click', () => {
+        ssdModal.hidden = false;
+    });
+
+    ssdCloseButton.addEventListener('click', () => {
+        ssdModal.hidden = true;
+    });
+
+    ssdModal.addEventListener('click', (event) => {
+        if (event.target === ssdModal) {
+            ssdModal.hidden = true;
+        }
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            ssdModal.hidden = true;
+        }
+    });
+}
+
+/* MOTHERBOARD INFORMATION MODAL */
+
+const motherboardModal = document.getElementById('motherboardModal');
+const motherboardOpenButton = document.getElementById('motherboardMoreButton');
+const motherboardCloseButton = document.getElementById('closeMotherboardModal');
+
+if (motherboardModal && motherboardOpenButton && motherboardCloseButton) {
+
+    motherboardOpenButton.addEventListener('click', () => {
+        motherboardModal.hidden = false;
+    });
+
+    motherboardCloseButton.addEventListener('click', () => {
+        motherboardModal.hidden = true;
+    });
+
+    motherboardModal.addEventListener('click', (event) => {
+        if (event.target === motherboardModal) {
+            motherboardModal.hidden = true;
+        }
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            motherboardModal.hidden = true;
+        }
+    });
+}
+
+/* PSU INFORMATION MODAL */
+
+const psuModal = document.getElementById('psuModal');
+const psuOpenButton = document.getElementById('psuMoreButton');
+const psuCloseButton = document.getElementById('closePsuModal');
+
+if (psuModal && psuOpenButton && psuCloseButton) {
+    psuOpenButton.addEventListener('click', () => {
+        psuModal.hidden = false;
+    });
+
+    psuCloseButton.addEventListener('click', () => {
+        psuModal.hidden = true;
+    });
+
+    psuModal.addEventListener('click', (event) => {
+        if (event.target === psuModal) {
+            psuModal.hidden = true;
+        }
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            psuModal.hidden = true;
+        }
+    });
+}
+
+/* PC CASE INFORMATION MODAL */
+
+const caseModal = document.getElementById('caseModal');
+const caseOpenButton = document.getElementById('caseMoreButton');
+const caseCloseButton = document.getElementById('closeCaseModal');
+
+if (caseModal && caseOpenButton && caseCloseButton) {
+    caseOpenButton.addEventListener('click', () => {
+        caseModal.hidden = false;
+    });
+
+    caseCloseButton.addEventListener('click', () => {
+        caseModal.hidden = true;
+    });
+
+    caseModal.addEventListener('click', (event) => {
+        if (event.target === caseModal) {
+            caseModal.hidden = true;
+        }
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            caseModal.hidden = true;
+        }
+    });
+}
+
+/* CPU COOLER INFORMATION MODAL */
+
+const coolerModal = document.getElementById('coolerModal');
+const coolerOpenButton = document.getElementById('coolerMoreButton');
+const coolerCloseButton = document.getElementById('closeCoolerModal');
+
+if (coolerModal && coolerOpenButton && coolerCloseButton) {
+    coolerOpenButton.addEventListener('click', () => {
+        coolerModal.hidden = false;
+    });
+
+    coolerCloseButton.addEventListener('click', () => {
+        coolerModal.hidden = true;
+    });
+
+    coolerModal.addEventListener('click', (event) => {
+        if (event.target === coolerModal) {
+            coolerModal.hidden = true;
+        }
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            coolerModal.hidden = true;
+        }
+    });
+}
+
+/* TECHCORE PC BUILD PLANNER */
+
+const cpuSelect = document.getElementById('cpuSelect');
+const builderTotal = document.getElementById('builderTotal');
+
+function updateBuilderTotal() {
+    if (!builderTotal) return;
+
+    let total = 0;
+
+    if (cpuSelect && cpuSelect.value !== '') {
+        total += Number(cpuSelect.value);
+    }
+
+    builderTotal.textContent = total.toLocaleString('hu-HU') + ' €';
+}
+
+if (cpuSelect && builderTotal) {
+    cpuSelect.addEventListener('change', updateBuilderTotal);
+    updateBuilderTotal();
+}
