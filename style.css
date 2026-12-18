@@ -1813,3 +1813,164 @@ footer {
         padding: 10px;
     }
 }
+
+/* SSD GUIDE ARTICLE DESIGN */
+
+.article-page {
+    max-width: 1100px;
+    margin: 60px auto;
+    padding: 0 25px;
+}
+
+.article-hero {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.article-category {
+    display: inline-block;
+    color: #38bdf8;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.article-hero h1 {
+    font-size: clamp(32px, 5vw, 52px);
+    color: #ffffff;
+    margin-bottom: 20px;
+}
+
+.article-lead {
+    max-width: 800px;
+    margin: 0 auto 25px;
+    color: #b8c5d6;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.article-meta {
+    color: #8493a8;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.article-main-image {
+    width: 100%;
+    max-height: 480px;
+    object-fit: cover;
+    border-radius: 18px;
+    margin-top: 20px;
+}
+
+.article-content {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.article-section {
+    margin-bottom: 55px;
+}
+
+.article-section h2 {
+    color: #38bdf8;
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.article-section h3 {
+    color: #ffffff;
+    font-size: 21px;
+    margin-top: 28px;
+    margin-bottom: 12px;
+}
+
+.article-section p,
+.article-section li {
+    color: #cbd5e1;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.article-section ul {
+    padding-left: 25px;
+    margin: 15px 0;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin: 25px 0;
+    border-radius: 12px;
+}
+
+.article-section table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #111827;
+}
+
+.article-section th,
+.article-section td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid #263449;
+    color: #cbd5e1;
+}
+
+.article-section th {
+    background: #12304a;
+    color: #38bdf8;
+}
+
+.recommendation-card {
+    background: linear-gradient(135deg, #10243b, #142d46);
+    border: 1px solid #2563eb;
+    border-radius: 15px;
+    padding: 25px;
+    margin-top: 25px;
+}
+
+.recommendation-card h3 {
+    color: #38bdf8;
+    margin-top: 0;
+}
+
+.article-footer {
+    text-align: center;
+    padding: 35px 15px;
+    border-top: 1px solid #263449;
+    margin-top: 50px;
+    color: #94a3b8;
+}
+
+.article-footer a {
+    color: #38bdf8;
+    text-decoration: none;
+}
+
+.article-footer a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    .article-page {
+        margin: 35px auto;
+        padding: 0 16px;
+    }
+
+    .article-section h2 {
+        font-size: 23px;
+    }
+
+    .article-section th,
+    .article-section td {
+        padding: 11px;
+        font-size: 13px;
+    }
+
+    .article-lead {
+        font-size: 16px;
+    }
+}
