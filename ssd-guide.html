@@ -25,23 +25,38 @@
 
 <body>
 
-    <!-- HEADER -->
-    <header>
-        <div class="logo">
-            <a href="index.html">TechCore</a>
-        </div>
+    
+ <!-- HEADER -->
+ <header class="header ssd-guide-header">
 
-        <button id="mobileMenuButton" class="mobile-menu-button">☰</button>
+    <a href="index.html" class="logo">
+        <span>TC</span> TechCore
+    </a>
 
-        <nav id="mainNavigation">
-            <a href="index.html#home">Főoldal</a>
-            <a href="comparison.html">GPU összehasonlító</a>
-            <a href="pc-epites.html">PC építési útmutató</a>
-            <a href="contact.html">Kapcsolat</a>
-        </nav>
+    <button
+        class="mobile-menu-button"
+        id="mobileMenuButton"
+        aria-label="Menü megnyitása"
+        aria-expanded="false"
+        aria-controls="mainNavigation">
+        ☰
+    </button>
 
-        <button id="languageButton">EN</button>
-    </header>
+    <nav class="navigation" id="mainNavigation">
+        <a href="index.html#home">Főoldal</a>
+        <a href="index.html#categories">Kategóriák</a>
+        <a href="index.html#articles">Cikkek</a>
+        <a href="comparison.html">GPU összehasonlító</a>
+        <a href="pc-epites.html">PC építési útmutató</a>
+        <a href="contact.html">Kapcsolat</a>
+    </nav>
+
+    <button id="languageButton" class="language-button">
+        EN
+    </button>
+
+ </header>
+
 
     <!-- ARTICLE -->
  <main>
@@ -70,7 +85,7 @@
         </div>
 
         <img
-            src="ssd.jpg"
+            src="images/ssd.jpg"
             alt="SSD háttértár"
             class="article-main-image"
         >
