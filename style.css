@@ -1974,3 +1974,65 @@ footer {
         font-size: 16px;
     }
 }
+
+/* SSD GUIDE HEADER FIX */
+
+.ssd-guide-header {
+    min-height: 75px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #0d1423;
+    border-bottom: 1px solid #1c2a40;
+    position: relative;
+    z-index: 1000;
+}
+
+.ssd-guide-header .logo {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.ssd-guide-header .logo span {
+    color: #2589ff;
+}
+
+.ssd-guide-header .navigation {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.ssd-guide-header .navigation a {
+    color: #bdc9dc;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.ssd-guide-header .navigation a:hover {
+    color: #2589ff;
+}
+
+.ssd-guide-header .language-button {
+    background: #2589ff;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    padding: 10px 17px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+@media (max-width: 900px) {
+    .ssd-guide-header {
+        padding: 0 5%;
+    }
+
+    .ssd-guide-header .navigation {
+        gap: 12px;
+    }
+}
