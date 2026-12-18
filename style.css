@@ -2036,3 +2036,48 @@ footer {
         gap: 12px;
     }
 }
+
+.instagram-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    margin-top: 12px;
+    padding: 10px 18px;
+    border: 1px solid #287bff;
+    border-radius: 8px;
+    transition: 0.3s ease;
+}
+
+.instagram-link i {
+    font-size: 22px;
+    color: #e879f9;
+}
+
+.instagram-link:hover {
+    background: #1769e0;
+    transform: translateY(-2px);
+}
+
+.header-instagram {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    margin: 0 12px;
+    color: #ffffff;
+    font-size: 23px;
+    text-decoration: none;
+    border: 1px solid #287bff;
+    border-radius: 10px;
+    transition: 0.3s ease;
+}
+
+.header-instagram:hover {
+    color: #e879f9;
+    background: rgba(40, 123, 255, 0.15);
+    transform: translateY(-2px);
+}

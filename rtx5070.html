@@ -36,6 +36,8 @@
     <!-- TECHCORE FAVICON -->
     <link rel="icon" href="favicon.ico" type="image/x-icon">
     <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
 </head>
 
@@ -71,9 +73,19 @@
            data-en="Articles">Cikkek</a>
     </nav>
 
-    <button id="languageButton" class="language-button">
-        EN
-    </button>
+    
+ <a href="https://www.instagram.com/techcore.hu/"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="header-instagram"
+   aria-label="TechCore Instagram">
+    <i class="fab fa-instagram"></i>
+ </a>
+
+ <button id="languageButton" class="language-button">
+    EN
+ </button>
+
 </header>
 
 
@@ -210,10 +222,27 @@
     <div id="reviewsList"></div>
 </section>
 
+
 <footer>
-    <p>© 2026 TechCore. All rights reserved.</p>
-    <p>Hardware. Performance. Innovation.</p>
+    <p>© 2026 TechCore</p>
+
+    <p data-hu="PC hardverek • Játék • Technológia"
+       data-en="PC Hardware • Gaming • Technology">
+        PC hardverek • Játék • Technológia
+    </p>
+
+    <a href="https://www.instagram.com/techcore.hu/"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="instagram-link">
+        <i class="fab fa-instagram"></i>
+        <span data-hu="Kövess minket Instagramon!"
+              data-en="Follow us on Instagram!">
+            Kövess minket Instagramon!
+        </span>
+    </a>
 </footer>
+
 
 <script src="script.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
