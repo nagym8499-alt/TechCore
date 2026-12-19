@@ -11,24 +11,24 @@ function applyLanguage(language) {
 
     // Szövegek fordítása
     document.querySelectorAll("[data-hu][data-en]").forEach(element => {
-        element.innerHTML = element.dataset[language];
+        element.textContent = element.dataset[language];
     });
 
     // Keresőmezők placeholder szövege
     document.querySelectorAll("[data-placeholder-hu][data-placeholder-en]").forEach(element => {
         element.placeholder = language === "hu"
-    ? element.dataset.placeholderHu
-    : element.dataset.placeholderEn;
+            ? element.dataset.placeholderHu
+            : element.dataset.placeholderEn;
     });
 
     // Akadálymentes címkék fordítása
     document.querySelectorAll("[data-aria-hu][data-aria-en]").forEach(element => {
         element.setAttribute(
-        "aria-label",
-        language === "hu"
-        ? element.dataset.ariaHu
-        : element.dataset.ariaEn
-     );
+            "aria-label",
+            language === "hu"
+                ? element.dataset.ariaHu
+                : element.dataset.ariaEn
+        );
     });
 
     // Nyelvváltó gomb
