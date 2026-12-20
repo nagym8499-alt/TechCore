@@ -2132,3 +2132,187 @@ footer {
         font-size: 15px;
     }
 }
+#compatibilityResult {
+    white-space: pre-line;
+    line-height: 1.8;
+    margin-top: 15px;
+}
+
+.builder-summary {
+    background: linear-gradient(145deg, #111c30, #0b1220);
+    border: 1px solid rgba(96, 165, 250, 0.25);
+    border-radius: 18px;
+    padding: 30px;
+    margin-top: 35px;
+    color: #e5e7eb;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.builder-summary h2 {
+    color: #60a5fa;
+    font-size: 26px;
+    margin-bottom: 25px;
+}
+
+#buildDetails p {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 15px;
+    margin: 0;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+    color: #cbd5e1;
+}
+
+#buildDetails span {
+    color: #93c5fd;
+    font-weight: 600;
+    text-align: right;
+}
+
+#totalPrice {
+    color: #22c55e;
+    font-size: 32px;
+    margin-top: 25px;
+}
+
+#compatibilityResult {
+    white-space: pre-line;
+    line-height: 1.8;
+    margin-top: 20px;
+}
+
+@media (max-width: 600px) {
+    .builder-summary {
+        padding: 20px;
+    }
+
+    #buildDetails p {
+        font-size: 14px;
+        padding: 10px 5px;
+    }
+}
+
+/* PC BUILDER – ALKATRÉSZVÁLASZTÓ */
+
+.builder-components {
+    max-width: 1000px;
+    margin: 60px auto 35px;
+    padding: 30px;
+    background: linear-gradient(145deg, #111c30, #0b1220);
+    border: 1px solid rgba(96, 165, 250, 0.2);
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.builder-components h2 {
+    color: #60a5fa;
+    font-size: 26px;
+    margin-bottom: 25px;
+}
+
+.component-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.component-item {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 17px;
+    background: rgba(30, 41, 59, 0.55);
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    border-radius: 12px;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.component-item:hover {
+    border-color: #3b82f6;
+    transform: translateY(-2px);
+}
+
+.component-item label {
+    color: #e2e8f0;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.component-item select {
+    width: 100%;
+    padding: 12px;
+    color: #e2e8f0;
+    background: #0b1220;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    outline: none;
+}
+
+.component-item select:focus {
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.15);
+}
+
+.component-item select option {
+    background: #111c30;
+    color: #e2e8f0;
+}
+
+@media (max-width: 650px) {
+    .builder-components {
+        margin: 35px 15px;
+        padding: 20px;
+    }
+
+    .component-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .builder-components h2 {
+        font-size: 22px;
+    }
+}
+/* PC BUILDER – MENTÉS GOMBOK */
+
+.builder-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.builder-actions button {
+    padding: 13px 20px;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.builder-actions button:hover {
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    transform: translateY(-2px);
+}
+
+#saveMessage {
+    margin-top: 15px;
+    font-weight: 600;
+}
+
+@media (max-width: 600px) {
+    .builder-actions {
+        flex-direction: column;
+    }
+
+    .builder-actions button {
+        width: 100%;
+    }
+}

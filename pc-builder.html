@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PC Builder – TechCore</title>
+    <meta name="description" content="Állítsd össze saját számítógépedet a TechCore PC Builder segítségével!">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+</head>
+
+<body>
+
+<header class="header">
+    <a href="index.html" class="logo">
+        <span>TC</span> TechCore
+    </a>
+
+    <nav class="navigation">
+        <a href="index.html">Főoldal</a>
+        <a href="comparison.html">GPU összehasonlító</a>
+        <a href="pc-epites.html">PC építési útmutató</a>
+    </nav>
+</header>
+
+<main class="pc-builder-page">
+
+    <section class="pc-guide-hero">
+        <h1>TechCore PC Builder</h1>
+        <p>Állítsd össze saját számítógépedet!</p>
+    </section>
+
+    <section class="builder-container">
+
+        
+     <div id="builder-components" class="builder-components">
+
+        <h2>Válaszd ki az alkatrészeket!</h2>
+
+        <div class="component-grid">
+
+            <div class="component-item">
+                <label for="cpuSelect">Processzor (CPU)</label>
+                <select id="cpuSelect" onchange="checkCompatibility(); calculateTotal()">
+                    <option value="180" data-socket="AM4">AMD Ryzen 5 5600 – 180 €</option>
+                    <option value="220" data-socket="AM5">AMD Ryzen 5 7600 – 220 €</option>
+                    <option value="280" data-socket="AM5">AMD Ryzen 7 7700 – 280 €</option>
+                </select>
+            </div>
+
+            <div class="component-item">
+                <label for="gpuSelect">Videókártya (GPU)</label>
+                <select id="gpuSelect" onchange="checkCompatibility(); calculateTotal()">
+                    <option value="300" data-power="550" data-length="220">RTX 5060 – 300 €</option>
+                    <option value="550" data-power="650" data-length="300">RTX 5070 – 550 €</option>
+                    <option value="650" data-power="750" data-length="320">RX 9070 – 650 €</option>
+                </select>
+            </div>
+
+            <div class="component-item">
+                <label for="ramSelect">Memória (RAM)</label>
+                <select id="ramSelect" onchange="checkCompatibility(); calculateTotal()">
+                    <option value="50" data-ram="DDR4">16 GB DDR4 – 50 €</option>
+                    <option value="75" data-ram="DDR4">32 GB DDR4 – 75 €</option>
+                    <option value="90" data-ram="DDR5">16 GB DDR5 – 90 €</option>
+                    <option value="120" data-ram="DDR5">32 GB DDR5 – 120 €</option>
+                </select>
+            </div>
+
+            <div class="component-item">
+                <label for="motherboardSelect">Alaplap</label>
+                <select id="motherboardSelect" onchange="checkCompatibility(); calculateTotal()">
+                    <option value="90" data-socket="AM4" data-ram="DDR4" data-size="mATX">AMD AM4 – 90 €</option>
+                    <option value="120" data-socket="AM5" data-ram="DDR5" data-size="ATX">AMD AM5 – 120 €</option>
+                    <option value="140" data-socket="LGA1700" data-ram="DDR4" data-size="ATX">Intel LGA1700 – 140 €</option>
+                    <option value="180" data-socket="LGA1851" data-ram="DDR5" data-size="ATX">Intel LGA1851 – 180 €</option>
+                </select>
+            </div>
+
+            <div class="component-item">
+                <label for="ssdSelect">SSD (Háttértár)</label>
+                <select id="ssdSelect" onchange="checkCompatibility(); calculateTotal()">
+                    <option value="45">500 GB NVMe – 45 €</option>
+                    <option value="65">1 TB NVMe – 65 €</option>
+                    <option value="110">2 TB NVMe – 110 €</option>
+                    <option value="150">2 TB PCIe 5.0 – 150 €</option>
+                </select>
+            </div>
+
+            <div class="component-item">
+                <label for="psuSelect">Tápegység (PSU)</label>
+                <select id="psuSelect" onchange="checkCompatibility(); calculateTotal()">
+                    <option value="60" data-watt="550">550 W – 60 €</option>
+                    <option value="80" data-watt="650">650 W – 80 €</option>
+                    <option value="100" data-watt="750">750 W – 100 €</option>
+                    <option value="130" data-watt="850">850 W – 130 €</option>
+                    <option value="170" data-watt="1000">1000 W – 170 €</option>
+                </select>
+            </div>
+
+            <div class="component-item">
+                <label for="caseSelect">Számítógépház</label>
+                <select id="caseSelect" onchange="checkCompatibility(); calculateTotal()">
+                    <option value="50" data-size="mATX" data-gpu-max="250" data-cooler-max="150">Micro-ATX ház – 50 €</option>
+                    <option value="75" data-size="mATX" data-gpu-max="280" data-cooler-max="160">Kompakt gaming ház – 75 €</option>
+                    <option value="95" data-size="ATX" data-gpu-max="350" data-cooler-max="165">Montech XR – 95 €</option>
+                    <option value="130" data-size="ATX" data-gpu-max="380" data-cooler-max="175">Prémium ATX RGB ház – 130 €</option>
+                    <option value="150" data-size="EATX" data-gpu-max="400" data-cooler-max="180">Nagy E-ATX ház – 150 €</option>
+                </select>
+            </div>
+
+            <div class="component-item">
+                <label for="coolerSelect">Processzorhűtő</label>
+                <select id="coolerSelect" onchange="checkCompatibility(); calculateTotal()">
+                    <option value="25" data-height="45">AMD gyári hűtő – 25 €</option>
+                    <option value="45" data-height="155">120 mm toronyhűtő – 45 €</option>
+                    <option value="70" data-height="160">Nagy toronyhűtő – 70 €</option>
+                    <option value="100" data-height="165">Prémium toronyhűtő – 100 €</option>
+                </select>
+            </div>
+
+        </div>
+     </div>
+
+
+        
+        <div class="builder-summary">
+
+            <h2>PC összeállításod</h2>
+
+            <div id="buildDetails">
+                <p>Processzor: <span id="summaryCPU">-</span></p>
+                <p>Videókártya: <span id="summaryGPU">-</span></p>
+                <p>Memória: <span id="summaryRAM">-</span></p>
+                <p>Alaplap: <span id="summaryMotherboard">-</span></p>
+                <p>SSD: <span id="summarySSD">-</span></p>
+                <p>Tápegység: <span id="summaryPSU">-</span></p>
+                <p>PC ház: <span id="summaryCase">-</span></p>
+                <p>CPU-hűtő: <span id="summaryCooler">-</span></p>
+            </div>
+
+            <h3 id="totalPrice">0 €</h3>
+            <div class="builder-actions">
+                <button onclick="saveBuild()">💾 Konfiguráció mentése</button>
+                <button onclick="loadBuild()">📂 Mentett konfiguráció betöltése</button>
+            </div>
+
+            <p id="saveMessage"></p>
+
+            <p id="compatibilityResult">
+               Válassz alkatrészeket az ellenőrzéshez!
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script src="pc-builder.js"></script>
+
+</body>
+</html>
