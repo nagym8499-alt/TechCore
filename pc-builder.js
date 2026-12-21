@@ -1,4 +1,93 @@
 
+// SUPABASE KAPCSOLAT
+const SUPABASE_URL = "https://dwlmlwbsqggpenyfqkcb.supabase.co";
+const SUPABASE_KEY = "sb_publishable_OpXUWGTgrZJAdogpoz_SNw_YJ85zYtg";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+// REGISZTRÁCIÓ
+async function registerUser() {
+    const email = document.getElementById("authEmail").value.trim();
+    const password = document.getElementById("authPassword").value;
+    const message = document.getElementById("authMessage");
+
+    if (!email || password.length < 8) {
+        message.textContent = "Adj meg egy e-mail-címet és legalább 8 karakteres jelszót!";
+        message.style.color = "#ef4444";
+        return;
+    }
+
+    const { data, error } = await supabaseClient.auth.signUp({
+        email: email,
+        password: password
+    });
+
+    if (error) {
+        message.textContent = error.message;
+        message.style.color = "#ef4444";
+        return;
+    }
+
+    message.textContent = data.session
+        ? "Sikeres regisztráció!"
+        : "Regisztráció sikeres! Ellenőrizd az e-mail-fiókodat a megerősítéshez.";
+
+    message.style.color = "#22c55e";
+}
+
+// BEJELENTKEZÉS
+async function loginUser() {
+    const email = document.getElementById("authEmail").value.trim();
+    const password = document.getElementById("authPassword").value;
+    const message = document.getElementById("authMessage");
+
+    const { error } = await supabaseClient.auth.signInWithPassword({
+        email: email,
+        password: password
+    });
+
+    if (error) {
+        message.textContent = error.message;
+        message.style.color = "#ef4444";
+        return;
+    }
+
+    message.textContent = "Sikeres bejelentkezés!";
+    message.style.color = "#22c55e";
+}
+
+// KIJELENTKEZÉS
+async function logoutUser() {
+    const message = document.getElementById("authMessage");
+
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (error) {
+        message.textContent = error.message;
+        message.style.color = "#ef4444";
+    }
+}
+
+// BEJELENTKEZÉSI ÁLLAPOT
+async function updateAuthStatus() {
+    const status = document.getElementById("userStatus");
+
+    const { data: { user } } = await supabaseClient.auth.getUser();
+
+    status.textContent = user
+        ? "Bejelentkezve: " + user.email
+        : "Nem vagy bejelentkezve.";
+}
+
+supabaseClient.auth.onAuthStateChange(() => {
+    updateAuthStatus();
+});
+
+document.addEventListener("DOMContentLoaded", updateAuthStatus);
+
 function calculateTotal() {
     const cpuPrice = Number(document.getElementById("cpuSelect").value);
     const gpuPrice = Number(document.getElementById("gpuSelect").value);
