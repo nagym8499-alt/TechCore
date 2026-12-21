@@ -1,5 +1,4 @@
-
 User-agent: *
 Allow: /
 
-Sitemap: https://nagym8499-alt.github.io/TechCore/sitemap.xml
+Sitemap: https://techcorepc.eu/sitemap.xml
