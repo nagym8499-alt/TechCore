@@ -22,8 +22,11 @@ async function registerUser() {
 
     const { data, error } = await supabaseClient.auth.signUp({
         email: email,
-        password: password
-    });
+        password: password,
+        options: {
+            emailRedirectTo: "https://nagym8499-alt.github.io/TechCore/"
+        }
+    }); 
 
     if (error) {
         message.textContent = error.message;
