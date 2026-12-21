@@ -1,18 +1,36 @@
-
+<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
     <url>
-        <loc>https://nagym8499-alt.github.io/TechCore/</loc>
+        <loc>https://techcorepc.eu/</loc>
     </url>
+
     <url>
-        <loc>https://nagym8499-alt.github.io/TechCore/comparison.html</loc>
+        <loc>https://techcorepc.eu/comparison.html</loc>
     </url>
+
     <url>
-        <loc>https://nagym8499-alt.github.io/TechCore/rtx5070.html</loc>
+        <loc>https://techcorepc.eu/rtx5070.html</loc>
     </url>
+
     <url>
-        <loc>https://nagym8499-alt.github.io/TechCore/ryzen-vs-intel.html</loc>
+        <loc>https://techcorepc.eu/ryzen-vs-intel.html</loc>
     </url>
+
     <url>
-        <loc>https://nagym8499-alt.github.io/TechCore/ssd-guide.html</loc>
-    </url>  
+        <loc>https://techcorepc.eu/ssd-guide.html</loc>
+    </url>
+
+    <url>
+        <loc>https://techcorepc.eu/pc-epites.html</loc>
+    </url>
+
+    <url>
+        <loc>https://techcorepc.eu/pc-builder.html</loc>
+    </url>
+
+    <url>
+        <loc>https://techcorepc.eu/contact.html</loc>
+    </url>
+
 </urlset>
