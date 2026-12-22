@@ -677,7 +677,10 @@ function compareFPS() {
 
     const difference = Math.abs(a.fps - b.fps) /
         Math.min(a.fps, b.fps) * 100;
+    const maxFPS = Math.max(a.fps, b.fps);
 
+    const firstBarWidth = (a.fps / maxFPS) * 100;
+    const secondBarWidth = (b.fps / maxFPS) * 100;
     results.innerHTML = `
         <h3>${gameName} – ${resolution.toUpperCase()}</h3>
         <p>${settings}</p>
@@ -699,7 +702,25 @@ function compareFPS() {
                     : t("Forrásból származó adat", "Source data")}</p>
             </div>
         </div>
+        <div class="fps-chart">
+                <h3>${t("FPS összehasonlító diagram", "FPS Comparison Chart")}</h3>
 
+                <div class="fps-chart-row">
+                    <span>${first.name}</span>
+                    <div class="fps-chart-track">
+                        <div class="fps-chart-bar" style="width: ${firstBarWidth}%"></div>
+                    </div>
+                    <strong>${a.fps} FPS</strong>
+                </div>
+
+                <div class="fps-chart-row">
+                    <span>${second.name}</span>
+                    <div class="fps-chart-track">
+                        <div class="fps-chart-bar" style="width: ${secondBarWidth}%"></div>
+                    </div>
+                    <strong>${b.fps} FPS</strong>
+                </div>
+        </div>
         <h3 class="fps-winner">${t("Gyorsabb:", "Faster:")} ${winner}</h3>
         <p>${t("FPS-különbség:", "FPS difference:")} ${difference.toFixed(1)}%</p>
 
