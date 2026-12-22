@@ -24,7 +24,7 @@ async function registerUser() {
         email: email,
         password: password,
         options: {
-            emailRedirectTo: "https://nagym8499-alt.github.io/TechCore/"
+            emailRedirectTo: "https://techcorepc.eu/"
         }
     }); 
 
