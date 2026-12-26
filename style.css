@@ -2866,3 +2866,206 @@ footer {
         grid-template-columns: 1fr;
     }
 }
+
+/* =================================
+   TECHCORE AUTHENTICATION
+================================= */
+
+/* FEJLÉC BEJELENTKEZÉS GOMB */
+
+.login-button {
+    background: linear-gradient(135deg, #3985ff, #1760ce);
+    border: 1px solid #3985ff;
+    border-radius: 7px;
+    color: #ffffff;
+    padding: 10px 17px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.25s;
+    white-space: nowrap;
+}
+
+.login-button:hover {
+    background: #0870e8;
+    box-shadow: 0 0 15px rgba(57, 133, 255, 0.35);
+    transform: translateY(-2px);
+}
+
+/* MODAL HÁTTÉR */
+
+.auth-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.82);
+    backdrop-filter: blur(7px);
+}
+
+.auth-modal[hidden] {
+    display: none;
+}
+
+/* BEJELENTKEZÉSI ABLAK */
+
+.auth-modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 430px;
+    padding: 40px 32px;
+    background: linear-gradient(145deg, #142238, #0b1424);
+    border: 1px solid #345477;
+    border-radius: 18px;
+    box-shadow: 0 0 40px rgba(37, 137, 255, 0.18);
+    animation: authAppear 0.25s ease;
+}
+
+@keyframes authAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* LOGÓ */
+
+.auth-logo {
+    text-align: center;
+    font-size: 25px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.auth-logo span {
+    color: #3985ff;
+}
+
+/* CÍMEK */
+
+.auth-modal-content h2 {
+    text-align: center;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.auth-modal-content > p {
+    text-align: center;
+    color: #a9bdd8;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+/* BEZÁRÁS GOMB */
+
+.auth-close {
+    position: absolute;
+    top: 13px;
+    right: 17px;
+    background: transparent;
+    border: none;
+    color: #a9bdd8;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.auth-close:hover {
+    color: #ffffff;
+}
+
+/* ŰRLAP */
+
+.auth-modal-content form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.auth-modal-content label {
+    color: #c8d8f3;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.auth-modal-content input {
+    width: 100%;
+    padding: 14px;
+    background: #080f1c;
+    color: #ffffff;
+    border: 1px solid #345477;
+    border-radius: 8px;
+    outline: none;
+    font-size: 15px;
+}
+
+.auth-modal-content input:focus {
+    border-color: #3985ff;
+    box-shadow: 0 0 10px rgba(57, 133, 255, 0.2);
+}
+
+.auth-modal-content form button {
+    margin-top: 12px;
+    padding: 14px;
+    background: linear-gradient(135deg, #3985ff, #1760ce);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.auth-modal-content form button:hover {
+    background: #0870e8;
+}
+
+/* REGISZTRÁCIÓ / MÓDVÁLTÁS */
+
+.auth-mode-toggle {
+    display: block;
+    margin: 22px auto 0;
+    background: transparent;
+    border: none;
+    color: #55a1ff;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.auth-mode-toggle:hover {
+    color: #8bbcff;
+    text-decoration: underline;
+}
+
+/* ÜZENETEK */
+
+#authMessage {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* MOBIL */
+
+@media (max-width: 480px) {
+    .auth-modal-content {
+        padding: 35px 22px;
+    }
+
+    .auth-modal-content h2 {
+        font-size: 21px;
+    }
+
+    .login-button {
+        padding: 9px 12px;
+        font-size: 13px;
+    }
+}
