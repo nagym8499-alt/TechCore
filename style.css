@@ -3069,3 +3069,45 @@ footer {
         font-size: 13px;
     }
 }
+/* AUTH – rejtett elemek javítása */
+[hidden] {
+    display: none !important;
+}
+
+/* Fiókpanel */
+#authAccountPanel {
+    width: 100%;
+    margin-top: 20px;
+    text-align: center;
+}
+
+#authAccountEmail {
+    color: #dce8f8;
+    font-size: 14px;
+    margin-bottom: 20px;
+    overflow-wrap: anywhere;
+}
+
+/* Kijelentkezés gomb */
+#authLogoutButton {
+    width: 100%;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #3785ff, #1260d5);
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#authLogoutButton:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.12);
+}
+
+#authLogoutButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
