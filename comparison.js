@@ -86,10 +86,8 @@ const error = document.getElementById("error");
 
 const gpuFilter = document.getElementById("gpuFilter");
 
-
 function loadGPUs() {
     if (!gpu1 || !gpu2 || !gpuFilter) {
-        console.error("Nem található valamelyik GPU-választó HTML-elem!");
         return;
     }
 
