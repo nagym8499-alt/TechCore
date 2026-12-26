@@ -39,6 +39,21 @@
         <a href="comparison.html">GPU összehasonlító</a>
         <a href="pc-epites.html">PC építési útmutató</a>
     </nav>
+
+    <div class="header-actions">
+        <button
+            type="button"
+            id="openAuthModal"
+            class="login-button"
+            data-hu="Bejelentkezés"
+            data-en="Login">
+            Bejelentkezés
+        </button>
+
+        <button type="button" id="languageButton">
+            EN
+        </button>
+    </div>
 </header>
 
 <main class="pc-builder-page">
@@ -46,45 +61,6 @@
     <section class="pc-guide-hero">
         <h1>TechCore PC Builder</h1>
         <p>Állítsd össze saját számítógépedet!</p>
-    </section>
-    <section class="auth-container">
-        <h2>TechCore fiók</h2>
-        <p>Jelentkezz be, vagy hozz létre egy új fiókot!</p>
-
-        <div class="auth-form">
-            <label for="authEmail">E-mail-cím</label>
-            <input
-                type="email"
-                id="authEmail"
-                placeholder="pelda@email.com"
-                autocomplete="email"
-            >
-
-            <label for="authPassword">Jelszó</label>
-            <input
-                type="password"
-                id="authPassword"
-                placeholder="Legalább 8 karakter"
-                autocomplete="current-password"
-            >
-
-            <div class="auth-buttons">
-                <button type="button" onclick="registerUser()">
-                    Regisztráció
-                </button>
-
-                <button type="button" onclick="loginUser()">
-                    Bejelentkezés
-                </button>
-            </div>
-
-            <button type="button" onclick="logoutUser()">
-                Kijelentkezés
-            </button>
-
-            <p id="authMessage"></p>
-            <p id="userStatus">Nem vagy bejelentkezve.</p>
-        </div>
     </section>
 
     <section class="builder-container">
@@ -213,8 +189,72 @@
     </section>
 
 </main>
+<div class="auth-modal" id="authModal" hidden>
+    <div class="auth-modal-content">
 
+        <button
+            type="button"
+            id="closeAuthModal"
+            class="auth-close-button">
+            ×
+        </button>
+
+        <div class="auth-logo">
+            <span>TC</span> TechCore
+        </div>
+
+        <h2 data-hu="Üdvözlünk a TechCore-on!"
+            data-en="Welcome to TechCore!">
+            Üdvözlünk a TechCore-on!
+        </h2>
+
+        <p data-hu="Lépj be vagy hozz létre egy fiókot!"
+           data-en="Log in or create an account!">
+            Lépj be vagy hozz létre egy fiókot!
+        </p>
+
+        <form id="authForm">
+            <label for="authEmail"
+                data-hu="E-mail-cím"
+                data-en="Email address">
+                E-mail-cím
+            </label>
+
+            <input
+                type="email"
+                id="authEmail"
+                placeholder="pelda@email.com"
+                required>
+
+            <label for="authPassword"
+                data-hu="Jelszó"
+                data-en="Password">
+                Jelszó
+            </label>
+
+            <input
+                type="password"
+                id="authPassword"
+                placeholder="Legalább 8 karakter"
+                required>
+
+            <button type="submit" id="authSubmit" class="auth-submit-button">
+                Bejelentkezés
+            </button>
+
+            <p id="authMessage"></p>
+        </form>
+
+        <button type="button" id="authModeToggle">
+            Nincs még fiókod? Regisztráció
+        </button>
+
+    </div>
+</div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
+<script src="comparison.js"></script>
+<script src="auth.js"></script>
 <script src="pc-builder.js"></script>
 
 </body>
