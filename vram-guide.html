@@ -1,0 +1,1381 @@
+
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <!-- Google Tag Manager -->
+    <script>
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-5X64BW64');
+    </script>
+    <!-- End Google Tag Manager -->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mennyi VRAM kell a játékokhoz? – TechCore</title>
+
+    <meta name="description"
+        content="8 GB, 12 GB vagy 16 GB VRAM? Megmutatjuk, mennyi videómemória szükséges a modern játékokhoz, és melyik videókártyát érdemes választani.">
+
+    <link rel="canonical" href="https://techcorepc.eu/vram-guide.html">
+
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Mennyi VRAM kell valójában a játékokhoz?">
+    <meta property="og:description" content="8 GB, 12 GB vagy 16 GB? Ismerd meg a különbségeket a TechCore útmutatójából.">
+    <meta property="og:url" content="https://techcorepc.eu/vram-guide.html">
+    <meta property="og:image" content="https://techcorepc.eu/gaming-pc.jpg">
+    <meta property="og:site_name" content="TechCore">
+    <meta property="og:locale" content="hu_HU">
+
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0b1220">
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="icon" type="image/png" href="favicon.png">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+
+<body>
+
+    <!-- Google Tag Manager (noscript) -->
+    <noscript>
+        <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5X64BW64"
+        height="0" width="0" style="display:none;visibility:hidden"></iframe>
+    </noscript>
+
+    <header class="header">
+
+        <a href="index.html" class="logo">
+            <span>TC</span> TechCore
+        </a>
+
+        <button
+            class="mobile-menu-button"
+            id="mobileMenuButton"
+            aria-label="Menü megnyitása"
+            data-aria-hu="Menü megnyitása"
+            data-aria-en="Open menu"
+            aria-expanded="false"
+            aria-controls="mainNavigation">
+            ☰
+        </button>
+
+        <nav class="navigation" id="mainNavigation">
+
+            <a href="index.html#home"
+               data-hu="Főoldal"
+               data-en="Home">Főoldal</a>
+
+            <a href="index.html#categories"
+               data-hu="Kategóriák"
+               data-en="Categories">Kategóriák</a>
+
+            <a href="index.html#articles"
+               data-hu="Cikkek"
+               data-en="Articles">Cikkek</a>
+
+            <a href="comparison.html"
+               data-hu="GPU összehasonlító"
+               data-en="GPU Comparison">GPU összehasonlító</a>
+
+            <a href="pc-builder.html"
+               data-hu="PC Builder"
+               data-en="PC Builder">PC Builder</a>
+
+            <a href="pc-epites.html"
+               data-hu="PC építési útmutató"
+               data-en="PC Building Guide">PC építési útmutató</a>
+
+            <a href="contact.html"
+               data-hu="Kapcsolat"
+               data-en="Contact">Kapcsolat</a>
+
+        </nav>
+
+        <a href="https://www.instagram.com/techcore.hu/"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="header-instagram"
+           aria-label="TechCore Instagram"
+           data-aria-hu="TechCore Instagram"
+           data-aria-en="TechCore Instagram">
+            <i class="fab fa-instagram"></i>
+        </a>
+
+        <button id="languageButton" class="language-button">
+            EN
+        </button>
+
+    </header>
+
+
+    <main class="vram-article-page">
+
+        <article class="vram-article">
+
+            <!-- ARTICLE HEADER -->
+
+            <div class="article-header">
+
+                <span class="article-category"
+                      data-hu="PC HARDVER • ÚTMUTATÓ"
+                      data-en="PC HARDWARE • GUIDE">
+                    PC HARDVER • ÚTMUTATÓ
+                </span>
+
+                <h1 data-hu="Mennyi VRAM kell valójában a játékokhoz?"
+                    data-en="How Much VRAM Do You Really Need for Gaming?">
+                    Mennyi VRAM kell valójában a játékokhoz?
+                </h1>
+
+                <p class="article-subtitle"
+                   data-hu="8 GB, 12 GB vagy 16 GB? Megmutatjuk, melyik mennyi játékhoz elegendő!"
+                   data-en="8 GB, 12 GB or 16 GB? Find out how much VRAM you really need for gaming!">
+                    8 GB, 12 GB vagy 16 GB? Megmutatjuk, melyik mennyi játékhoz elegendő!
+                </p>
+
+                <div class="article-meta">
+
+                    <span>
+                        <i class="fa-regular fa-clock"></i>
+                        <span data-hu="8 perc olvasás"
+                              data-en="8 min read">8 perc olvasás</span>
+                    </span>
+
+                    <span>
+                        <i class="fa-solid fa-microchip"></i>
+                        TechCore
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- HERO IMAGE -->
+
+            <div class="article-hero">
+
+                <img
+                    id="vramBanner"
+                    src="vram-banner.webp"
+                    alt="Mennyi VRAM kell a játékokhoz?"
+                    class="article-banner"
+                >
+            </div>
+
+
+            <div class="article-content">
+
+                <!-- INTRODUCTION -->
+
+                <p class="article-intro"
+                   data-hu="Amikor új videókártyát választunk, az egyik legfontosabb szempont a grafikus memória, vagyis a VRAM mennyisége. De vajon tényleg szükségünk van 16 GB-ra? Elég lehet még a 8 GB, vagy már érdemes legalább 12 GB-os videókártyát választani?"
+                   data-en="When choosing a new graphics card, one of the most important factors is its video memory, also known as VRAM. But do we really need 16 GB? Is 8 GB still enough, or should we consider a graphics card with at least 12 GB?">
+                    Amikor új videókártyát választunk, az egyik legfontosabb
+                    szempont a grafikus memória, vagyis a VRAM mennyisége.
+                    De vajon tényleg szükségünk van 16 GB-ra? Elég lehet még
+                    a 8 GB, vagy már érdemes legalább 12 GB-os videókártyát választani?
+                </p>
+
+                <p
+                    data-hu="A válasz nem teljesen egyszerű. A szükséges VRAM mennyisége függ a játékoktól, a felbontástól, a grafikai beállításoktól és magától a videókártyától is."
+                    data-en="The answer is not that simple. The amount of VRAM you need depends on the games you play, the resolution, the graphics settings and the graphics card itself.">
+                    A válasz nem teljesen egyszerű. A szükséges VRAM mennyisége
+                    függ a játékoktól, a felbontástól, a grafikai beállításoktól
+                    és magától a videókártyától is.
+                </p>
+
+
+                <!-- VRAM COMPARISON CARDS -->
+
+                <div class="vram-comparison">
+
+                    <div class="vram-comparison-card vram-8">
+
+                        <span class="vram-number">8 GB</span>
+                        <span class="vram-label">VRAM</span>
+
+                        <div class="vram-divider"></div>
+
+                        <h3 data-hu="1080p gaming"
+                            data-en="1080p Gaming">
+                            1080p gaming
+                        </h3>
+
+                        <p
+                            data-hu="Főként Full HD játékhoz és kevésbé memóriaigényes címekhez."
+                            data-en="Mainly for Full HD gaming and less memory-intensive games.">
+                            Főként Full HD játékhoz és kevésbé memóriaigényes címekhez.
+                        </p>
+
+                        <span class="vram-tag"
+                              data-hu="Belépő szint"
+                              data-en="Entry Level">
+                            Belépő szint
+                        </span>
+
+                    </div>
+
+
+                    <div class="vram-comparison-card vram-12">
+
+                        <span class="vram-number">12 GB</span>
+                        <span class="vram-label">VRAM</span>
+
+                        <div class="vram-divider"></div>
+
+                        <h3 data-hu="1080p – 1440p"
+                            data-en="1080p – 1440p">
+                            1080p – 1440p
+                        </h3>
+
+                        <p
+                            data-hu="Jó kompromisszum modern játékokhoz és magasabb textúraminőséghez."
+                            data-en="A good balance for modern games and higher texture quality.">
+                            Jó kompromisszum modern játékokhoz és magasabb textúraminőséghez.
+                        </p>
+
+                        <span class="vram-tag"
+                              data-hu="Kiegyensúlyozott"
+                              data-en="Balanced">
+                            Kiegyensúlyozott
+                        </span>
+
+                    </div>
+
+
+                    <div class="vram-comparison-card vram-16">
+
+                        <span class="vram-number">16 GB</span>
+                        <span class="vram-label">VRAM</span>
+
+                        <div class="vram-divider"></div>
+
+                        <h3 data-hu="1440p – 4K"
+                            data-en="1440p – 4K">
+                            1440p – 4K
+                        </h3>
+
+                        <p
+                            data-hu="Nagyobb memóriatartalék memóriaigényes játékokhoz."
+                            data-en="More memory headroom for demanding games.">
+                            Nagyobb memóriatartalék memóriaigényes játékokhoz.
+                        </p>
+
+                        <span class="vram-tag"
+                              data-hu="Nagy tartalék"
+                              data-en="More Headroom">
+                            Nagy tartalék
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- WHAT IS VRAM -->
+
+                <h2 data-hu="Mi az a VRAM, és miért fontos?"
+                    data-en="What Is VRAM and Why Is It Important?">
+                    Mi az a VRAM, és miért fontos?
+                </h2>
+
+                <p
+                    data-hu="A VRAM a videókártya saját memóriája. A játékok többek között textúrákat, grafikai adatokat, árnyékokat és egyéb megjelenítéshez szükséges információkat tárolnak benne."
+                    data-en="VRAM is the dedicated memory of a graphics card. Games use it to store textures, graphical data, shadows and other information required for rendering.">
+                    A VRAM a videókártya saját memóriája. A játékok többek között
+                    textúrákat, grafikai adatokat, árnyékokat és egyéb megjelenítéshez
+                    szükséges információkat tárolnak benne.
+                </p>
+
+                <p
+                    data-hu="Minél részletesebb a játék grafikája, minél nagyobb felbontásban játszunk, és minél magasabb textúraminőséget választunk, annál több memóriára lehet szükség."
+                    data-en="The more detailed the graphics, the higher the resolution and the better the texture quality, the more VRAM a game may require.">
+                    Minél részletesebb a játék grafikája, minél nagyobb felbontásban
+                    játszunk, és minél magasabb textúraminőséget választunk,
+                    annál több memóriára lehet szükség.
+                </p>
+
+                <p
+                    data-hu="Ha a videókártya memóriája megtelik, a játék teljesítménye bizonyos esetekben romolhat. Előfordulhatnak akadozások, egyenetlen képkockaidők vagy alacsonyabb minőségű textúrák."
+                    data-en="When the graphics card runs out of available memory, gaming performance may suffer. This can cause stuttering, inconsistent frame times or lower-quality textures.">
+                    Ha a videókártya memóriája megtelik, a játék teljesítménye
+                    bizonyos esetekben romolhat. Előfordulhatnak akadozások,
+                    egyenetlen képkockaidők vagy alacsonyabb minőségű textúrák.
+                </p>
+
+                <p
+                    data-hu="Fontos azonban, hogy nem minden akadozásért a VRAM felelős. A processzor, a videókártya számítási teljesítménye, a memória és a játék optimalizálása is befolyásolja a sebességet."
+                    data-en="However, VRAM is not responsible for every performance issue. The processor, GPU computing power, system memory and game optimization also affect performance.">
+                    Fontos azonban, hogy nem minden akadozásért a VRAM felelős.
+                    A processzor, a videókártya számítási teljesítménye,
+                    a memória és a játék optimalizálása is befolyásolja a sebességet.
+                </p>
+
+
+                <!-- 8 GB -->
+
+                <h2 data-hu="8 GB VRAM – még mindig elegendő?"
+                    data-en="8 GB VRAM – Is It Still Enough?">
+                    8 GB VRAM – még mindig elegendő?
+                </h2>
+
+                <p
+                    data-hu="A 8 GB VRAM-mal rendelkező videókártyák még mindig használhatók játékra, különösen 1080p felbontásban."
+                    data-en="Graphics cards with 8 GB of VRAM are still suitable for gaming, especially at 1080p resolution.">
+                    A 8 GB VRAM-mal rendelkező videókártyák még mindig használhatók
+                    játékra, különösen 1080p felbontásban.
+                </p>
+
+                <p
+                    data-hu="E-sport játékokban és kevésbé memóriaigényes címekben a 8 GB megfelelő lehet. A problémák inkább akkor jelentkezhetnek, amikor modern AAA játékokat szeretnénk magas vagy ultra grafikai beállításokkal futtatni."
+                    data-en="8 GB can be sufficient for esports titles and less memory-intensive games. Problems are more likely to occur when running modern AAA games at high or ultra graphics settings.">
+                    E-sport játékokban és kevésbé memóriaigényes címekben a 8 GB
+                    megfelelő lehet. A problémák inkább akkor jelentkezhetnek,
+                    amikor modern AAA játékokat szeretnénk magas vagy ultra
+                    grafikai beállításokkal futtatni.
+                </p>
+
+                <div class="vram-card">
+
+                    <h3>8 GB VRAM</h3>
+
+                    <p>
+                        <strong data-hu="Példák:"
+                                data-en="Examples:">Példák:</strong>
+                        RTX 5060, RTX 5060 Ti 8 GB, RX 9060 XT 8 GB
+                    </p>
+
+                    <p>
+                        <strong data-hu="Ajánlott:"
+                                data-en="Recommended:">Ajánlott:</strong>
+                        <span data-hu="főként 1080p játékhoz."
+                              data-en="mainly for 1080p gaming.">
+                            főként 1080p játékhoz.
+                        </span>
+                    </p>
+
+                </div>
+
+
+                <!-- 12 GB -->
+
+                <h2 data-hu="12 GB VRAM – az arany középút?"
+                    data-en="12 GB VRAM – The Sweet Spot?">
+                    12 GB VRAM – az arany középút?
+                </h2>
+
+                <p
+                    data-hu="A 12 GB VRAM sok játékos számára jó kompromisszum lehet. Több memóriát biztosít, mint a 8 GB-os kategória, és nagyobb mozgásteret ad a magasabb textúraminőséghez."
+                    data-en="12 GB of VRAM can be a good compromise for many gamers. It provides more memory than the 8 GB category and offers more flexibility for higher texture quality.">
+                    A 12 GB VRAM sok játékos számára jó kompromisszum lehet.
+                    Több memóriát biztosít, mint a 8 GB-os kategória, és nagyobb
+                    mozgásteret ad a magasabb textúraminőséghez.
+                </p>
+
+                <p
+                    data-hu="1080p és 1440p felbontás mellett is jó kiindulópont lehet, de itt is számít, hogy milyen játékkal és milyen beállításokkal játszunk."
+                    data-en="It can be a good starting point for both 1080p and 1440p gaming, although the specific game and graphics settings still matter.">
+                    1080p és 1440p felbontás mellett is jó kiindulópont lehet,
+                    de itt is számít, hogy milyen játékkal és milyen beállításokkal játszunk.
+                </p>
+
+                <div class="vram-card">
+
+                    <h3>12 GB VRAM</h3>
+
+                    <p>
+                        <strong data-hu="Példák:"
+                                data-en="Examples:">Példák:</strong>
+                        RTX 5070, Intel Arc B580
+                    </p>
+
+                    <p>
+                        <strong data-hu="Ajánlott:"
+                                data-en="Recommended:">Ajánlott:</strong>
+                        <span data-hu="1080p és 1440p játékhoz."
+                              data-en="for 1080p and 1440p gaming.">
+                            1080p és 1440p játékhoz.
+                        </span>
+                    </p>
+
+                </div>
+
+
+                <!-- 16 GB -->
+
+                <h2 data-hu="16 GB VRAM – tényleg szükségünk van ennyire?"
+                    data-en="16 GB VRAM – Do We Really Need This Much?">
+                    16 GB VRAM – tényleg szükségünk van ennyire?
+                </h2>
+
+                <p
+                    data-hu="A 16 GB VRAM nagyobb tartalékot biztosít a memóriaigényes játékokhoz és a magasabb grafikai beállításokhoz."
+                    data-en="16 GB of VRAM provides more headroom for memory-intensive games and higher graphics settings.">
+                    A 16 GB VRAM nagyobb tartalékot biztosít a memóriaigényes
+                    játékokhoz és a magasabb grafikai beállításokhoz.
+                </p>
+
+                <p
+                    data-hu="Különösen hasznos lehet 1440p vagy 4K felbontásnál, nagy felbontású textúráknál, ray tracing használatakor, illetve olyan játékokban, amelyek sok grafikus memóriát igényelnek."
+                    data-en="It can be particularly useful at 1440p or 4K, with high-resolution textures, ray tracing, and in games that require large amounts of graphics memory.">
+                    Különösen hasznos lehet 1440p vagy 4K felbontásnál,
+                    nagy felbontású textúráknál, ray tracing használatakor,
+                    illetve olyan játékokban, amelyek sok grafikus memóriát igényelnek.
+                </p>
+
+                <div class="vram-card">
+
+                    <h3>16 GB VRAM</h3>
+
+                    <p>
+                        <strong data-hu="Példák:"
+                                data-en="Examples:">Példák:</strong>
+                        RTX 5060 Ti 16 GB, RTX 5070 Ti, RX 9060 XT 16 GB, RX 9070 XT
+                    </p>
+
+                    <p>
+                        <strong data-hu="Ajánlott:"
+                                data-en="Recommended:">Ajánlott:</strong>
+                        <span data-hu="memóriaigényes játékokhoz és nagyobb felbontáshoz."
+                              data-en="for memory-intensive games and higher resolutions.">
+                            memóriaigényes játékokhoz és nagyobb felbontáshoz.
+                        </span>
+                    </p>
+
+                </div>
+
+
+                <!-- GPU VRAM TABLE -->
+
+                <h2 data-hu="Konkrét videókártyák és VRAM-kapacitásuk"
+                    data-en="Graphics Cards and Their VRAM Capacity">
+                    Konkrét videókártyák és VRAM-kapacitásuk
+                </h2>
+
+                <p
+                    data-hu="Nézzünk meg néhány népszerű videókártyát, és azt, hogy mekkora grafikus memóriával rendelkeznek!"
+                    data-en="Let's take a look at some popular graphics cards and how much video memory they have!">
+                    Nézzünk meg néhány népszerű videókártyát, és azt,
+                    hogy mekkora grafikus memóriával rendelkeznek!
+                </p>
+
+                <div class="table-wrapper">
+
+                    <table class="vram-table">
+
+                        <thead>
+                            <tr>
+                                <th data-hu="Videókártya"
+                                    data-en="Graphics Card">Videókártya</th>
+
+                                <th>VRAM</th>
+
+                                <th data-hu="Memóriatípus"
+                                    data-en="Memory Type">Memóriatípus</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td>NVIDIA RTX 5060</td>
+                                <td>8 GB</td>
+                                <td>GDDR7</td>
+                            </tr>
+
+                            <tr>
+                                <td>NVIDIA RTX 5060 Ti</td>
+                                <td>8 / 16 GB</td>
+                                <td>GDDR7</td>
+                            </tr>
+
+                            <tr>
+                                <td>Intel Arc B580</td>
+                                <td>12 GB</td>
+                                <td>GDDR6</td>
+                            </tr>
+
+                            <tr>
+                                <td>NVIDIA RTX 5070</td>
+                                <td>12 GB</td>
+                                <td>GDDR7</td>
+                            </tr>
+
+                            <tr>
+                                <td>NVIDIA RTX 5070 Ti</td>
+                                <td>16 GB</td>
+                                <td>GDDR7</td>
+                            </tr>
+
+                            <tr>
+                                <td>AMD Radeon RX 9070 XT</td>
+                                <td>16 GB</td>
+                                <td>GDDR6</td>
+                            </tr>
+
+                            <tr>
+                                <td>AMD Radeon RX 9060 XT</td>
+                                <td>8 / 16 GB</td>
+                                <td>GDDR6</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p class="article-note"
+                   data-hu="Megjegyzés: az RTX 5060 Ti és az RX 9060 XT 8 és 16 GB-os változatban is kapható. Az egyes gyártói modellek specifikációit vásárlás előtt mindig ellenőrizd."
+                   data-en="Note: The RTX 5060 Ti and RX 9060 XT are available in both 8 GB and 16 GB versions. Always check the specifications of the specific model before purchasing.">
+                    Megjegyzés: az RTX 5060 Ti és az RX 9060 XT
+                    8 és 16 GB-os változatban is kapható.
+                    Az egyes gyártói modellek specifikációit vásárlás előtt mindig ellenőrizd.
+                </p>
+
+
+                <!-- MANUFACTURER SOURCES -->
+
+                <div class="article-sources">
+
+                    <h3 data-hu="Hivatalos gyártói specifikációk"
+                        data-en="Official Manufacturer Specifications">
+                        Hivatalos gyártói specifikációk
+                    </h3>
+
+                    <ul>
+
+                        <li>
+                            <a href="https://www.nvidia.com/en-eu/geforce/graphics-cards/50-series/rtx-5060-family/"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                NVIDIA GeForce RTX 5060 Family
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="https://www.nvidia.com/en-eu/geforce/graphics-cards/50-series/rtx-5070-family/"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                NVIDIA GeForce RTX 5070 Family
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="https://www.intel.com/content/www/us/en/products/sku/241598/intel-arc-b580-graphics/specifications.html"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                Intel Arc B580 Specifications
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070xt.html"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                AMD Radeon RX 9070 XT Specifications
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- REAL TESTS -->
+
+                <h2 data-hu="Mit mutatnak a valódi tesztek?"
+                    data-en="What Do Real-World Tests Show?">
+                    Mit mutatnak a valódi tesztek?
+                </h2>
+
+                <p
+                    data-hu="Jó példa az NVIDIA GeForce RTX 5060 Ti két változata, amelyek ugyanarra a GPU-ra épülnek, de az egyik 8 GB, a másik 16 GB VRAM-mal rendelkezik."
+                    data-en="A good example is the NVIDIA GeForce RTX 5060 Ti, which is available in two versions built around the same GPU, but with either 8 GB or 16 GB of VRAM.">
+                    Jó példa az NVIDIA GeForce RTX 5060 Ti két változata,
+                    amelyek ugyanarra a GPU-ra épülnek, de az egyik 8 GB,
+                    a másik 16 GB VRAM-mal rendelkezik.
+                </p>
+
+                <p
+                    data-hu="A Tom's Hardware 21 játékot vizsgáló tesztje szerint a két változat közötti különbség a magasabb grafikai beállítások és felbontások mellett jelentősen növekedhetett."
+                    data-en="According to Tom's Hardware's 21-game test, the performance gap between the two versions increased significantly at higher graphics settings and resolutions.">
+                    A Tom's Hardware 21 játékot vizsgáló tesztje szerint
+                    a két változat közötti különbség a magasabb grafikai
+                    beállítások és felbontások mellett jelentősen növekedhetett.
+                </p>
+
+                <div class="table-wrapper">
+
+                    <table class="vram-table">
+
+                        <thead>
+                            <tr>
+                                <th data-hu="Tesztbeállítás"
+                                    data-en="Test Settings">Tesztbeállítás</th>
+
+                                <th data-hu="A 8 GB-os változat hátránya"
+                                    data-en="Disadvantage of the 8 GB Version">
+                                    A 8 GB-os változat hátránya
+                                </th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr><td>1080p Medium</td><td>2,3%</td></tr>
+                            <tr><td>1080p Ultra</td><td>11%</td></tr>
+                            <tr><td>1440p Ultra</td><td>18%</td></tr>
+                            <tr>
+                                <td data-hu="1440p Ultra, ray tracinges játékok"
+                                    data-en="1440p Ultra, ray-traced games">
+                                    1440p Ultra, ray tracinges játékok
+                                </td>
+                                <td>39,6%</td>
+                            </tr>
+                            <tr><td>4K Ultra</td><td>42%</td></tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p class="article-note"
+                   data-hu="Ezek az értékek az adott tesztkörnyezet eredményei, nem minden játékra érvényes általános értékek."
+                   data-en="These figures are results from a specific test environment and should not be treated as universal values for every game.">
+                    Ezek az értékek az adott tesztkörnyezet eredményei,
+                    nem minden játékra érvényes általános értékek.
+                </p>
+
+                <div class="article-sources benchmark-source">
+
+                    <h3 data-hu="A teszt eredeti forrása"
+                        data-en="Original Test Source">
+                        A teszt eredeti forrása
+                    </h3>
+
+                    <p
+                        data-hu="A részletes mérési eredményeket és a tesztkörnyezetet a Tom's Hardware összehasonlító cikkében találod."
+                        data-en="You can find the detailed benchmark results and test setup in the Tom's Hardware comparison article.">
+                        A részletes mérési eredményeket és a tesztkörnyezetet
+                        a Tom's Hardware összehasonlító cikkében találod.
+                    </p>
+
+                    <a href="https://www.tomshardware.com/pc-components/gpus/geforce-rtx-5060-ti-8gb-vs-rtx-5060-ti-16gb-gpu-face-off"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        <span>Tom's Hardware – RTX 5060 Ti 8 GB vs 16 GB Test</span>
+
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+                    </a>
+
+                </div>
+
+
+                <!-- GAME VRAM SECTION -->
+
+                <section class="game-vram-section">
+
+                    <h2 data-hu="Mennyi VRAM-ot használnak a modern játékok?"
+                        data-en="How Much VRAM Do Modern Games Use?">
+                        Mennyi VRAM-ot használnak a modern játékok?
+                    </h2>
+
+                    <p
+                        data-hu="A VRAM-igény játékonként jelentősen eltérhet. A felbontás, a textúraminőség és a ray tracing bekapcsolása is befolyásolja a memóriahasználatot."
+                        data-en="VRAM requirements can vary significantly between games. Resolution, texture quality and ray tracing can all affect memory usage.">
+                        A VRAM-igény játékonként jelentősen eltérhet.
+                        A felbontás, a textúraminőség és a ray tracing
+                        bekapcsolása is befolyásolja a memóriahasználatot.
+                    </p>
+
+                    <div class="game-vram-info">
+
+                        <i class="fa-solid fa-circle-info"></i>
+
+                        <p
+                            data-hu="Az alábbi mérések egy meghatározott tesztkonfiguráció eredményei. Nem jelentenek minden videókártyára és grafikai beállításra érvényes értékeket."
+                            data-en="The following measurements come from specific test configurations. They should not be considered universal values for every graphics card or graphics setting.">
+                            Az alábbi mérések egy meghatározott tesztkonfiguráció
+                            eredményei. Nem jelentenek minden videókártyára
+                            és grafikai beállításra érvényes értékeket.
+                        </p>
+
+                    </div>
+
+
+                    <!-- 4K TABLE -->
+
+                    <h3 data-hu="4K felbontás – maximális grafikai beállítások"
+                        data-en="4K Resolution – Maximum Graphics Settings">
+                        4K felbontás – maximális grafikai beállítások
+                    </h3>
+
+                    <div class="table-wrapper">
+
+                        <table class="vram-table">
+
+                            <thead>
+                                <tr>
+                                    <th data-hu="Játék"
+                                        data-en="Game">Játék</th>
+
+                                    <th data-hu="Átlagos VRAM"
+                                        data-en="Average VRAM">Átlagos VRAM</th>
+
+                                    <th data-hu="Maximális VRAM"
+                                        data-en="Maximum VRAM">Maximális VRAM</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+                                    <td>Cyberpunk 2077</td>
+                                    <td>7,7 GB</td>
+                                    <td>8,9 GB</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Resident Evil 4</td>
+                                    <td>8,9 GB</td>
+                                    <td>9,1 GB</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Hogwarts Legacy</td>
+                                    <td>9,7 GB</td>
+                                    <td>10,1 GB</td>
+                                </tr>
+
+                                <tr>
+                                    <td>The Last of Us Part I</td>
+                                    <td>11,8 GB</td>
+                                    <td>12,4 GB</td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <p class="article-note"
+                       data-hu="A teszt 2023-ban készült, RTX 4070 Ti videókártyával. Az eredmények az akkori játékverziókra és tesztkörnyezetre vonatkoznak, ezért nem tekinthetők a jelenlegi verziók pontos memóriaigényének."
+                       data-en="The test was conducted in 2023 using an RTX 4070 Ti graphics card. The results reflect the game versions and test environment at that time and should not be considered exact memory requirements for current versions.">
+                        A teszt 2023-ban készült, RTX 4070 Ti videókártyával.
+                        Az eredmények az akkori játékverziókra és tesztkörnyezetre
+                        vonatkoznak, ezért nem tekinthetők a jelenlegi verziók
+                        pontos memóriaigényének.
+                    </p>
+
+
+                    <!-- 1080p AND 1440p TABLE -->
+
+                    <h3 data-hu="1080p és 1440p – VRAM-használat a gyakorlatban"
+                        data-en="1080p and 1440p – VRAM Usage in Practice">
+                        1080p és 1440p – VRAM-használat a gyakorlatban
+                    </h3>
+
+                    <p
+                        data-hu="A következő táblázat néhány modern játék tényleges VRAM-használatát mutatja különböző felbontásokban, magas grafikai beállítások mellett."
+                        data-en="The following table shows VRAM usage in selected modern games at different resolutions and high graphics settings.">
+                        A következő táblázat néhány modern játék tényleges
+                        VRAM-használatát mutatja különböző felbontásokban,
+                        magas grafikai beállítások mellett.
+                    </p>
+
+                    <div class="table-wrapper">
+
+                        <table class="vram-table">
+
+                            <thead>
+                                <tr>
+                                    <th data-hu="Játék"
+                                        data-en="Game">Játék</th>
+
+                                    <th data-hu="1080p VRAM"
+                                        data-en="1080p VRAM">1080p VRAM</th>
+
+                                    <th data-hu="1440p VRAM"
+                                        data-en="1440p VRAM">1440p VRAM</th>
+
+                                    <th data-hu="Beállítás"
+                                        data-en="Settings">Beállítás</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+                                    <td>Ratchet & Clank: Rift Apart</td>
+                                    <td>10 GB</td>
+                                    <td>~10,7 GB</td>
+                                    <td>Very High</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Cyberpunk 2077</td>
+                                    <td>11 GB</td>
+                                    <td>12 GB</td>
+                                    <td>Ray Tracing</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Avatar: Frontiers of Pandora</td>
+                                    <td>10,7 GB</td>
+                                    <td>12,6 GB</td>
+                                    <td>Ultra</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Forza Motorsport</td>
+                                    <td>10,3 GB</td>
+                                    <td>–</td>
+                                    <td>Ultra + Ray Tracing</td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <p class="article-note"
+                       data-hu="A 2024-es tesztet NVIDIA GeForce RTX 4090 videókártyával végezték. A mérések a játékok tényleges VRAM-használatát vizsgálták, nem csupán az általuk lefoglalt memóriát."
+                       data-en="The 2024 test used an NVIDIA GeForce RTX 4090 graphics card. The measurements examined actual VRAM usage in games, rather than only the amount of memory allocated.">
+                        A 2024-es tesztet NVIDIA GeForce RTX 4090
+                        videókártyával végezték. A mérések a játékok
+                        tényleges VRAM-használatát vizsgálták, nem csupán
+                        az általuk lefoglalt memóriát.
+                    </p>
+
+                    <p class="article-note"
+                       data-hu="A Ratchet & Clank esetében a 1440p-s érték a forrásban megadott 7%-os növekedésből számított közelítő érték. A Forza Motorsport 1440p-s adata nem szerepel a felhasznált mérésben."
+                       data-en="For Ratchet & Clank, the 1440p figure is an approximate value calculated from the 7% increase reported in the source. The 1440p figure for Forza Motorsport was not included in the referenced measurement.">
+                        A Ratchet & Clank esetében a 1440p-s érték a forrásban
+                        megadott 7%-os növekedésből számított közelítő érték.
+                        A Forza Motorsport 1440p-s adata nem szerepel a
+                        felhasznált mérésben.
+                    </p>
+
+                    <p class="article-note"
+                       data-hu="A 2023-as mérések maximális grafikai beállításokkal, 4K felbontásban, ray tracing nélkül készültek."
+                       data-en="The 2023 measurements were conducted at maximum graphics settings, 4K resolution and without ray tracing.">
+                        A 2023-as mérések maximális grafikai beállításokkal,
+                        4K felbontásban, ray tracing nélkül készültek.
+                    </p>
+
+
+                    <!-- GAME TEST SOURCES -->
+
+                    <div class="article-sources">
+
+                        <h3 data-hu="A mérések forrása"
+                            data-en="Benchmark Sources">
+                            A mérések forrása
+                        </h3>
+
+                        <ul>
+
+                            <li>
+                                <a href="https://www.techspot.com/article/2670-vram-use-games/"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+                                    TechSpot – Why Are Modern PC Games Using So Much VRAM?
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="https://www.techspot.com/review/2856-how-much-vram-pc-gaming/"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+                                    TechSpot – How Much VRAM is Enough for PC Gaming?
+                                </a>
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </section>
+
+
+                <!-- VRAM BY RESOLUTION -->
+
+                <h2 data-hu="Mennyi VRAM ajánlott az egyes felbontásokhoz?"
+                    data-en="How Much VRAM Is Recommended for Each Resolution?">
+                    Mennyi VRAM ajánlott az egyes felbontásokhoz?
+                </h2>
+
+                <div class="table-wrapper">
+
+                    <table class="vram-table">
+
+                        <thead>
+                            <tr>
+                                <th data-hu="Felbontás"
+                                    data-en="Resolution">Felbontás</th>
+
+                                <th data-hu="Általános VRAM-ajánlás"
+                                    data-en="General VRAM Recommendation">
+                                    Általános VRAM-ajánlás
+                                </th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td>1080p (Full HD)</td>
+                                <td>8–12 GB</td>
+                            </tr>
+
+                            <tr>
+                                <td>1440p (QHD)</td>
+                                <td>12–16 GB</td>
+                            </tr>
+
+                            <tr>
+                                <td>4K (UHD)</td>
+                                <td data-hu="16 GB vagy több" data-en="16 GB or more">
+                                    16 GB vagy több
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p
+                    data-hu="Ezek általános kiindulópontok, nem kötelező szabályok. A konkrét játék és a grafikai beállítások sokat változtathatnak az igényeken."
+                    data-en="These are general guidelines, not strict rules. The specific game and graphics settings can significantly change VRAM requirements.">
+                    Ezek általános kiindulópontok, nem kötelező szabályok.
+                    A konkrét játék és a grafikai beállítások sokat változtathatnak
+                    az igényeken.
+                </p>
+
+
+                <!-- VRAM LIMIT -->
+
+                <h2 data-hu="Mi történik, ha elfogy a VRAM?"
+                    data-en="What Happens When You Run Out of VRAM?">
+                    Mi történik, ha elfogy a VRAM?
+                </h2>
+
+                <p
+                    data-hu="Ha a játék több grafikus memóriát szeretne használni, mint amennyi rendelkezésre áll, a rendszernek más módon kell kezelnie az adatokat."
+                    data-en="If a game needs more graphics memory than is available, the system has to manage the data differently.">
+                    Ha a játék több grafikus memóriát szeretne használni,
+                    mint amennyi rendelkezésre áll, a rendszernek más módon
+                    kell kezelnie az adatokat.
+                </p>
+
+                <ul>
+
+                    <li data-hu="Akadozás és egyenetlen képkockaidő."
+                        data-en="Stuttering and inconsistent frame times.">
+                        Akadozás és egyenetlen képkockaidő.
+                    </li>
+
+                    <li data-hu="Textúrák későbbi betöltése."
+                        data-en="Delayed texture loading.">
+                        Textúrák későbbi betöltése.
+                    </li>
+
+                    <li data-hu="A grafikai beállítások csökkentésének szükségessége."
+                        data-en="The need to lower graphics settings.">
+                        A grafikai beállítások csökkentésének szükségessége.
+                    </li>
+
+                    <li data-hu="Bizonyos játékokban jelentős teljesítményromlás."
+                        data-en="Significant performance drops in some games.">
+                        Bizonyos játékokban jelentős teljesítményromlás.
+                    </li>
+
+                </ul>
+
+
+                <!-- MORE VRAM -->
+
+                <h2 data-hu="A több VRAM mindig jobb?"
+                    data-en="Is More VRAM Always Better?">
+                    A több VRAM mindig jobb?
+                </h2>
+
+                <p
+                    data-hu="Nem feltétlenül! A VRAM mennyisége csak egyetlen tulajdonság a sok közül. Egy videókártya kiválasztásakor érdemes figyelni a GPU teljesítményére, a memória sávszélességére, az energiafogyasztásra és természetesen az árra is."
+                    data-en="Not necessarily! VRAM capacity is only one of many factors. When choosing a graphics card, you should also consider GPU performance, memory bandwidth, power consumption and, of course, price.">
+                    Nem feltétlenül! A VRAM mennyisége csak egyetlen tulajdonság
+                    a sok közül. Egy videókártya kiválasztásakor érdemes figyelni
+                    a GPU teljesítményére, a memória sávszélességére,
+                    az energiafogyasztásra és természetesen az árra is.
+                </p>
+
+                <div class="article-note">
+
+                    <strong data-hu="Fontos tudni:"
+                            data-en="Important to Know:">
+                        Fontos tudni:
+                    </strong>
+
+                    <span
+                        data-hu="A nagyobb VRAM-kapacitás nem jelent automatikusan magasabb FPS-t. Ha egy játék nem használja ki a rendelkezésre álló memóriát, a több VRAM önmagában nem feltétlenül eredményez gyorsabb működést."
+                        data-en="More VRAM does not automatically mean higher FPS. If a game does not use all available memory, having additional VRAM alone will not necessarily make it run faster.">
+                        A nagyobb VRAM-kapacitás nem jelent automatikusan
+                        magasabb FPS-t. Ha egy játék nem használja ki a
+                        rendelkezésre álló memóriát, a több VRAM önmagában
+                        nem feltétlenül eredményez gyorsabb működést.
+                    </span>
+
+                </div>
+
+
+                <!-- 2027 RECOMMENDATION -->
+
+                <section class="vram-recommendation">
+
+                    <h2 data-hu="Mennyi VRAM-ot érdemes választani 2027-ben?"
+                        data-en="How Much VRAM Should You Choose in 2027?">
+                        Mennyi VRAM-ot érdemes választani 2027-ben?
+                    </h2>
+
+                    <p
+                        data-hu="Ha most tervezel új videókártyát vásárolni, érdemes nemcsak a jelenlegi játékok igényeit, hanem a következő éveket is figyelembe venni."
+                        data-en="If you are planning to buy a new graphics card, it is worth considering not only the requirements of current games but also the needs of the coming years.">
+                        Ha most tervezel új videókártyát vásárolni,
+                        érdemes nemcsak a jelenlegi játékok igényeit,
+                        hanem a következő éveket is figyelembe venni.
+                    </p>
+
+                    <p
+                        data-hu="A 2026-os tesztek alapján a 8 GB egyre inkább kompromisszumos választás, míg a 12 és 16 GB nagyobb mozgásteret biztosíthat a modern játékokban."
+                        data-en="Based on 2026 tests, 8 GB is increasingly a compromise, while 12 GB and 16 GB can provide more flexibility in modern games.">
+                        A 2026-os tesztek alapján a 8 GB egyre inkább
+                        kompromisszumos választás, míg a 12 és 16 GB
+                        nagyobb mozgásteret biztosíthat a modern játékokban.
+                    </p>
+
+
+                    <div class="vram-recommendation-grid">
+
+
+                        <!-- 8 GB CARD -->
+
+                        <div class="vram-recommendation-card vram-8">
+
+                            <span class="vram-number">8 GB</span>
+                            <span class="vram-label">VRAM</span>
+
+                            <h3 data-hu="1080p – alap gaming"
+                                data-en="1080p – Entry-Level Gaming">
+                                1080p – alap gaming
+                            </h3>
+
+                            <ul>
+
+                                <li data-hu="Főként Full HD játékhoz."
+                                    data-en="Mainly for Full HD gaming.">
+                                    Főként Full HD játékhoz.
+                                </li>
+
+                                <li data-hu="E-sport és kevésbé memóriaigényes címekhez."
+                                    data-en="For esports and less memory-intensive titles.">
+                                    E-sport és kevésbé memóriaigényes címekhez.
+                                </li>
+
+                                <li data-hu="Új AAA játékokban kompromisszumokkal."
+                                    data-en="With compromises in newer AAA games.">
+                                    Új AAA játékokban kompromisszumokkal.
+                                </li>
+
+                            </ul>
+
+                            <span class="vram-tag"
+                                  data-hu="Költségtudatos választás"
+                                  data-en="Budget-Friendly Choice">
+                                Költségtudatos választás
+                            </span>
+
+                        </div>
+
+
+                        <!-- 12 GB CARD -->
+
+                        <div class="vram-recommendation-card vram-12">
+
+                            <span class="vram-number">12 GB</span>
+                            <span class="vram-label">VRAM</span>
+
+                            <h3 data-hu="1080p – 1440p gaming"
+                                data-en="1080p – 1440p Gaming">
+                                1080p – 1440p gaming
+                            </h3>
+
+                            <ul>
+
+                                <li data-hu="Modern játékokhoz jó kiindulópont."
+                                    data-en="A good starting point for modern games.">
+                                    Modern játékokhoz jó kiindulópont.
+                                </li>
+
+                                <li data-hu="Magasabb textúraminőséghez."
+                                    data-en="For higher texture quality.">
+                                    Magasabb textúraminőséghez.
+                                </li>
+
+                                <li data-hu="Jó kompromisszum teljesítmény és kapacitás között."
+                                    data-en="A good balance between performance and capacity.">
+                                    Jó kompromisszum teljesítmény és kapacitás között.
+                                </li>
+
+                            </ul>
+
+                            <span class="vram-tag"
+                                  data-hu="Ajánlott alap"
+                                  data-en="Recommended Baseline">
+                                Ajánlott alap
+                            </span>
+
+                        </div>
+
+
+                        <!-- 16 GB CARD -->
+
+                        <div class="vram-recommendation-card vram-16">
+
+                            <span class="vram-number">16 GB</span>
+                            <span class="vram-label">VRAM</span>
+
+                            <h3 data-hu="1440p – 4K gaming"
+                                data-en="1440p – 4K Gaming">
+                                1440p – 4K gaming
+                            </h3>
+
+                            <ul>
+
+                                <li data-hu="Memóriaigényes AAA játékokhoz."
+                                    data-en="For memory-intensive AAA games.">
+                                    Memóriaigényes AAA játékokhoz.
+                                </li>
+
+                                <li data-hu="Magas felbontású textúrákhoz."
+                                    data-en="For high-resolution textures.">
+                                    Magas felbontású textúrákhoz.
+                                </li>
+
+                                <li data-hu="Nagyobb tartalék ray tracing és modok mellett."
+                                    data-en="More headroom for ray tracing and mods.">
+                                    Nagyobb tartalék ray tracing és modok mellett.
+                                </li>
+
+                            </ul>
+
+                            <span class="vram-tag"
+                                  data-hu="Hosszabb távú tartalék"
+                                  data-en="More Long-Term Headroom">
+                                Hosszabb távú tartalék
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- TECHCORE RECOMMENDATION -->
+
+                    <div class="vram-recommendation-highlight">
+
+                        <i class="fa-solid fa-lightbulb"></i>
+
+                        <div>
+
+                            <h3 data-hu="A TechCore ajánlása"
+                                data-en="TechCore Recommendation">
+                                A TechCore ajánlása
+                            </h3>
+
+                            <p
+                                data-hu="Új videókártya vásárlásakor 2027-ben lehetőség szerint legalább 12 GB VRAM-ot érdemes megcélozni. Ha a költségkeret engedi, a 16 GB még nagyobb mozgásteret biztosíthat a jövőbeli játékokhoz."
+                                data-en="When buying a new graphics card in 2027, aim for at least 12 GB of VRAM if possible. If your budget allows, 16 GB can provide even more flexibility for future games.">
+                                Új videókártya vásárlásakor 2027-ben lehetőség
+                                szerint legalább 12 GB VRAM-ot érdemes megcélozni.
+                                Ha a költségkeret engedi, a 16 GB még nagyobb
+                                mozgásteret biztosíthat a jövőbeli játékokhoz.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <p class="article-note">
+
+                        <strong data-hu="Fontos:"
+                                data-en="Important:">
+                            Fontos:
+                        </strong>
+
+                        <span
+                            data-hu="a VRAM mennyisége önmagában nem határozza meg a videókártya teljesítményét. A GPU erejét, az árát és a játékokhoz nyújtott tényleges teljesítményt is figyelembe kell venni."
+                            data-en="VRAM capacity alone does not determine graphics card performance. You should also consider GPU power, price and actual gaming performance.">
+                            a VRAM mennyisége önmagában nem határozza
+                            meg a videókártya teljesítményét. A GPU erejét,
+                            az árát és a játékokhoz nyújtott tényleges
+                            teljesítményt is figyelembe kell venni.
+                        </span>
+
+                    </p>
+
+
+                    <!-- RECOMMENDATION SOURCES -->
+
+                    <div class="article-sources">
+
+                        <h3 data-hu="Ajánlásaink szakmai háttere"
+                            data-en="Research Behind Our Recommendations">
+                            Ajánlásaink szakmai háttere
+                        </h3>
+
+                        <ul>
+
+                            <li>
+                                <a href="https://tweakers.net/reviews/15486/hoeveel-vram-heb-je-nodig-voor-gaming-17-videokaarten-van-6gb-tot-24gb-getest.html"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+                                    Tweakers – 17 Graphics Cards VRAM Test (2026)
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="https://www.tomshardware.com/reviews/best-gpus,4380.html"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+                                    Tom's Hardware – Best Graphics Cards for Gaming
+                                </a>
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </section>
+
+
+                <!-- SUMMARY -->
+
+                <h2 data-hu="Összegzés – melyiket érdemes választani?"
+                    data-en="Conclusion – Which One Should You Choose?">
+                    Összegzés – melyiket érdemes választani?
+                </h2>
+
+                <p>
+                    <strong>8 GB:</strong>
+                    <span
+                        data-hu="megfelelő lehet kedvezőbb árú, főként 1080p-s játékos konfigurációkhoz."
+                        data-en="can be suitable for budget-friendly gaming systems, mainly at 1080p.">
+                        megfelelő lehet kedvezőbb árú,
+                        főként 1080p-s játékos konfigurációkhoz.
+                    </span>
+                </p>
+
+                <p>
+                    <strong>12 GB:</strong>
+                    <span
+                        data-hu="jó kompromisszum lehet azoknak, akik modern játékokkal játszanak 1080p vagy 1440p felbontásban."
+                        data-en="can be a good compromise for gamers playing modern titles at 1080p or 1440p.">
+                        jó kompromisszum lehet azoknak,
+                        akik modern játékokkal játszanak 1080p vagy 1440p felbontásban.
+                    </span>
+                </p>
+
+                <p>
+                    <strong>16 GB:</strong>
+                    <span
+                        data-hu="nagyobb memóriatartalékot ad, és különösen előnyös lehet memóriaigényes játékokban."
+                        data-en="provides more memory headroom and can be particularly beneficial in memory-intensive games.">
+                        nagyobb memóriatartalékot ad,
+                        és különösen előnyös lehet memóriaigényes játékokban.
+                    </span>
+                </p>
+
+                <p
+                    data-hu="A legfontosabb tanács: ne kizárólag a VRAM mennyisége alapján válassz videókártyát! Mindig nézd meg a teljesítményteszteket és az ár-érték arányt is."
+                    data-en="The most important advice: do not choose a graphics card based solely on VRAM capacity! Always check performance benchmarks and value for money as well.">
+                    A legfontosabb tanács: ne kizárólag a VRAM mennyisége alapján
+                    válassz videókártyát! Mindig nézd meg a teljesítményteszteket
+                    és az ár-érték arányt is.
+                </p>
+
+
+                <!-- BENCHMARK CTA -->
+
+                <div class="benchmark-cta">
+
+                    <h2
+                        data-hu="Szeretnéd összehasonlítani a videókártyák teljesítményét?"
+                        data-en="Want to Compare Graphics Card Performance?">
+                        Szeretnéd összehasonlítani a videókártyák teljesítményét?
+                    </h2>
+
+                    <p
+                        data-hu="Próbáld ki a TechCore saját GPU Benchmarkját, és nézd meg, hogyan teljesítenek a különböző videókártyák."
+                        data-en="Try the TechCore GPU Benchmark and see how different graphics cards perform.">
+                        Próbáld ki a TechCore saját GPU Benchmarkját,
+                        és nézd meg, hogyan teljesítenek a különböző videókártyák.
+                    </p>
+
+                    <a href="comparison.html" class="benchmark-button">
+
+                        <span data-hu="GPU Benchmark megnyitása"
+                              data-en="Open GPU Benchmark">
+                            GPU Benchmark megnyitása
+                        </span>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </article>
+
+    </main>
+
+
+    
+    <footer class="site-footer">
+        <p>
+            © 2026 TechCore.
+            <span
+                data-hu="Minden jog fenntartva."
+                data-en="All rights reserved."
+            >Minden jog fenntartva.</span>
+        </p>
+
+        <p>
+            <span
+                data-hu="PC hardver, tesztek és útmutatók."
+                data-en="PC hardware, reviews and guides."
+            >PC hardver, tesztek és útmutatók.</span>
+        </p>
+    </footer>
+
+ <script src="script.js"></script>
+</body>
+</html>

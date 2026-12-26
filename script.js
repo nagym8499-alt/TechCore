@@ -4,6 +4,7 @@ const languageButton = document.getElementById("languageButton");
 let currentLanguage = "hu";
 
 // NYELVVÁLTÁS
+
 function applyLanguage(language) {
     currentLanguage = language;
 
@@ -35,7 +36,21 @@ function applyLanguage(language) {
     if (languageButton) {
         languageButton.textContent = language === "hu" ? "EN" : "HU";
     }
+
+    // VRAM kép nyelvének váltása
+    const vramBanner = document.getElementById("vramBanner");
+
+    if (vramBanner) {
+        vramBanner.src = language === "hu"
+            ? "vram-banner.webp"
+            : "vram-banner-en.png";
+
+        vramBanner.alt = language === "hu"
+            ? "Mennyi VRAM kell a játékokhoz?"
+            : "How much VRAM do you need for gaming?";
+    }
 }
+
 
 if (languageButton) {
     languageButton.addEventListener("click", () => {
@@ -125,8 +140,6 @@ if (articleSort && articleGrid) {
     });
 }
 
-// KEZDETI NYELV
-applyLanguage("hu");
 
 // MOBIL HAMBURGER MENÜ
 const mobileMenuButton = document.getElementById("mobileMenuButton");
@@ -147,22 +160,28 @@ if (mobileMenuButton && mainNavigation) {
 
         mobileMenuButton.setAttribute(
             "aria-label",
-            isOpen ? "Menü bezárása" : "Menü megnyitása"
+            isOpen
+                ? (currentLanguage === "hu" ? "Menü bezárása" : "Close menu")
+                : (currentLanguage === "hu" ? "Menü megnyitása" : "Open menu")
         );
     });
 
     mainNavigation.querySelectorAll("a").forEach(link => {
         link.addEventListener("click", () => {
+
             mainNavigation.classList.remove("is-open");
             mobileMenuButton.textContent = "☰";
+
             mobileMenuButton.setAttribute("aria-expanded", "false");
+
             mobileMenuButton.setAttribute(
                 "aria-label",
-                "Menü megnyitása"
+                currentLanguage === "hu" ? "Menü megnyitása" : "Open menu"
             );
         });
     });
 }
+
 
 // TECHCORE KAPCSOLATFELVÉTEL - AJAX ÜZENETKÜLDÉS
 
