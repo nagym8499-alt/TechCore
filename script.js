@@ -282,8 +282,13 @@ function updateChecklistProgress() {
     const total = checklistItems.length;
     const percentage = total === 0 ? 0 : (completed / total) * 100;
 
-    progressBar.style.width = percentage + '%';
-    progressText.textContent = `${completed} / ${total} kész`;
+    if (progressBar) {
+        progressBar.style.width = percentage + '%';
+    }
+
+    if (progressText) {
+        progressText.textContent = `${completed} / ${total} kész`;
+    }
 
     saveChecklist();
 }
