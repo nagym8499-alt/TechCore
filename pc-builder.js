@@ -59,6 +59,11 @@ document.addEventListener("DOMContentLoaded", updateAuthStatus);
 
 // ÁRAK KISZÁMÍTÁSA
 function calculateTotal() {
+        console.log("PC Builder mezők ellenőrzése:");
+
+    componentIds.forEach(id => {
+        console.log(id, document.getElementById(id));
+    });
     const cpuPrice = Number(document.getElementById("cpuSelect").value);
     const gpuPrice = Number(document.getElementById("gpuSelect").value);
     const ramPrice = Number(document.getElementById("ramSelect").value);
