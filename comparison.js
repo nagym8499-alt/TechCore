@@ -129,9 +129,9 @@ function loadGPUs() {
     }
 }
 
-gpuFilter.addEventListener("change", loadGPUs);
-
-
+if (gpuFilter) {
+    gpuFilter.addEventListener("change", loadGPUs);
+}
 
 function compareGPUs() {
     const first = gpus[gpu1.value];
@@ -743,14 +743,16 @@ const fpsGame = document.getElementById("fpsGame");
 const fortniteModeContainer = document.getElementById("fortniteModeContainer");
 
 function updateFortniteModeVisibility() {
+    if (!fortniteModeContainer || !fpsGame) return;
+
     fortniteModeContainer.style.display =
         fpsGame.value === "fortnite" ? "block" : "none";
 }
 
-fpsGame.addEventListener("change", updateFortniteModeVisibility);
-
-// Oldal betöltésekor is ellenőrizzük
-updateFortniteModeVisibility();
+if (fpsGame) {
+    fpsGame.addEventListener("change", updateFortniteModeVisibility);
+    updateFortniteModeVisibility();
+}
 
 const comparisonLanguageButton = document.getElementById("languageButton");
 
@@ -932,12 +934,13 @@ function renderFPSRanking() {
         </p>
     `;
 }
-document.getElementById("showFPSRanking")
-    .addEventListener("click", renderFPSRanking);
+const showFPSRankingButton = document.getElementById("showFPSRanking");
+const fpsRankingFilter = document.getElementById("fpsRankingFilter");
 
-document.getElementById("fpsRankingFilter")
-    .addEventListener("change", renderFPSRanking);
+if (showFPSRankingButton) {
+    showFPSRankingButton.addEventListener("click", renderFPSRanking);
+}
 
-
-
-
+if (fpsRankingFilter) {
+    fpsRankingFilter.addEventListener("change", renderFPSRanking);
+}
