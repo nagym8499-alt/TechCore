@@ -111,7 +111,35 @@ filterButtons.forEach(button => {
         filterArticles();
     });
 });
+// HARDVER KATEGÓRIAKÁRTYÁK
+document.querySelectorAll(".category-card").forEach(card => {
+    card.addEventListener("click", event => {
 
+        const language = currentLanguage;
+
+        if (card.dataset.comingSoon === "true") {
+            event.preventDefault();
+
+            alert(
+                language === "hu"
+                    ? "Ez a kategória hamarosan érkezik!"
+                    : "This category is coming soon!"
+            );
+
+            return;
+        }
+
+        const category = card.dataset.categoryFilter;
+
+        const filterButton = document.querySelector(
+            `.filter-button[data-filter="${category}"]`
+        );
+
+        if (filterButton) {
+            filterButton.click();
+        }
+    });
+});
 // CIKKEK RENDEZÉSE
 const articleSort = document.getElementById("articleSort");
 
