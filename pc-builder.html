@@ -62,7 +62,20 @@
         <h1>TechCore PC Builder</h1>
         <p>Állítsd össze saját számítógépedet!</p>
     </section>
+    <div class="builder-progress">
+        <div class="builder-progress-top">
+            <strong>⚙️ PC konfiguráció állapota</strong>
+            <span id="builderProgressCount">8 / 8</span>
+        </div>
 
+        <div class="builder-progress-track">
+            <div id="builderProgressBar"></div>
+        </div>
+
+        <p id="builderProgressText">
+            Minden alkatrész kiválasztva!
+        </p>
+    </div>
     <section class="builder-container">
 
         
@@ -256,6 +269,50 @@
 <script src="comparison.js"></script>
 <script src="auth.js"></script>
 <script src="pc-builder.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const componentIds = [
+        "cpuSelect",
+        "gpuSelect",
+        "ramSelect",
+        "motherboardSelect",
+        "ssdSelect",
+        "psuSelect",
+        "caseSelect",
+        "coolerSelect"
+    ];
 
+    const count = document.getElementById("builderProgressCount");
+    const bar = document.getElementById("builderProgressBar");
+    const message = document.getElementById("builderProgressText");
+
+    function updateBuilderProgress() {
+        const selected = componentIds.filter(id => {
+            const element = document.getElementById(id);
+            return element && element.value !== "";
+        }).length;
+
+        const total = componentIds.length;
+        const percentage = (selected / total) * 100;
+
+        count.textContent = `${selected} / ${total}`;
+        bar.style.width = percentage + "%";
+
+        message.textContent = selected === total
+            ? "✓ Minden alkatrész kiválasztva!"
+            : `${selected} alkatrész kiválasztva – még ${total - selected} hiányzik.`;
+    }
+
+    componentIds.forEach(id => {
+        const element = document.getElementById(id);
+
+        if (element) {
+            element.addEventListener("change", updateBuilderProgress);
+        }
+    });
+
+    updateBuilderProgress();
+});
+</script>
 </body>
 </html>

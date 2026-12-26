@@ -3111,3 +3111,428 @@ footer {
     opacity: 0.6;
     cursor: not-allowed;
 }
+.auth-close-button {
+    position: absolute;
+    top: 13px;
+    right: 17px;
+    background: transparent;
+    border: none;
+    color: #a9bdd8;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.auth-close-button:hover {
+    color: #ffffff;
+}
+/* =================================
+   TECHCORE PC BUILDER – DESIGN V2
+================================= */
+
+.pc-builder-page {
+    padding-bottom: 60px;
+}
+
+.builder-container {
+    max-width: 1150px;
+    margin: 40px auto;
+}
+
+.builder-components {
+    max-width: 1050px;
+    padding: 38px;
+    border: 1px solid rgba(59, 130, 246, 0.35);
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.35);
+}
+
+.builder-components h2 {
+    font-size: 28px;
+    margin-bottom: 30px;
+}
+
+.component-grid {
+    gap: 24px;
+}
+
+.component-item {
+    min-height: 125px;
+    padding: 23px;
+    background: linear-gradient(
+        145deg,
+        rgba(30, 41, 59, 0.85),
+        rgba(15, 23, 42, 0.95)
+    );
+    border: 1px solid rgba(96, 165, 250, 0.2);
+    border-radius: 16px;
+    transition: all 0.25s ease;
+}
+
+.component-item:hover {
+    border-color: #3b82f6;
+    box-shadow: 0 0 22px rgba(59, 130, 246, 0.15);
+    transform: translateY(-4px);
+}
+
+.component-item label {
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+
+.component-item select {
+    min-height: 48px;
+    font-size: 15px;
+    border-radius: 10px;
+}
+
+.component-item select:focus {
+    border-color: #60a5fa;
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.2);
+}
+
+.builder-summary {
+    max-width: 1050px;
+    margin: 35px auto;
+    padding: 35px;
+    border-color: rgba(59, 130, 246, 0.4);
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.3);
+}
+
+#totalPrice {
+    font-size: 38px;
+    font-weight: 800;
+}
+
+@media (max-width: 650px) {
+    .builder-components {
+        padding: 22px;
+        margin: 30px 12px;
+    }
+
+    .component-item {
+        padding: 18px;
+    }
+
+    .builder-summary {
+        margin: 25px 12px;
+        padding: 22px;
+    }
+}
+/* PC BUILDER – SPACING FIX */
+
+.pc-guide-hero {
+    margin-top: 30px;
+    margin-bottom: 30px;
+    padding: 35px 25px;
+}
+
+.builder-container {
+    margin-top: 20px;
+}
+
+.builder-components {
+    margin-top: 20px;
+}
+/* TECHCORE PC BUILDER – WIDER LAYOUT */
+
+.builder-container {
+    max-width: 1300px;
+    width: calc(100% - 40px);
+    margin: 20px auto 50px;
+}
+
+.builder-components {
+    max-width: 1200px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 40px;
+}
+
+.component-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.component-item {
+    min-height: 135px;
+    padding: 25px;
+}
+
+.builder-summary {
+    max-width: 1200px;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 35px auto;
+    padding: 40px;
+}
+
+@media (max-width: 650px) {
+    .builder-container {
+        width: calc(100% - 20px);
+        padding: 0;
+    }
+
+    .builder-components,
+    .builder-summary {
+        padding: 22px;
+    }
+
+    .component-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* =================================
+   TECHCORE PC BUILDER – COMPONENT ICONS
+================================= */
+
+.component-item label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.component-item label::before {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: rgba(59, 130, 246, 0.15);
+    font-size: 19px;
+    flex-shrink: 0;
+}
+
+label[for="cpuSelect"]::before {
+    content: "🧠";
+}
+
+label[for="gpuSelect"]::before {
+    content: "🎮";
+}
+
+label[for="ramSelect"]::before {
+    content: "⚡";
+}
+
+label[for="motherboardSelect"]::before {
+    content: "🔌";
+}
+
+label[for="ssdSelect"]::before {
+    content: "💾";
+}
+
+label[for="psuSelect"]::before {
+    content: "🔋";
+}
+
+label[for="caseSelect"]::before {
+    content: "🖥️";
+}
+
+label[for="coolerSelect"]::before {
+    content: "❄️";
+}
+
+/* Kiválasztott alkatrész kiemelése */
+
+.component-item:has(select:focus) {
+    border-color: #3b82f6;
+    box-shadow: 0 0 22px rgba(59, 130, 246, 0.2);
+    background: linear-gradient(
+        145deg,
+        rgba(37, 99, 235, 0.15),
+        rgba(15, 23, 42, 0.95)
+    );
+}
+
+/* Összesítő fejlesztése */
+
+.builder-summary h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.builder-summary h2::before {
+    content: "🖥️";
+    font-size: 25px;
+}
+
+#totalPrice {
+    padding: 15px 20px;
+    background: rgba(34, 197, 94, 0.08);
+    border: 1px solid rgba(34, 197, 94, 0.2);
+    border-radius: 12px;
+    display: inline-block;
+}
+/* =================================
+   TECHCORE – PC BUILDER SUMMARY V2
+================================= */
+
+/* Összesítő kártya */
+
+.builder-summary {
+    background: linear-gradient(145deg, #111e33, #0b1424);
+    border: 1px solid rgba(59, 130, 246, 0.4);
+    border-radius: 20px;
+    padding: 38px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.builder-summary h2 {
+    font-size: 27px;
+    margin-bottom: 28px;
+}
+
+/* Alkatrészlista */
+
+#buildDetails p {
+    padding: 15px 12px;
+    margin: 0;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    transition: background 0.2s ease;
+}
+
+#buildDetails p:hover {
+    background: rgba(59, 130, 246, 0.08);
+}
+
+#buildDetails span {
+    color: #93c5fd;
+    font-weight: 700;
+}
+
+/* Végösszeg */
+
+#totalPrice {
+    display: inline-block;
+    margin-top: 28px;
+    padding: 16px 25px;
+    color: #4ade80;
+    font-size: 36px;
+    font-weight: 800;
+    background: rgba(34, 197, 94, 0.09);
+    border: 1px solid rgba(34, 197, 94, 0.25);
+    border-radius: 14px;
+}
+
+/* Mentési gombok */
+
+.builder-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 25px;
+}
+
+.builder-actions button {
+    padding: 14px 22px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    border: 1px solid rgba(96, 165, 250, 0.35);
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.builder-actions button:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    box-shadow: 0 7px 22px rgba(37, 99, 235, 0.3);
+}
+
+/* Mentési üzenet */
+
+#saveMessage {
+    margin-top: 18px;
+    color: #93c5fd;
+    font-weight: 600;
+}
+
+/* Kompatibilitási állapot */
+
+#compatibilityResult {
+    padding: 13px 16px;
+    border-radius: 10px;
+    background: rgba(34, 197, 94, 0.06);
+    border: 1px solid rgba(34, 197, 94, 0.15);
+}
+
+/* Mobil */
+
+@media (max-width: 650px) {
+    .builder-summary {
+        padding: 22px;
+    }
+
+    .builder-actions {
+        flex-direction: column;
+    }
+
+    .builder-actions button {
+        width: 100%;
+    }
+
+    #totalPrice {
+        font-size: 30px;
+    }
+}
+/* PC BUILDER – PROGRESS BAR */
+
+.builder-progress {
+    max-width: 1200px;
+    width: calc(100% - 40px);
+    box-sizing: border-box;
+    margin: 25px auto;
+    padding: 22px 28px;
+    background: linear-gradient(145deg, #111e33, #0b1424);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    border-radius: 15px;
+}
+
+.builder-progress-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    color: #e2e8f0;
+    margin-bottom: 15px;
+}
+
+#builderProgressCount {
+    color: #60a5fa;
+    font-weight: 800;
+}
+
+.builder-progress-track {
+    width: 100%;
+    height: 10px;
+    background: #1e293b;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#builderProgressBar {
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, #2563eb, #22c55e);
+    border-radius: 20px;
+    transition: width 0.35s ease;
+}
+
+#builderProgressText {
+    color: #93a4bd;
+    font-size: 13px;
+    margin: 12px 0 0;
+}
+
+@media (max-width: 650px) {
+    .builder-progress {
+        padding: 18px;
+    }
+}
