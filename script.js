@@ -111,21 +111,80 @@ filterButtons.forEach(button => {
         filterArticles();
     });
 });
-// HARDVER KATEGÓRIAKÁRTYÁK
+
+// TECHCORE – SAJÁT HAMAROSAN ÉRKEZIK POPUP
+
+const comingSoonModal = document.createElement("div");
+
+comingSoonModal.className = "coming-soon-modal";
+comingSoonModal.innerHTML = `
+    <div class="coming-soon-content" role="dialog"
+         aria-modal="true" aria-labelledby="comingSoonTitle">
+
+        <button class="coming-soon-close"
+                type="button"
+                aria-label="Close">×</button>
+
+        <div class="coming-soon-icon">🚀</div>
+
+        <h2 id="comingSoonTitle"></h2>
+
+        <p id="comingSoonMessage"></p>
+
+        <button class="coming-soon-button" type="button"></button>
+    </div>
+`;
+
+document.body.appendChild(comingSoonModal);
+
+const closeComingSoon = () => {
+    comingSoonModal.classList.remove("active");
+};
+
+function showComingSoon() {
+    const title = document.getElementById("comingSoonTitle");
+    const message = document.getElementById("comingSoonMessage");
+    const button = comingSoonModal.querySelector(".coming-soon-button");
+
+    const isEnglish = currentLanguage === "en";
+
+    title.textContent = isEnglish
+        ? "Coming Soon!"
+        : "Hamarosan érkezik!";
+
+    message.textContent = isEnglish
+        ? "We are working on this category. New hardware articles will arrive soon!"
+        : "Már dolgozunk ezen a kategórián. Hamarosan új hardveres cikkekkel érkezünk!";
+
+    button.textContent = isEnglish ? "Got it!" : "Rendben!";
+
+    comingSoonModal.classList.add("active");
+}
+
+comingSoonModal.querySelectorAll(
+    ".coming-soon-close, .coming-soon-button"
+).forEach(button => {
+    button.addEventListener("click", closeComingSoon);
+});
+
+comingSoonModal.addEventListener("click", event => {
+    if (event.target === comingSoonModal) {
+        closeComingSoon();
+    }
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        closeComingSoon();
+    }
+});
+
 document.querySelectorAll(".category-card").forEach(card => {
     card.addEventListener("click", event => {
 
-        const language = currentLanguage;
-
         if (card.dataset.comingSoon === "true") {
             event.preventDefault();
-
-            alert(
-                language === "hu"
-                    ? "Ez a kategória hamarosan érkezik!"
-                    : "This category is coming soon!"
-            );
-
+            showComingSoon();
             return;
         }
 
@@ -140,6 +199,7 @@ document.querySelectorAll(".category-card").forEach(card => {
         }
     });
 });
+
 // CIKKEK RENDEZÉSE
 const articleSort = document.getElementById("articleSort");
 

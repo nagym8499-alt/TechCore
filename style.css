@@ -3547,3 +3547,92 @@ a.category-card:focus-visible {
     outline: 2px solid #3985ff;
     outline-offset: 4px;
 }
+
+/* TECHCORE – COMING SOON MODAL */
+
+.coming-soon-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(3, 8, 20, 0.82);
+    backdrop-filter: blur(7px);
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.25s ease;
+}
+
+.coming-soon-modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.coming-soon-content {
+    position: relative;
+    width: 100%;
+    max-width: 430px;
+    padding: 38px 30px;
+    text-align: center;
+    background: linear-gradient(145deg, #14233b, #0b1424);
+    border: 1px solid rgba(59, 130, 246, 0.5);
+    border-radius: 20px;
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.5),
+                0 0 30px rgba(37, 99, 235, 0.12);
+    transform: translateY(15px) scale(0.97);
+    transition: 0.25s ease;
+}
+
+.coming-soon-modal.active .coming-soon-content {
+    transform: translateY(0) scale(1);
+}
+
+.coming-soon-close {
+    position: absolute;
+    top: 12px;
+    right: 17px;
+    border: none;
+    background: transparent;
+    color: #94a3b8;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.coming-soon-close:hover {
+    color: white;
+}
+
+.coming-soon-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.coming-soon-content h2 {
+    color: #60a5fa;
+    font-size: 25px;
+    margin-bottom: 14px;
+}
+
+.coming-soon-content p {
+    color: #bdc9dc;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.coming-soon-button {
+    padding: 12px 30px;
+    color: white;
+    font-weight: bold;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    border: 1px solid rgba(96, 165, 250, 0.4);
+    border-radius: 9px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.coming-soon-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgba(37, 99, 235, 0.3);
+}
