@@ -312,9 +312,12 @@ document.addEventListener("DOMContentLoaded", function () {
         count.textContent = `${selected} / ${total}`;
         bar.style.width = percentage + "%";
 
-        const isEnglish = document.getElementById("languageButton")?.textContent.trim() === "HU";
+        const isEnglish = document.documentElement.lang === "en";
+
         message.textContent = selected === total
-            ? (isEnglish ? "✓ All components selected!" : "✓ Minden alkatrész kiválasztva!")
+            ? (isEnglish
+                ? "✓ All components selected!"
+                : "✓ Minden alkatrész kiválasztva!")
             : (isEnglish
                 ? `${selected} components selected – ${total - selected} remaining.`
                 : `${selected} alkatrész kiválasztva – még ${total - selected} hiányzik.`);
@@ -329,6 +332,8 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     updateBuilderProgress();
+    document.getElementById("languageButton")
+    ?.addEventListener("click", updateBuilderProgress);
 });
 </script>
 </body>
