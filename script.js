@@ -49,6 +49,10 @@ function applyLanguage(language) {
             ? "Mennyi VRAM kell a játékokhoz?"
             : "How much VRAM do you need for gaming?";
     }
+        // PC Builder kompatibilitási üzenetek frissítése
+    if (typeof checkCompatibility === "function") {
+        checkCompatibility();
+    }
 }
 
 

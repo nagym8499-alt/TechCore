@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="hu">
 <head>
@@ -67,7 +66,7 @@
     </section>
     <div class="builder-progress">
         <div class="builder-progress-top">
-            <strong>⚙️ PC konfiguráció állapota</strong>
+            <strong data-hu="⚙️ PC konfiguráció állapota" data-en="⚙️ PC Build Progress">⚙️ PC konfiguráció állapota</strong>
             <span id="builderProgressCount">8 / 8</span>
         </div>
 
@@ -84,87 +83,94 @@
         
      <div id="builder-components" class="builder-components">
 
-        <h2>Válaszd ki az alkatrészeket!</h2>
+        <h2 data-hu="Válaszd ki az alkatrészeket!"
+            data-en="Choose your components!">
+            Válaszd ki az alkatrészeket!
+        </h2>
 
         <div class="component-grid">
 
             <div class="component-item">
-                <label for="cpuSelect">Processzor (CPU)</label>
+                <label for="cpuSelect"
+                    data-hu="Processzor (CPU)"
+                    data-en="Processor (CPU)">
+                    Processzor (CPU)
+                </label>
                 <select id="cpuSelect" onchange="checkCompatibility(); calculateTotal()">
-                    <option value="180" data-socket="AM4">AMD Ryzen 5 5600 – 180 €</option>
-                    <option value="220" data-socket="AM5">AMD Ryzen 5 7600 – 220 €</option>
-                    <option value="280" data-socket="AM5">AMD Ryzen 7 7700 – 280 €</option>
+                    <option value="180" data-socket="AM4" data-hu="AMD Ryzen 5 5600 – 180 €" data-en="AMD Ryzen 5 5600 – €180">AMD Ryzen 5 5600 – 180 €</option>
+                    <option value="220" data-socket="AM5" data-hu="AMD Ryzen 5 7600 – 220 €" data-en="AMD Ryzen 5 7600 – €220">AMD Ryzen 5 7600 – 220 €</option>
+                    <option value="280" data-socket="AM5" data-hu="AMD Ryzen 7 7700 – 280 €" data-en="AMD Ryzen 7 7700 – €280">AMD Ryzen 7 7700 – 280 €</option>
                 </select>
             </div>
 
             <div class="component-item">
-                <label for="gpuSelect">Videókártya (GPU)</label>
+                <label for="gpuSelect" data-hu="Videókártya (GPU)" data-en="Graphics Card (GPU)">Videókártya (GPU)</label>
                 <select id="gpuSelect" onchange="checkCompatibility(); calculateTotal()">
-                    <option value="300" data-power="550" data-length="220">RTX 5060 – 300 €</option>
-                    <option value="550" data-power="650" data-length="300">RTX 5070 – 550 €</option>
-                    <option value="650" data-power="750" data-length="320">RX 9070 – 650 €</option>
+                    <option value="300" data-power="550" data-length="220" data-hu="RTX 5060 – 300 €" data-en="RTX 5060 – €300">RTX 5060 – 300 €</option>
+                    <option value="550" data-power="650" data-length="300" data-hu="RTX 5070 – 550 €" data-en="RTX 5070 – €550">RTX 5070 – 550 €</option>
+                    <option value="650" data-power="750" data-length="320" data-hu="RX 9070 – 650 €" data-en="RX 9070 – €650">RX 9070 – 650 €</option>
                 </select>
             </div>
 
             <div class="component-item">
-                <label for="ramSelect">Memória (RAM)</label>
+                <label for="ramSelect" data-hu="Memória (RAM)" data-en="Memory (RAM)">Memória (RAM)</label>
                 <select id="ramSelect" onchange="checkCompatibility(); calculateTotal()">
-                    <option value="50" data-ram="DDR4">16 GB DDR4 – 50 €</option>
-                    <option value="75" data-ram="DDR4">32 GB DDR4 – 75 €</option>
-                    <option value="90" data-ram="DDR5">16 GB DDR5 – 90 €</option>
-                    <option value="120" data-ram="DDR5">32 GB DDR5 – 120 €</option>
+                    <option value="50" data-ram="DDR4" data-hu="16 GB DDR4 – 50 €" data-en="16 GB DDR4 – €50">16 GB DDR4 – 50 €</option>
+                    <option value="75" data-ram="DDR4" data-hu="32 GB DDR4 – 75 €" data-en="32 GB DDR4 – €75">32 GB DDR4 – 75 €</option>
+                    <option value="90" data-ram="DDR5" data-hu="16 GB DDR5 – 90 €" data-en="16 GB DDR5 – €90">16 GB DDR5 – 90 €</option>
+                    <option value="120" data-ram="DDR5" data-hu="32 GB DDR5 – 120 €" data-en="32 GB DDR5 – €120">32 GB DDR5 – 120 €</option>
                 </select>
             </div>
 
             <div class="component-item">
-                <label for="motherboardSelect">Alaplap</label>
+                <label for="motherboardSelect" data-hu="Alaplap" data-en="Motherboard">Alaplap</label>
                 <select id="motherboardSelect" onchange="checkCompatibility(); calculateTotal()">
-                    <option value="90" data-socket="AM4" data-ram="DDR4" data-size="mATX">AMD AM4 – 90 €</option>
-                    <option value="120" data-socket="AM5" data-ram="DDR5" data-size="ATX">AMD AM5 – 120 €</option>
-                    <option value="140" data-socket="LGA1700" data-ram="DDR4" data-size="ATX">Intel LGA1700 – 140 €</option>
-                    <option value="180" data-socket="LGA1851" data-ram="DDR5" data-size="ATX">Intel LGA1851 – 180 €</option>
+                    <option value="90" data-socket="AM4" data-ram="DDR4" data-size="mATX" data-hu="AMD AM4 – 90 €" data-en="AMD AM4 – €90">AMD AM4 – 90 €</option>
+                    <option value="120" data-socket="AM5" data-ram="DDR5" data-size="ATX" data-hu="AMD AM5 – 120 €" data-en="AMD AM5 – €120">AMD AM5 – 120 €</option>
+                    <option value="140" data-socket="LGA1700" data-ram="DDR4" data-size="ATX" data-hu="Intel LGA1700 – 140 €" data-en="Intel LGA1700 – €140">Intel LGA1700 – 140 €</option>
+                    <option value="180" data-socket="LGA1851" data-ram="DDR5" data-size="ATX" data-hu="Intel LGA1851 – 180 €" data-en="Intel LGA1851 – €180">Intel LGA1851 – 180 €</option>
                 </select>
             </div>
 
             <div class="component-item">
-                <label for="ssdSelect">SSD (Háttértár)</label>
+                <label for="ssdSelect" data-hu="SSD (Háttértár)" data-en="SSD (Storage)">SSD (Háttértár)</label>
                 <select id="ssdSelect" onchange="checkCompatibility(); calculateTotal()">
-                    <option value="45">500 GB NVMe – 45 €</option>
-                    <option value="65">1 TB NVMe – 65 €</option>
-                    <option value="110">2 TB NVMe – 110 €</option>
-                    <option value="150">2 TB PCIe 5.0 – 150 €</option>
+                    <option value="45" data-hu="500 GB NVMe – 45 €" data-en="500 GB NVMe – €45">500 GB NVMe – 45 €</option>
+                    <option value="65" data-hu="1 TB NVMe – 65 €" data-en="1 TB NVMe – €65">1 TB NVMe – 65 €</option>
+                    <option value="110" data-hu="2 TB NVMe – 110 €" data-en="2 TB NVMe – €110">2 TB NVMe – 110 €</option>
+                    <option value="150" data-hu="2 TB PCIe 5.0 – 150 €" data-en="2 TB PCIe 5.0 – €150">2 TB PCIe 5.0 – 150 €</option>
                 </select>
             </div>
 
             <div class="component-item">
-                <label for="psuSelect">Tápegység (PSU)</label>
+                <label for="psuSelect" data-hu="Tápegység (PSU)" data-en="Power Supply (PSU)">Tápegység (PSU)</label>
                 <select id="psuSelect" onchange="checkCompatibility(); calculateTotal()">
-                    <option value="60" data-watt="550">550 W – 60 €</option>
-                    <option value="80" data-watt="650">650 W – 80 €</option>
-                    <option value="100" data-watt="750">750 W – 100 €</option>
-                    <option value="130" data-watt="850">850 W – 130 €</option>
-                    <option value="170" data-watt="1000">1000 W – 170 €</option>
+                    <option value="60" data-watt="550" data-hu="550 W – 60 €" data-en="550 W – €60">550 W – 60 €</option>
+                    <option value="80" data-watt="650" data-hu="650 W – 80 €" data-en="650 W – €80">650 W – 80 €</option>
+                    <option value="100" data-watt="750" data-hu="750 W – 100 €" data-en="750 W – €100">750 W – 100 €</option>
+                    <option value="130" data-watt="850" data-hu="850 W – 130 €" data-en="850 W – €130">850 W – 130 €</option>
+                    <option value="170" data-watt="1000" data-hu="1000 W – 170 €" data-en="1000 W – €170">1000 W – 170 €</option>
                 </select>
             </div>
 
             <div class="component-item">
-                <label for="caseSelect">Számítógépház</label>
+                <label for="caseSelect" data-hu="Számítógépház" data-en="PC Case">Számítógépház</label>
                 <select id="caseSelect" onchange="checkCompatibility(); calculateTotal()">
-                    <option value="50" data-size="mATX" data-gpu-max="250" data-cooler-max="150">Micro-ATX ház – 50 €</option>
-                    <option value="75" data-size="mATX" data-gpu-max="280" data-cooler-max="160">Kompakt gaming ház – 75 €</option>
-                    <option value="95" data-size="ATX" data-gpu-max="350" data-cooler-max="165">Montech XR – 95 €</option>
-                    <option value="130" data-size="ATX" data-gpu-max="380" data-cooler-max="175">Prémium ATX RGB ház – 130 €</option>
-                    <option value="150" data-size="EATX" data-gpu-max="400" data-cooler-max="180">Nagy E-ATX ház – 150 €</option>
+                    <option value="50" data-size="mATX" data-gpu-max="250" data-cooler-max="150" data-hu="Micro-ATX ház – 50 €" data-en="Micro-ATX Case – €50">Micro-ATX ház – 50 €</option>
+                    <option value="75" data-size="mATX" data-gpu-max="280" data-cooler-max="160" data-hu="Kompakt gaming ház – 75 €" data-en="Compact Gaming Case – €75">Kompakt gaming ház – 75 €</option>
+                    <option value="95" data-size="ATX" data-gpu-max="350" data-cooler-max="165" data-hu="Montech XR – 95 €" data-en="Montech XR – €95">Montech XR – 95 €</option>
+                    <option value="130" data-size="ATX" data-gpu-max="380" data-cooler-max="175" data-hu="Prémium ATX RGB ház – 130 €" data-en="Premium ATX RGB Case – €130">Prémium ATX RGB ház – 130 €</option>
+                    <option value="150" data-size="EATX" data-gpu-max="400" data-cooler-max="180" data-hu="Nagy E-ATX ház – 150 €" data-en="Large E-ATX Case – €150">Nagy E-ATX ház – 150 €</option>
                 </select>
             </div>
 
             <div class="component-item">
-                <label for="coolerSelect">Processzorhűtő</label>
+                <label for="coolerSelect" data-hu="Processzorhűtő" data-en="CPU Cooler">Processzorhűtő</label>
                 <select id="coolerSelect" onchange="checkCompatibility(); calculateTotal()">
-                    <option value="25" data-height="45">AMD gyári hűtő – 25 €</option>
-                    <option value="45" data-height="155">120 mm toronyhűtő – 45 €</option>
-                    <option value="70" data-height="160">Nagy toronyhűtő – 70 €</option>
-                    <option value="100" data-height="165">Prémium toronyhűtő – 100 €</option>
+                    <option value="25" data-height="45" data-hu="AMD gyári hűtő – 25 €" data-en="AMD Stock Cooler – €25">AMD gyári hűtő – 25 €</option>
+                    <option value="45" data-height="155" data-hu="120 mm toronyhűtő – 45 €" data-en="120 mm Tower Cooler – €45">120 mm toronyhűtő – 45 €</option>
+                    <option value="70" data-height="160" data-hu="Nagy toronyhűtő – 70 €" data-en="Large Tower Cooler – €70">Nagy toronyhűtő – 70 €</option>
+                    <option value="100" data-height="165" data-hu="Prémium toronyhűtő – 100 €" data-en="Premium Tower Cooler – €100">Prémium toronyhűtő – 100 €</option>
                 </select>
             </div>
 
@@ -175,23 +181,23 @@
         
         <div class="builder-summary">
 
-            <h2>PC összeállításod</h2>
+            <h2 data-hu="PC összeállításod" data-en="Your PC Build">PC összeállításod</h2>
 
             <div id="buildDetails">
-                <p>Processzor: <span id="summaryCPU">-</span></p>
-                <p>Videókártya: <span id="summaryGPU">-</span></p>
-                <p>Memória: <span id="summaryRAM">-</span></p>
-                <p>Alaplap: <span id="summaryMotherboard">-</span></p>
+                <p><span data-hu="Processzor: " data-en="Processor: ">Processzor: </span><span id="summaryCPU">-</span></p>
+                <p><span data-hu="Videókártya: " data-en="Graphics Card: ">Videókártya: </span><span id="summaryGPU">-</span></p>
+                <p><span data-hu="Memória: " data-en="Memory: ">Memória: </span><span id="summaryRAM">-</span></p>
+                <p><span data-hu="Alaplap: " data-en="Motherboard: ">Alaplap: </span><span id="summaryMotherboard">-</span></p>
                 <p>SSD: <span id="summarySSD">-</span></p>
-                <p>Tápegység: <span id="summaryPSU">-</span></p>
-                <p>PC ház: <span id="summaryCase">-</span></p>
-                <p>CPU-hűtő: <span id="summaryCooler">-</span></p>
+                <p><span data-hu="Tápegység: " data-en="Power Supply: ">Tápegység: </span><span id="summaryPSU">-</span></p>
+                <p><span data-hu="PC ház: " data-en="PC Case: ">PC ház: </span><span id="summaryCase">-</span></p>
+                <p><span data-hu="CPU-hűtő: " data-en="CPU Cooler: ">CPU-hűtő: </span><span id="summaryCooler">-</span></p>
             </div>
 
             <h3 id="totalPrice">0 €</h3>
             <div class="builder-actions">
-                <button onclick="saveBuild()">💾 Konfiguráció mentése</button>
-                <button onclick="loadBuild()">📂 Mentett konfiguráció betöltése</button>
+                <button onclick="saveBuild()" data-hu="💾 Konfiguráció mentése" data-en="💾 Save Configuration">💾 Konfiguráció mentése</button>
+                <button onclick="loadBuild()" data-hu="📂 Mentett konfiguráció betöltése" data-en="📂 Load Saved Configuration">📂 Mentett konfiguráció betöltése</button>
             </div>
 
             <p id="saveMessage"></p>
@@ -239,7 +245,7 @@
             <input
                 type="email"
                 id="authEmail"
-                placeholder="pelda@email.com"
+                placeholder="pelda@email.com" data-placeholder-hu="pelda@email.com" data-placeholder-en="example@email.com"
                 required>
 
             <label for="authPassword"
@@ -251,7 +257,7 @@
             <input
                 type="password"
                 id="authPassword"
-                placeholder="Legalább 8 karakter"
+                placeholder="Legalább 8 karakter" data-placeholder-hu="Legalább 8 karakter" data-placeholder-en="At least 8 characters"
                 required>
 
             <button type="submit" id="authSubmit" class="auth-submit-button">
@@ -306,9 +312,12 @@ document.addEventListener("DOMContentLoaded", function () {
         count.textContent = `${selected} / ${total}`;
         bar.style.width = percentage + "%";
 
+        const isEnglish = document.getElementById("languageButton")?.textContent.trim() === "HU";
         message.textContent = selected === total
-            ? "✓ Minden alkatrész kiválasztva!"
-            : `${selected} alkatrész kiválasztva – még ${total - selected} hiányzik.`;
+            ? (isEnglish ? "✓ All components selected!" : "✓ Minden alkatrész kiválasztva!")
+            : (isEnglish
+                ? `${selected} components selected – ${total - selected} remaining.`
+                : `${selected} alkatrész kiválasztva – még ${total - selected} hiányzik.`);
     }
 
     componentIds.forEach(id => {

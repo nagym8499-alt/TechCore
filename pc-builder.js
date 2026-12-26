@@ -1,4 +1,11 @@
+// NYELV KEZELÉSE
+function isEnglish() {
+    return document.getElementById("languageButton")?.textContent.trim() === "HU";
+}
 
+function tcText(hungarian, english) {
+    return isEnglish() ? english : hungarian;
+}
 
 // KÖZÖS TECHCORE SUPABASE KAPCSOLAT
 const supabaseClient = window.techcoreSupabase;
@@ -39,13 +46,16 @@ async function updateAuthStatus() {
         await supabaseClient.auth.getUser();
 
     if (error) {
-        status.textContent = "Nem sikerült lekérni a fiók állapotát.";
+        status.textContent = tcText(
+            "Nem sikerült lekérni a fiók állapotát.",
+            "Could not retrieve account status."
+        );
         return;
     }
 
     status.textContent = user
-        ? "Bejelentkezve: " + user.email
-        : "Nem vagy bejelentkezve.";
+        ? tcText("Bejelentkezve: ", "Logged in: ") + user.email
+        : tcText("Nem vagy bejelentkezve.", "You are not logged in.");
 }
 
 if (supabaseClient) {
@@ -56,14 +66,8 @@ if (supabaseClient) {
 
 document.addEventListener("DOMContentLoaded", updateAuthStatus);
 
-
 // ÁRAK KISZÁMÍTÁSA
 function calculateTotal() {
-        console.log("PC Builder mezők ellenőrzése:");
-
-    componentIds.forEach(id => {
-        console.log(id, document.getElementById(id));
-    });
     const cpuPrice = Number(document.getElementById("cpuSelect").value);
     const gpuPrice = Number(document.getElementById("gpuSelect").value);
     const ramPrice = Number(document.getElementById("ramSelect").value);
@@ -82,7 +86,6 @@ function calculateTotal() {
 
     updateBuildDetails();
 }
-
 
 // KOMPATIBILITÁS ELLENŐRZÉSE
 function checkCompatibility() {
@@ -106,17 +109,26 @@ function checkCompatibility() {
 
     // Processzor és alaplap
     if (cpu.dataset.socket !== motherboard.dataset.socket) {
-        errors.push("Eltérő processzorfoglalat!");
+        errors.push(tcText(
+            "Eltérő processzorfoglalat!",
+            "CPU socket mismatch!"
+        ));
     }
 
     // RAM és alaplap
     if (ram.dataset.ram !== motherboard.dataset.ram) {
-        errors.push("Nem megfelelő RAM-típus!");
+        errors.push(tcText(
+            "Nem megfelelő RAM-típus!",
+            "Incompatible RAM type!"
+        ));
     }
 
     // Tápegység
     if (Number(psu.dataset.watt) < Number(gpu.dataset.power)) {
-        errors.push("Nem megfelelő tápegység!");
+        errors.push(tcText(
+            "Nem megfelelő tápegység!",
+            "Insufficient power supply!"
+        ));
     }
 
     // Alaplap és ház
@@ -124,39 +136,53 @@ function checkCompatibility() {
     const caseSize = pcCase.dataset.size;
 
     if (!compatibleSizes[caseSize]?.includes(motherboardSize)) {
-        errors.push("Az alaplap nem fér bele a kiválasztott házba!");
+        errors.push(tcText(
+            "Az alaplap nem fér bele a kiválasztott házba!",
+            "The motherboard does not fit in the selected case!"
+        ));
     }
 
     // Videókártya hossza
     if (Number(gpu.dataset.length) > Number(pcCase.dataset.gpuMax)) {
-        errors.push("A videókártya túl hosszú ehhez a házhoz!");
+        errors.push(tcText(
+            "A videókártya túl hosszú ehhez a házhoz!",
+            "The graphics card is too long for this case!"
+        ));
     }
 
     // CPU-hűtő magassága
     if (Number(cooler.dataset.height) > Number(pcCase.dataset.coolerMax)) {
-        errors.push("A CPU-hűtő túl magas ehhez a házhoz!");
+        errors.push(tcText(
+            "A CPU-hűtő túl magas ehhez a házhoz!",
+            "The CPU cooler is too tall for this case!"
+        ));
     }
 
     if (errors.length > 0) {
-        result.textContent = "✕ Kompatibilitási problémák:\n" +
+        result.textContent =
+            tcText(
+                "✕ Kompatibilitási problémák:\n",
+                "✕ Compatibility Issues:\n"
+            ) +
             errors.map(error => "• " + error).join("\n");
 
         result.style.color = "#ef4444";
+
     } else {
-        result.textContent =
-            "✓ Minden alkatrész megfelel az alapellenőrzésnek!";
+        result.textContent = tcText(
+            "✓ Minden alkatrész megfelel az alapellenőrzésnek!",
+            "✓ All components pass the basic compatibility check!"
+        );
 
         result.style.color = "#22c55e";
     }
 }
-
 
 // OLDAL BETÖLTÉSE
 document.addEventListener("DOMContentLoaded", () => {
     calculateTotal();
     checkCompatibility();
 });
-
 
 // KONFIGURÁCIÓ RÉSZLETEI
 function updateBuildDetails() {
@@ -183,7 +209,6 @@ function updateBuildDetails() {
     });
 }
 
-
 // AKTUÁLIS KONFIGURÁCIÓ ÖSSZEGYŰJTÉSE
 function getCurrentBuild() {
     const build = {};
@@ -198,7 +223,6 @@ function getCurrentBuild() {
 
     return build;
 }
-
 
 // KONFIGURÁCIÓ BETÖLTÉSE A VÁLASZTÓKBA
 function applyBuild(build) {
@@ -224,7 +248,6 @@ function applyBuild(build) {
     checkCompatibility();
 }
 
-
 // KONFIGURÁCIÓ MENTÉSE
 async function saveBuild() {
     const build = getCurrentBuild();
@@ -232,10 +255,12 @@ async function saveBuild() {
     // Helyi mentés
     localStorage.setItem("techcoreBuild", JSON.stringify(build));
 
-    // Bejelentkezés nélküli mentés
     if (!supabaseClient) {
         showSaveMessage(
-            "✓ Helyben elmentve! A felhőmentés nem érhető el.",
+            tcText(
+                "✓ Helyben elmentve! A felhőmentés nem érhető el.",
+                "✓ Saved locally! Cloud saving is unavailable."
+            ),
             "#22c55e"
         );
         return;
@@ -249,10 +274,12 @@ async function saveBuild() {
             throw userError;
         }
 
-        // Ha nincs bejelentkezve, csak helyben mentünk
         if (!user) {
             showSaveMessage(
-                "✓ Helyben elmentve! Jelentkezz be a felhőmentéshez.",
+                tcText(
+                    "✓ Helyben elmentve! Jelentkezz be a felhőmentéshez.",
+                    "✓ Saved locally! Log in to save to the cloud."
+                ),
                 "#f59e0b"
             );
             return;
@@ -263,7 +290,10 @@ async function saveBuild() {
             .from("pc_builds")
             .insert({
                 user_id: user.id,
-                build_name: "Saját PC konfiguráció",
+                build_name: tcText(
+                    "Saját PC konfiguráció",
+                    "My PC Build"
+                ),
                 build_data: build
             });
 
@@ -272,7 +302,10 @@ async function saveBuild() {
         }
 
         showSaveMessage(
-            "✓ Sikeresen elmentve a TechCore-fiókodba!",
+            tcText(
+                "✓ Sikeresen elmentve a TechCore-fiókodba!",
+                "✓ Successfully saved to your TechCore account!"
+            ),
             "#22c55e"
         );
 
@@ -280,12 +313,14 @@ async function saveBuild() {
         console.error("TechCore cloud save error:", error);
 
         showSaveMessage(
-            "Helyben elmentve, de a felhőmentés nem sikerült.",
+            tcText(
+                "Helyben elmentve, de a felhőmentés nem sikerült.",
+                "Saved locally, but cloud saving failed."
+            ),
             "#f59e0b"
         );
     }
 }
-
 
 // KONFIGURÁCIÓ BETÖLTÉSE
 async function loadBuild() {
@@ -302,7 +337,6 @@ async function loadBuild() {
             throw userError;
         }
 
-        // Ha nincs bejelentkezve, helyi mentés betöltése
         if (!user) {
             loadLocalBuild();
             return;
@@ -329,7 +363,10 @@ async function loadBuild() {
         applyBuild(data.build_data);
 
         showSaveMessage(
-            "✓ A felhőből sikeresen betöltötted a konfigurációdat!",
+            tcText(
+                "✓ A felhőből sikeresen betöltötted a konfigurációdat!",
+                "✓ Your configuration was successfully loaded from the cloud!"
+            ),
             "#22c55e"
         );
 
@@ -337,7 +374,10 @@ async function loadBuild() {
         console.error("TechCore cloud loading error:", error);
 
         showSaveMessage(
-            "A felhőbetöltés nem sikerült. Helyi mentés keresése...",
+            tcText(
+                "A felhőbetöltés nem sikerült. Helyi mentés keresése...",
+                "Cloud loading failed. Looking for a local save..."
+            ),
             "#f59e0b"
         );
 
@@ -345,14 +385,16 @@ async function loadBuild() {
     }
 }
 
-
 // HELYI KONFIGURÁCIÓ BETÖLTÉSE
 function loadLocalBuild() {
     const savedBuild = localStorage.getItem("techcoreBuild");
 
     if (!savedBuild) {
         showSaveMessage(
-            "Nincs még mentett konfiguráció!",
+            tcText(
+                "Nincs még mentett konfiguráció!",
+                "There is no saved configuration yet!"
+            ),
             "#ef4444"
         );
         return;
@@ -364,7 +406,10 @@ function loadLocalBuild() {
         applyBuild(build);
 
         showSaveMessage(
-            "✓ A helyi konfiguráció sikeresen betöltve!",
+            tcText(
+                "✓ A helyi konfiguráció sikeresen betöltve!",
+                "✓ Local configuration loaded successfully!"
+            ),
             "#22c55e"
         );
 
@@ -372,7 +417,10 @@ function loadLocalBuild() {
         console.error("TechCore local loading error:", error);
 
         showSaveMessage(
-            "Hiba történt a mentett konfiguráció betöltésekor!",
+            tcText(
+                "Hiba történt a mentett konfiguráció betöltésekor!",
+                "An error occurred while loading the saved configuration!"
+            ),
             "#ef4444"
         );
     }
