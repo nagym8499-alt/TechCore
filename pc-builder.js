@@ -7,13 +7,36 @@ if (!supabaseClient) {
     console.error("A TechCore Supabase-kapcsolat nem található!");
 }
 
-// PC BUILDER BEJELENTKEZÉSI ÁLLAPOT
+// PC BUILDER ALKATRÉSZAZONOSÍTÓK
+const componentIds = [
+    "cpuSelect",
+    "gpuSelect",
+    "ramSelect",
+    "motherboardSelect",
+    "ssdSelect",
+    "psuSelect",
+    "caseSelect",
+    "coolerSelect"
+];
+
+// ÜZENET MEGJELENÍTÉSE
+function showSaveMessage(message, color = "#22c55e") {
+    const element = document.getElementById("saveMessage");
+
+    if (!element) return;
+
+    element.textContent = message;
+    element.style.color = color;
+}
+
+// BEJELENTKEZÉSI ÁLLAPOT
 async function updateAuthStatus() {
     const status = document.getElementById("userStatus");
 
     if (!status || !supabaseClient) return;
 
-    const { data: { user }, error } = await supabaseClient.auth.getUser();
+    const { data: { user }, error } =
+        await supabaseClient.auth.getUser();
 
     if (error) {
         status.textContent = "Nem sikerült lekérni a fiók állapotát.";
@@ -34,6 +57,7 @@ if (supabaseClient) {
 document.addEventListener("DOMContentLoaded", updateAuthStatus);
 
 
+// ÁRAK KISZÁMÍTÁSA
 function calculateTotal() {
     const cpuPrice = Number(document.getElementById("cpuSelect").value);
     const gpuPrice = Number(document.getElementById("gpuSelect").value);
@@ -50,8 +74,12 @@ function calculateTotal() {
 
     document.getElementById("totalPrice").textContent =
         total.toLocaleString("hu-HU") + " €";
-    updateBuildDetails();    
+
+    updateBuildDetails();
 }
+
+
+// KOMPATIBILITÁS ELLENŐRZÉSE
 function checkCompatibility() {
     const cpu = document.getElementById("cpuSelect").selectedOptions[0];
     const motherboard = document.getElementById("motherboardSelect").selectedOptions[0];
@@ -110,15 +138,22 @@ function checkCompatibility() {
 
         result.style.color = "#ef4444";
     } else {
-        result.textContent = "✓ Minden alkatrész megfelel az alapellenőrzésnek!";
+        result.textContent =
+            "✓ Minden alkatrész megfelel az alapellenőrzésnek!";
+
         result.style.color = "#22c55e";
     }
 }
+
+
+// OLDAL BETÖLTÉSE
 document.addEventListener("DOMContentLoaded", () => {
     calculateTotal();
     checkCompatibility();
 });
 
+
+// KONFIGURÁCIÓ RÉSZLETEI
 function updateBuildDetails() {
     const components = [
         ["cpuSelect", "summaryCPU"],
@@ -135,88 +170,205 @@ function updateBuildDetails() {
         const select = document.getElementById(selectId);
         const summary = document.getElementById(summaryId);
 
+        if (!select || !summary || !select.selectedOptions[0]) {
+            return;
+        }
+
         summary.textContent = select.selectedOptions[0].textContent;
     });
 }
 
-function saveBuild() {
-    const componentIds = [
-        "cpuSelect",
-        "gpuSelect",
-        "ramSelect",
-        "motherboardSelect",
-        "ssdSelect",
-        "psuSelect",
-        "caseSelect",
-        "coolerSelect"
-    ];
 
+// AKTUÁLIS KONFIGURÁCIÓ ÖSSZEGYŰJTÉSE
+function getCurrentBuild() {
     const build = {};
 
     componentIds.forEach(id => {
-        build[id] = document.getElementById(id).value;
+        const select = document.getElementById(id);
+
+        if (select) {
+            build[id] = select.value;
+        }
     });
 
-    localStorage.setItem("techcoreBuild", JSON.stringify(build));
-
-    document.getElementById("saveMessage").textContent =
-        "✓ A konfiguráció sikeresen elmentve!";
-    document.getElementById("saveMessage").style.color = "#22c55e";
+    return build;
 }
 
 
-function loadBuild() {
-    const message = document.getElementById("saveMessage");
-    const componentIds = [
-        "cpuSelect",
-        "gpuSelect",
-        "ramSelect",
-        "motherboardSelect",
-        "ssdSelect",
-        "psuSelect",
-        "caseSelect",
-        "coolerSelect"
-    ];
+// KONFIGURÁCIÓ BETÖLTÉSE A VÁLASZTÓKBA
+function applyBuild(build) {
+    componentIds.forEach(id => {
+        const select = document.getElementById(id);
 
+        if (!select || !Object.hasOwn(build, id)) {
+            return;
+        }
+
+        const savedValue = String(build[id]);
+
+        const validOption = Array.from(select.options).some(
+            option => option.value === savedValue
+        );
+
+        if (validOption) {
+            select.value = savedValue;
+        }
+    });
+
+    calculateTotal();
+    checkCompatibility();
+}
+
+
+// KONFIGURÁCIÓ MENTÉSE
+async function saveBuild() {
+    const build = getCurrentBuild();
+
+    // Helyi mentés
+    localStorage.setItem("techcoreBuild", JSON.stringify(build));
+
+    // Bejelentkezés nélküli mentés
+    if (!supabaseClient) {
+        showSaveMessage(
+            "✓ Helyben elmentve! A felhőmentés nem érhető el.",
+            "#22c55e"
+        );
+        return;
+    }
+
+    try {
+        const { data: { user }, error: userError } =
+            await supabaseClient.auth.getUser();
+
+        if (userError) {
+            throw userError;
+        }
+
+        // Ha nincs bejelentkezve, csak helyben mentünk
+        if (!user) {
+            showSaveMessage(
+                "✓ Helyben elmentve! Jelentkezz be a felhőmentéshez.",
+                "#f59e0b"
+            );
+            return;
+        }
+
+        // Felhőmentés
+        const { error } = await supabaseClient
+            .from("pc_builds")
+            .insert({
+                user_id: user.id,
+                build_name: "Saját PC konfiguráció",
+                build_data: build
+            });
+
+        if (error) {
+            throw error;
+        }
+
+        showSaveMessage(
+            "✓ Sikeresen elmentve a TechCore-fiókodba!",
+            "#22c55e"
+        );
+
+    } catch (error) {
+        console.error("TechCore cloud save error:", error);
+
+        showSaveMessage(
+            "Helyben elmentve, de a felhőmentés nem sikerült.",
+            "#f59e0b"
+        );
+    }
+}
+
+
+// KONFIGURÁCIÓ BETÖLTÉSE
+async function loadBuild() {
+    if (!supabaseClient) {
+        loadLocalBuild();
+        return;
+    }
+
+    try {
+        const { data: { user }, error: userError } =
+            await supabaseClient.auth.getUser();
+
+        if (userError) {
+            throw userError;
+        }
+
+        // Ha nincs bejelentkezve, helyi mentés betöltése
+        if (!user) {
+            loadLocalBuild();
+            return;
+        }
+
+        // Legutóbbi felhőmentés lekérése
+        const { data, error } = await supabaseClient
+            .from("pc_builds")
+            .select("build_data")
+            .eq("user_id", user.id)
+            .order("created_at", { ascending: false })
+            .limit(1)
+            .maybeSingle();
+
+        if (error) {
+            throw error;
+        }
+
+        if (!data) {
+            loadLocalBuild();
+            return;
+        }
+
+        applyBuild(data.build_data);
+
+        showSaveMessage(
+            "✓ A felhőből sikeresen betöltötted a konfigurációdat!",
+            "#22c55e"
+        );
+
+    } catch (error) {
+        console.error("TechCore cloud loading error:", error);
+
+        showSaveMessage(
+            "A felhőbetöltés nem sikerült. Helyi mentés keresése...",
+            "#f59e0b"
+        );
+
+        loadLocalBuild();
+    }
+}
+
+
+// HELYI KONFIGURÁCIÓ BETÖLTÉSE
+function loadLocalBuild() {
     const savedBuild = localStorage.getItem("techcoreBuild");
 
     if (!savedBuild) {
-        message.textContent = "Nincs még mentett konfiguráció!";
-        message.style.color = "#ef4444";
+        showSaveMessage(
+            "Nincs még mentett konfiguráció!",
+            "#ef4444"
+        );
         return;
     }
 
     try {
         const build = JSON.parse(savedBuild);
 
-        componentIds.forEach(id => {
-            const select = document.getElementById(id);
+        applyBuild(build);
 
-            if (!select || !Object.hasOwn(build, id)) {
-                return;
-            }
-
-            const savedValue = String(build[id]);
-            const validOption = Array.from(select.options).some(
-                option => option.value === savedValue
-            );
-
-            if (validOption) {
-                select.value = savedValue;
-            }
-        });
-
-        calculateTotal();
-        checkCompatibility();
-
-        message.textContent = "✓ A konfiguráció sikeresen betöltve!";
-        message.style.color = "#22c55e";
+        showSaveMessage(
+            "✓ A helyi konfiguráció sikeresen betöltve!",
+            "#22c55e"
+        );
 
     } catch (error) {
-        message.textContent =
-            "Hiba történt a mentett konfiguráció betöltésekor!";
-        message.style.color = "#ef4444";
+        console.error("TechCore local loading error:", error);
 
-        console.error("TechCore build loading error:", error);
+        showSaveMessage(
+            "Hiba történt a mentett konfiguráció betöltésekor!",
+            "#ef4444"
+        );
     }
 }
