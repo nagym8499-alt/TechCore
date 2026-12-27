@@ -74,7 +74,10 @@ async function loadReviews() {
 }
 
     if (data.length === 0) {
-        container.textContent = "Még nincs vélemény. Légy te az első!";
+        container.textContent = reviewText(
+            "Még nincs vélemény. Légy te az első!",
+            "No reviews yet. Be the first!"
+        );
         return;
     }
 
@@ -112,22 +115,34 @@ async function submitReview(event) {
     const button = document.getElementById("reviewSubmit");
 
     if (nickname.length < 2 || nickname.length > 30) {
-        message.textContent = "A becenév 2–30 karakter legyen.";
+        message.textContent = reviewText(
+            "A becenév 2–30 karakter legyen.",
+            "Nickname must be 2–30 characters."
+        );
         return;
     }
 
     if (comment.length < 5 || comment.length > 2000) {
-        message.textContent = "A vélemény 5–2000 karakter legyen.";
+        message.textContent = reviewText(
+            "A vélemény 5–2000 karakter legyen.",
+            "Review must be 5–2000 characters."
+        );
         return;
     }
 
     if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
-        message.textContent = "Válassz 1 és 5 közötti értékelést.";
+        message.textContent = reviewText(
+            "Válassz 1 és 5 közötti értékelést.",
+            "Choose a rating between 1 and 5."
+        );
         return;
     }
 
     button.disabled = true;
-    message.textContent = "Vélemény küldése...";
+    message.textContent = reviewText(
+        "Vélemény küldése...",
+        "Submitting review..."
+    );
 
     const { error } = await supabaseClient
         .from("reviews")
@@ -142,12 +157,18 @@ async function submitReview(event) {
 
     if (error) {
         console.error(error);
-        message.textContent = "Nem sikerült elküldeni. Próbáld újra!";
+        message.textContent = reviewText(
+            "Nem sikerült elküldeni. Próbáld újra!",
+            "Failed to submit review. Please try again!"
+        );
         return;
     }
 
     document.getElementById("reviewForm").reset();
-    message.textContent = "Köszönjük a véleményed!";
+    message.textContent = reviewText(
+        "Köszönjük a véleményed!",
+        "Thank you for your review!"
+    );
     await loadReviews();
 }
 
