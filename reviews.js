@@ -14,8 +14,10 @@ async function loadReviews() {
     const container = document.getElementById("reviewsList");
     if (!container) return;
     const articleSlug = document.querySelector(".reviews-section").dataset.articleSlug;
-    container.textContent = "Vélemények betöltése...";
-
+    container.textContent = reviewText(
+        "Vélemények betöltése...",
+        "Loading reviews..."
+    );
     const { data, error } = await supabaseClient
         .from("reviews")
         .select("*")
@@ -23,7 +25,10 @@ async function loadReviews() {
         .order("created_at", { ascending: false });
 
     if (error) {
-        container.textContent = "Nem sikerült betölteni a véleményeket.";
+        container.textContent = reviewText(
+            "Nem sikerült betölteni a véleményeket.",
+            "Failed to load reviews."
+        );
         console.error(error);
         return;
     }
@@ -60,7 +65,10 @@ async function loadReviews() {
     stars.textContent = starDisplay;
 
     const count = document.createElement("p");
-    count.textContent = `${total} értékelés alapján`;
+    count.textContent = reviewText(
+        `${total} értékelés alapján`,
+        `Based on ${total} reviews`
+    );
 
     summary.append(score, stars, count);
 }
