@@ -273,12 +273,24 @@
 </main>
 
 <section class="reviews-section" data-article-slug="rtx5070">
-    <h2>Olvasói vélemények</h2><div id="reviewSummary" class="review-summary">
-    Értékelések betöltése...
+
+    <h2 data-hu="Olvasói vélemények"
+        data-en="Reader Reviews">
+        Olvasói vélemények
+    </h2>
+
+    <div id="reviewSummary" class="review-summary"
+         data-hu="Értékelések betöltése..."
+         data-en="Loading reviews...">
+        Értékelések betöltése...
     </div>
 
     <form id="reviewForm">
-        <label for="reviewNickname">Becenév</label>
+
+        <label for="reviewNickname"
+               data-hu="Becenév"
+               data-en="Nickname">Becenév</label>
+
         <input
             type="text"
             id="reviewNickname"
@@ -286,34 +298,48 @@
             maxlength="30"
             required
             placeholder="A beceneved"
+            data-placeholder-hu="A beceneved"
+            data-placeholder-en="Your nickname"
         >
 
-        <label for="reviewRating">Értékelés</label>
+        <label for="reviewRating"
+               data-hu="Értékelés"
+               data-en="Rating">Értékelés</label>
+
         <select id="reviewRating" required>
-            <option value="5">★★★★★ – Kiváló</option>
-            <option value="4">★★★★ – Nagyon jó</option>
-            <option value="3">★★★ – Jó</option>
-            <option value="2">★★ – Gyenge</option>
-            <option value="1">★ – Rossz</option>
+            <option value="5" data-hu="★★★★★ – Kiváló" data-en="★★★★★ – Excellent">★★★★★ – Kiváló</option>
+            <option value="4" data-hu="★★★★ – Nagyon jó" data-en="★★★★ – Very Good">★★★★ – Nagyon jó</option>
+            <option value="3" data-hu="★★★ – Jó" data-en="★★★ – Good">★★★ – Jó</option>
+            <option value="2" data-hu="★★ – Gyenge" data-en="★★ – Poor">★★ – Gyenge</option>
+            <option value="1" data-hu="★ – Rossz" data-en="★ – Bad">★ – Rossz</option>
         </select>
 
-        <label for="reviewComment">Véleményed</label>
+        <label for="reviewComment"
+               data-hu="Véleményed"
+               data-en="Your Review">Véleményed</label>
+
         <textarea
             id="reviewComment"
             minlength="5"
             maxlength="2000"
             required
             placeholder="Írd le, mit gondolsz a cikkről..."
+            data-placeholder-hu="Írd le, mit gondolsz a cikkről..."
+            data-placeholder-en="Tell us what you think about this article..."
         ></textarea>
 
-        <button type="submit" id="reviewSubmit">
+        <button type="submit" id="reviewSubmit"
+                data-hu="Vélemény elküldése"
+                data-en="Submit Review">
             Vélemény elküldése
         </button>
 
         <p id="reviewMessage" aria-live="polite"></p>
+
     </form>
 
     <div id="reviewsList"></div>
+
 </section>
 
 
