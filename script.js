@@ -53,6 +53,10 @@ function applyLanguage(language) {
     if (typeof checkCompatibility === "function") {
         checkCompatibility();
     }
+    // PC Building Checklist számlálójának frissítése
+    if (typeof updateChecklistProgress === "function") {
+        updateChecklistProgress();
+    }
 }
 
 
