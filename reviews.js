@@ -6,7 +6,9 @@ const supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
     SUPABASE_KEY
 );
-
+function reviewText(hu, en) {
+    return document.documentElement.lang === "en" ? en : hu;
+}
 // Vélemények betöltése
 async function loadReviews() {
     const container = document.getElementById("reviewsList");
