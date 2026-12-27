@@ -379,7 +379,11 @@ function updateChecklistProgress() {
     }
 
     if (progressText) {
-        progressText.textContent = `${completed} / ${total} kész`;
+        const isEnglish = document.documentElement.lang === 'en';
+
+        progressText.textContent = isEnglish
+            ? `${completed} / ${total} completed`
+            : `${completed} / ${total} kész`;
     }
 
     saveChecklist();
