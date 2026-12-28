@@ -17,8 +17,13 @@ function applyLanguage(language) {
     const isRtxPage = window.location.pathname.endsWith("rtx5070.html");
     const isSsdPage = window.location.pathname.endsWith("ssd-guide.html");
     const isPcBuildPage = window.location.pathname.endsWith("pc-epites.html");
-
+    const isPcBuilderPage = window.location.pathname.endsWith("pc-builder.html");
     if (pageTitle) {
+        if (isPcBuilderPage) {
+        pageTitle.textContent = language === "hu"
+            ? "PC Builder – TechCore"
+            : "PC Builder – Build Your Own PC | TechCore";
+        } else
         if (isPcBuildPage) {
             pageTitle.textContent = language === "hu"
                 ? "PC építési útmutató – TechCore"
@@ -43,6 +48,11 @@ function applyLanguage(language) {
     }
 
     if (pageDescription) {
+        if (isPcBuilderPage) {
+        pageDescription.content = language === "hu"
+            ? "Állítsd össze saját számítógépedet a TechCore PC Builder eszközével! Válassz processzort, videókártyát, memóriát, SSD-t és más alkatrészeket, majd ellenőrizd a konfigurációd kompatibilitását."
+            : "Build your own PC with the TechCore PC Builder! Choose a processor, graphics card, memory, SSD and other components, then check your configuration for compatibility.";
+        } else
         if (isPcBuildPage) {
             pageDescription.content = language === "hu"
                 ? "Tanulj meg saját számítógépet építeni lépésről lépésre! Ismerd meg a processzor, videókártya, memória, SSD és alaplap kiválasztását, valamint a PC összeszerelésének alapjait a TechCore útmutatójával."
