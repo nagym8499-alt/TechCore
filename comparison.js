@@ -756,7 +756,7 @@ const comparisonLanguageButton = document.getElementById("languageButton");
 
 if (comparisonLanguageButton) {
     comparisonLanguageButton.addEventListener("click", () => {
-        if (comparisonTable.style.display === "table") {
+        if (comparisonTable && comparisonTable.style.display === "table") {
             compareGPUs();
         }
 
