@@ -19,7 +19,13 @@ function applyLanguage(language) {
     const isPcBuildPage = window.location.pathname.endsWith("pc-epites.html");
     const isPcBuilderPage = window.location.pathname.endsWith("pc-builder.html");
     const isRyzenPage = window.location.pathname.endsWith("ryzen-vs-intel.html");
+    const isContactPage = window.location.pathname.endsWith("contact.html");
     if (pageTitle) {
+        if (isContactPage) {
+        pageTitle.textContent = language === "hu"
+            ? "Kapcsolat | TechCore"
+            : "Contact | TechCore";
+        } else
         if (isRyzenPage) {
         pageTitle.textContent = language === "hu"
             ? "AMD Ryzen vs Intel Core – Melyik processzor jobb? | TechCore"
@@ -54,6 +60,11 @@ function applyLanguage(language) {
     }
 
     if (pageDescription) {
+        if (isContactPage) {
+        pageDescription.content = language === "hu"
+            ? "Lépj kapcsolatba a TechCore csapatával! Küldd el kérdésedet vagy észrevételedet."
+            : "Get in touch with the TechCore team! Send us your questions, feedback or suggestions.";
+        } else
         if (isRyzenPage) {
         pageDescription.content = language === "hu"
             ? "AMD Ryzen vagy Intel Core? Hasonlítsd össze a processzorok teljesítményét, specifikációit, játékbeli képességeit és különbségeit a TechCore részletes elemzésében!"
