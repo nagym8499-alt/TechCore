@@ -14,9 +14,14 @@ function applyLanguage(language) {
     const pageDescription = document.getElementById("page-description");
 
     const isComparisonPage = window.location.pathname.endsWith("comparison.html");
+    const isRtxPage = window.location.pathname.endsWith("rtx5070.html");
 
     if (pageTitle) {
-        if (isComparisonPage) {
+        if (isRtxPage) {
+            pageTitle.textContent = language === "hu"
+                ? "NVIDIA GeForce RTX 5070 teszt és bemutató | TechCore"
+                : "NVIDIA GeForce RTX 5070 Review and Overview | TechCore";
+        } else if (isComparisonPage) {
             pageTitle.textContent = language === "hu"
                 ? "GPU összehasonlító – Videókártyák és FPS tesztek | TechCore"
                 : "GPU Comparison – Graphics Cards and FPS Tests | TechCore";
@@ -28,7 +33,11 @@ function applyLanguage(language) {
     }
 
     if (pageDescription) {
-        if (isComparisonPage) {
+        if (isRtxPage) {
+            pageDescription.content = language === "hu"
+                ? "NVIDIA GeForce RTX 5070 teszt: 12 GB GDDR7 memória, műszaki adatok, DLSS 4, teljesítmény és játékbeli tapasztalatok. Ismerd meg a videókártyát a TechCore-on!"
+                : "NVIDIA GeForce RTX 5070 review: 12 GB GDDR7 memory, specifications, DLSS 4, performance and gaming experience. Discover this graphics card with TechCore!";
+        } else if (isComparisonPage) {
             pageDescription.content = language === "hu"
                 ? "Hasonlítsd össze az NVIDIA, AMD Radeon és Intel Arc videókártyákat! Nézd meg a specifikációkat, teljesítményt és játékbeli FPS-becsléseket a TechCore-on."
                 : "Compare NVIDIA, AMD Radeon and Intel Arc graphics cards! Explore specifications, performance and estimated in-game FPS results with TechCore.";
