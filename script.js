@@ -13,16 +13,30 @@ function applyLanguage(language) {
     const pageTitle = document.getElementById("page-title");
     const pageDescription = document.getElementById("page-description");
 
+    const isComparisonPage = window.location.pathname.endsWith("comparison.html");
+
     if (pageTitle) {
-        pageTitle.textContent = language === "hu"
-            ? "TechCore – PC hardverek, videókártyák és processzorok"
-            : "TechCore – PC Hardware, Graphics Cards and Processors";
+        if (isComparisonPage) {
+            pageTitle.textContent = language === "hu"
+                ? "GPU összehasonlító – Videókártyák és FPS tesztek | TechCore"
+                : "GPU Comparison – Graphics Cards and FPS Tests | TechCore";
+        } else {
+            pageTitle.textContent = language === "hu"
+                ? "TechCore – PC hardverek, videókártyák és processzorok"
+                : "TechCore – PC Hardware, Graphics Cards and Processors";
+        }
     }
 
     if (pageDescription) {
-        pageDescription.content = language === "hu"
-            ? "PC hardver tesztek és útmutatók egy helyen! Hasonlítsd össze a videókártyákat, ismerd meg az AMD Ryzen és Intel processzorokat, és építsd meg saját PC-det a TechCore segítségével."
-            : "PC hardware reviews and guides in one place! Compare graphics cards, explore AMD Ryzen and Intel processors, and build your own PC with TechCore.";
+        if (isComparisonPage) {
+            pageDescription.content = language === "hu"
+                ? "Hasonlítsd össze az NVIDIA, AMD Radeon és Intel Arc videókártyákat! Nézd meg a specifikációkat, teljesítményt és játékbeli FPS-becsléseket a TechCore-on."
+                : "Compare NVIDIA, AMD Radeon and Intel Arc graphics cards! Explore specifications, performance and estimated in-game FPS results with TechCore.";
+        } else {
+            pageDescription.content = language === "hu"
+                ? "PC hardver tesztek és útmutatók egy helyen! Hasonlítsd össze a videókártyákat, ismerd meg az AMD Ryzen és Intel processzorokat, és építsd meg saját PC-det a TechCore segítségével."
+                : "PC hardware reviews and guides in one place! Compare graphics cards, explore AMD Ryzen and Intel processors, and build your own PC with TechCore.";
+        }
     }
     // Szövegek fordítása
     document.querySelectorAll("[data-hu][data-en]").forEach(element => {
