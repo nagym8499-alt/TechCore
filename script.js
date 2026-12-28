@@ -16,9 +16,14 @@ function applyLanguage(language) {
     const isComparisonPage = window.location.pathname.endsWith("comparison.html");
     const isRtxPage = window.location.pathname.endsWith("rtx5070.html");
     const isSsdPage = window.location.pathname.endsWith("ssd-guide.html");
+    const isPcBuildPage = window.location.pathname.endsWith("pc-epites.html");
 
     if (pageTitle) {
-        if (isSsdPage) {
+        if (isPcBuildPage) {
+            pageTitle.textContent = language === "hu"
+                ? "PC építési útmutató – TechCore"
+                : "PC Building Guide – TechCore";
+        } else if (isSsdPage) {
             pageTitle.textContent = language === "hu"
                 ? "Milyen SSD-t válassz 2026-ban? | TechCore"
                 : "Which SSD Should You Choose in 2026? | TechCore";
@@ -38,7 +43,11 @@ function applyLanguage(language) {
     }
 
     if (pageDescription) {
-        if (isSsdPage) {
+        if (isPcBuildPage) {
+            pageDescription.content = language === "hu"
+                ? "Tanulj meg saját számítógépet építeni lépésről lépésre! Ismerd meg a processzor, videókártya, memória, SSD és alaplap kiválasztását, valamint a PC összeszerelésének alapjait a TechCore útmutatójával."
+                : "Learn how to build your own PC step by step! Discover how to choose a processor, graphics card, memory, SSD and motherboard, and explore the basics of PC assembly with TechCore.";
+        } else if (isSsdPage) {
             pageDescription.content = language === "hu"
                 ? "Milyen SSD-t válassz 2026-ban? Ismerd meg a SATA, NVMe, PCIe 3.0, 4.0 és 5.0 SSD-k közötti különbségeket, a tárhelyméreteket és a vásárlási szempontokat!"
                 : "Which SSD should you choose in 2026? Learn the differences between SATA, NVMe, PCIe 3.0, 4.0 and 5.0 SSDs, storage capacities and key buying considerations!";
