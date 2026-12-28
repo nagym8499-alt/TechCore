@@ -18,7 +18,13 @@ function applyLanguage(language) {
     const isSsdPage = window.location.pathname.endsWith("ssd-guide.html");
     const isPcBuildPage = window.location.pathname.endsWith("pc-epites.html");
     const isPcBuilderPage = window.location.pathname.endsWith("pc-builder.html");
+    const isRyzenPage = window.location.pathname.endsWith("ryzen-vs-intel.html");
     if (pageTitle) {
+        if (isRyzenPage) {
+        pageTitle.textContent = language === "hu"
+            ? "AMD Ryzen vs Intel Core – Melyik processzor jobb? | TechCore"
+            : "AMD Ryzen vs Intel Core – Which Processor Is Better? | TechCore";
+        } else
         if (isPcBuilderPage) {
         pageTitle.textContent = language === "hu"
             ? "PC Builder – TechCore"
@@ -48,6 +54,11 @@ function applyLanguage(language) {
     }
 
     if (pageDescription) {
+        if (isRyzenPage) {
+        pageDescription.content = language === "hu"
+            ? "AMD Ryzen vagy Intel Core? Hasonlítsd össze a processzorok teljesítményét, specifikációit, játékbeli képességeit és különbségeit a TechCore részletes elemzésében!"
+            : "AMD Ryzen or Intel Core? Compare processor performance, specifications, gaming capabilities and key differences in TechCore's detailed guide.";
+        } else
         if (isPcBuilderPage) {
         pageDescription.content = language === "hu"
             ? "Állítsd össze saját számítógépedet a TechCore PC Builder eszközével! Válassz processzort, videókártyát, memóriát, SSD-t és más alkatrészeket, majd ellenőrizd a konfigurációd kompatibilitását."
