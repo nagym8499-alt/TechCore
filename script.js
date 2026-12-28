@@ -15,9 +15,14 @@ function applyLanguage(language) {
 
     const isComparisonPage = window.location.pathname.endsWith("comparison.html");
     const isRtxPage = window.location.pathname.endsWith("rtx5070.html");
+    const isSsdPage = window.location.pathname.endsWith("ssd-guide.html");
 
     if (pageTitle) {
-        if (isRtxPage) {
+        if (isSsdPage) {
+            pageTitle.textContent = language === "hu"
+                ? "Milyen SSD-t válassz 2026-ban? | TechCore"
+                : "Which SSD Should You Choose in 2026? | TechCore";
+        } else if (isRtxPage) {
             pageTitle.textContent = language === "hu"
                 ? "NVIDIA GeForce RTX 5070 teszt és bemutató | TechCore"
                 : "NVIDIA GeForce RTX 5070 Review and Overview | TechCore";
@@ -33,7 +38,11 @@ function applyLanguage(language) {
     }
 
     if (pageDescription) {
-        if (isRtxPage) {
+        if (isSsdPage) {
+            pageDescription.content = language === "hu"
+                ? "Milyen SSD-t válassz 2026-ban? Ismerd meg a SATA, NVMe, PCIe 3.0, 4.0 és 5.0 SSD-k közötti különbségeket, a tárhelyméreteket és a vásárlási szempontokat!"
+                : "Which SSD should you choose in 2026? Learn the differences between SATA, NVMe, PCIe 3.0, 4.0 and 5.0 SSDs, storage capacities and key buying considerations!";
+        } else if (isRtxPage) {
             pageDescription.content = language === "hu"
                 ? "NVIDIA GeForce RTX 5070 teszt: 12 GB GDDR7 memória, műszaki adatok, DLSS 4, teljesítmény és játékbeli tapasztalatok. Ismerd meg a videókártyát a TechCore-on!"
                 : "NVIDIA GeForce RTX 5070 review: 12 GB GDDR7 memory, specifications, DLSS 4, performance and gaming experience. Discover this graphics card with TechCore!";
