@@ -97,6 +97,27 @@ function applyLanguage(language) {
                 : "PC hardware reviews and guides in one place! Compare graphics cards, explore AMD Ryzen and Intel processors, and build your own PC with TechCore.";
         }
     }
+    // Open Graph és Twitter/X metaadatok frissítése
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    const ogDescription = document.querySelector('meta[property="og:description"]');
+    const ogLocale = document.querySelector('meta[property="og:locale"]');
+
+    const twitterTitle = document.querySelector('meta[name="twitter:title"]');
+    const twitterDescription = document.querySelector('meta[name="twitter:description"]');
+
+    if (pageTitle) {
+        if (ogTitle) ogTitle.content = pageTitle.textContent;
+        if (twitterTitle) twitterTitle.content = pageTitle.textContent;
+    }
+
+    if (pageDescription) {
+        if (ogDescription) ogDescription.content = pageDescription.content;
+        if (twitterDescription) twitterDescription.content = pageDescription.content;
+    }
+
+    if (ogLocale) {
+        ogLocale.content = language === "hu" ? "hu_HU" : "en_US";
+    }
     // Szövegek fordítása
     document.querySelectorAll("[data-hu][data-en]").forEach(element => {
         element.textContent = element.dataset[language];
