@@ -9,7 +9,21 @@ function applyLanguage(language) {
     currentLanguage = language;
 
     document.documentElement.lang = language;
+    // SEO cím és leírás nyelvének frissítése
+    const pageTitle = document.getElementById("page-title");
+    const pageDescription = document.getElementById("page-description");
 
+    if (pageTitle) {
+        pageTitle.textContent = language === "hu"
+            ? "TechCore – PC hardverek, videókártyák és processzorok"
+            : "TechCore – PC Hardware, Graphics Cards and Processors";
+    }
+
+    if (pageDescription) {
+        pageDescription.content = language === "hu"
+            ? "PC hardver tesztek és útmutatók egy helyen! Hasonlítsd össze a videókártyákat, ismerd meg az AMD Ryzen és Intel processzorokat, és építsd meg saját PC-det a TechCore segítségével."
+            : "PC hardware reviews and guides in one place! Compare graphics cards, explore AMD Ryzen and Intel processors, and build your own PC with TechCore.";
+    }
     // Szövegek fordítása
     document.querySelectorAll("[data-hu][data-en]").forEach(element => {
         element.textContent = element.dataset[language];
