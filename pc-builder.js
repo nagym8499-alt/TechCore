@@ -216,8 +216,8 @@ function getCurrentBuild() {
     componentIds.forEach(id => {
         const select = document.getElementById(id);
 
-        if (select) {
-            build[id] = select.value;
+        if (select && select.selectedOptions[0]) {
+            build[id] = select.selectedOptions[0].dataset.id;
         }
     });
 
@@ -233,14 +233,14 @@ function applyBuild(build) {
             return;
         }
 
-        const savedValue = String(build[id]);
+        const savedId = String(build[id]);
 
-        const validOption = Array.from(select.options).some(
-            option => option.value === savedValue
+        const matchingOption = Array.from(select.options).find(
+            option => option.dataset.id === savedId
         );
 
-        if (validOption) {
-            select.value = savedValue;
+        if (matchingOption) {
+            select.value = matchingOption.value;
         }
     });
 
