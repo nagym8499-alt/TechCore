@@ -222,71 +222,172 @@
             <div class="component-item">
                 <label for="gpuSelect" data-hu="Videókártya (GPU)" data-en="Graphics Card (GPU)">Videókártya (GPU)</label>
                 <select id="gpuSelect" onchange="checkCompatibility(); calculateTotal()">
-                    <option value="300" data-power="550" data-length="220" data-hu="RTX 5060 – 300 €" data-en="RTX 5060 – €300">RTX 5060 – 300 €</option>
-                    <option value="550" data-power="650" data-length="300" data-hu="RTX 5070 – 550 €" data-en="RTX 5070 – €550">RTX 5070 – 550 €</option>
-                    <option value="650" data-power="750" data-length="320" data-hu="RX 9070 – 650 €" data-en="RX 9070 – €650">RX 9070 – 650 €</option>
+
+                    <option value="300" data-power="550" data-length="220">RTX 5060 – 300 €</option>
+                    <option value="400" data-power="600" data-length="240">RTX 5060 Ti 8GB – 400 €</option>
+                    <option value="450" data-power="650" data-length="250">RTX 5060 Ti 16GB – 450 €</option>
+                    <option value="550" data-power="650" data-length="300">RTX 5070 – 550 €</option>
+                    <option value="700" data-power="750" data-length="320">RTX 5070 Ti – 700 €</option>
+                    <option value="1000" data-power="850" data-length="340">RTX 5080 – 1000 €</option>
+                    <option value="2000" data-power="1000" data-length="360">RTX 5090 – 2000 €</option>
+
+                    <option value="350" data-power="600" data-length="250">RX 9060 XT 8GB – 350 €</option>
+                    <option value="400" data-power="650" data-length="270">RX 9060 XT 16GB – 400 €</option>
+                    <option value="600" data-power="750" data-length="300">RX 9070 – 600 €</option>
+                    <option value="750" data-power="850" data-length="320">RX 9070 XT – 750 €</option>
+
                 </select>
             </div>
 
             <div class="component-item">
                 <label for="ramSelect" data-hu="Memória (RAM)" data-en="Memory (RAM)">Memória (RAM)</label>
                 <select id="ramSelect" onchange="checkCompatibility(); calculateTotal()">
-                    <option value="50" data-ram="DDR4" data-hu="16 GB DDR4 – 50 €" data-en="16 GB DDR4 – €50">16 GB DDR4 – 50 €</option>
-                    <option value="75" data-ram="DDR4" data-hu="32 GB DDR4 – 75 €" data-en="32 GB DDR4 – €75">32 GB DDR4 – 75 €</option>
-                    <option value="90" data-ram="DDR5" data-hu="16 GB DDR5 – 90 €" data-en="16 GB DDR5 – €90">16 GB DDR5 – 90 €</option>
-                    <option value="120" data-ram="DDR5" data-hu="32 GB DDR5 – 120 €" data-en="32 GB DDR5 – €120">32 GB DDR5 – 120 €</option>
+
+                    <!-- DDR4 -->
+                    <option value="35" data-ram="DDR4" data-hu="8 GB DDR4 3200 MHz – 35 €" data-en="8 GB DDR4 3200 MHz – €35">8 GB DDR4 3200 MHz – 35 €</option>
+                    <option value="50" data-ram="DDR4" data-hu="16 GB DDR4 3200 MHz – 50 €" data-en="16 GB DDR4 3200 MHz – €50">16 GB DDR4 3200 MHz – 50 €</option>
+                    <option value="60" data-ram="DDR4" data-hu="16 GB DDR4 3600 MHz – 60 €" data-en="16 GB DDR4 3600 MHz – €60">16 GB DDR4 3600 MHz – 60 €</option>
+                    <option value="75" data-ram="DDR4" data-hu="32 GB DDR4 3200 MHz – 75 €" data-en="32 GB DDR4 3200 MHz – €75">32 GB DDR4 3200 MHz – 75 €</option>
+                    <option value="85" data-ram="DDR4" data-hu="32 GB DDR4 3600 MHz – 85 €" data-en="32 GB DDR4 3600 MHz – €85">32 GB DDR4 3600 MHz – 85 €</option>
+                    <option value="140" data-ram="DDR4" data-hu="64 GB DDR4 3200 MHz – 140 €" data-en="64 GB DDR4 3200 MHz – €140">64 GB DDR4 3200 MHz – 140 €</option>
+
+                    <!-- DDR5 -->
+                    <option value="65" data-ram="DDR5" data-hu="16 GB DDR5 5200 MHz – 65 €" data-en="16 GB DDR5 5200 MHz – €65">16 GB DDR5 5200 MHz – 65 €</option>
+                    <option value="75" data-ram="DDR5" data-hu="16 GB DDR5 6000 MHz – 75 €" data-en="16 GB DDR5 6000 MHz – €75">16 GB DDR5 6000 MHz – 75 €</option>
+                    <option value="110" data-ram="DDR5" data-hu="32 GB DDR5 5600 MHz – 110 €" data-en="32 GB DDR5 5600 MHz – €110">32 GB DDR5 5600 MHz – 110 €</option>
+                    <option value="125" data-ram="DDR5" data-hu="32 GB DDR5 6000 MHz – 125 €" data-en="32 GB DDR5 6000 MHz – €125">32 GB DDR5 6000 MHz – 125 €</option>
+                    <option value="150" data-ram="DDR5" data-hu="32 GB DDR5 6400 MHz – 150 €" data-en="32 GB DDR5 6400 MHz – €150">32 GB DDR5 6400 MHz – 150 €</option>
+                    <option value="220" data-ram="DDR5" data-hu="64 GB DDR5 6000 MHz – 220 €" data-en="64 GB DDR5 6000 MHz – €220">64 GB DDR5 6000 MHz – 220 €</option>
+                    <option value="280" data-ram="DDR5" data-hu="64 GB DDR5 6400 MHz – 280 €" data-en="64 GB DDR5 6400 MHz – €280">64 GB DDR5 6400 MHz – 280 €</option>
+
                 </select>
             </div>
 
             <div class="component-item">
                 <label for="motherboardSelect" data-hu="Alaplap" data-en="Motherboard">Alaplap</label>
                 <select id="motherboardSelect" onchange="checkCompatibility(); calculateTotal()">
-                    <option value="90" data-socket="AM4" data-ram="DDR4" data-size="mATX" data-hu="AMD AM4 – 90 €" data-en="AMD AM4 – €90">AMD AM4 – 90 €</option>
-                    <option value="120" data-socket="AM5" data-ram="DDR5" data-size="ATX" data-hu="AMD AM5 – 120 €" data-en="AMD AM5 – €120">AMD AM5 – 120 €</option>
-                    <option value="140" data-socket="LGA1700" data-ram="DDR4" data-size="ATX" data-hu="Intel LGA1700 – 140 €" data-en="Intel LGA1700 – €140">Intel LGA1700 – 140 €</option>
-                    <option value="180" data-socket="LGA1851" data-ram="DDR5" data-size="ATX" data-hu="Intel LGA1851 – 180 €" data-en="Intel LGA1851 – €180">Intel LGA1851 – 180 €</option>
+
+                    <!-- AMD AM4 -->
+                    <option value="75" data-socket="AM4" data-ram="DDR4" data-size="mATX" data-hu="A520M – AM4 – DDR4 – 75 €" data-en="A520M – AM4 – DDR4 – €75">A520M – AM4 – DDR4 – 75 €</option>
+                    <option value="90" data-socket="AM4" data-ram="DDR4" data-size="mATX" data-hu="B550M – AM4 – DDR4 – 90 €" data-en="B550M – AM4 – DDR4 – €90">B550M – AM4 – DDR4 – 90 €</option>
+                    <option value="120" data-socket="AM4" data-ram="DDR4" data-size="ATX" data-hu="B550 – AM4 – DDR4 – 120 €" data-en="B550 – AM4 – DDR4 – €120">B550 – AM4 – DDR4 – 120 €</option>
+
+                    <!-- AMD AM5 -->
+                    <option value="110" data-socket="AM5" data-ram="DDR5" data-size="mATX" data-hu="A620M – AM5 – DDR5 – 110 €" data-en="A620M – AM5 – DDR5 – €110">A620M – AM5 – DDR5 – 110 €</option>
+                    <option value="150" data-socket="AM5" data-ram="DDR5" data-size="mATX" data-hu="B650M – AM5 – DDR5 – 150 €" data-en="B650M – AM5 – DDR5 – €150">B650M – AM5 – DDR5 – 150 €</option>
+                    <option value="180" data-socket="AM5" data-ram="DDR5" data-size="ATX" data-hu="B650 – AM5 – DDR5 – 180 €" data-en="B650 – AM5 – DDR5 – €180">B650 – AM5 – DDR5 – 180 €</option>
+                    <option value="230" data-socket="AM5" data-ram="DDR5" data-size="ATX" data-hu="X670 – AM5 – DDR5 – 230 €" data-en="X670 – AM5 – DDR5 – €230">X670 – AM5 – DDR5 – 230 €</option>
+                    <option value="280" data-socket="AM5" data-ram="DDR5" data-size="ATX" data-hu="X870 – AM5 – DDR5 – 280 €" data-en="X870 – AM5 – DDR5 – €280">X870 – AM5 – DDR5 – 280 €</option>
+
+                    <!-- Intel LGA1700 -->
+                    <option value="100" data-socket="LGA1700" data-ram="DDR4" data-size="mATX" data-hu="H610M – LGA1700 – DDR4 – 100 €" data-en="H610M – LGA1700 – DDR4 – €100">H610M – LGA1700 – DDR4 – 100 €</option>
+                    <option value="130" data-socket="LGA1700" data-ram="DDR4" data-size="ATX" data-hu="B760 – LGA1700 – DDR4 – 130 €" data-en="B760 – LGA1700 – DDR4 – €130">B760 – LGA1700 – DDR4 – 130 €</option>
+                    <option value="160" data-socket="LGA1700" data-ram="DDR5" data-size="ATX" data-hu="B760 – LGA1700 – DDR5 – 160 €" data-en="B760 – LGA1700 – DDR5 – €160">B760 – LGA1700 – DDR5 – 160 €</option>
+                    <option value="220" data-socket="LGA1700" data-ram="DDR5" data-size="ATX" data-hu="Z790 – LGA1700 – DDR5 – 220 €" data-en="Z790 – LGA1700 – DDR5 – €220">Z790 – LGA1700 – DDR5 – 220 €</option>
+
+                    <!-- Intel LGA1851 -->
+                    <option value="180" data-socket="LGA1851" data-ram="DDR5" data-size="mATX" data-hu="B860M – LGA1851 – DDR5 – 180 €" data-en="B860M – LGA1851 – DDR5 – €180">B860M – LGA1851 – DDR5 – 180 €</option>
+                    <option value="220" data-socket="LGA1851" data-ram="DDR5" data-size="ATX" data-hu="B860 – LGA1851 – DDR5 – 220 €" data-en="B860 – LGA1851 – DDR5 – €220">B860 – LGA1851 – DDR5 – 220 €</option>
+                    <option value="300" data-socket="LGA1851" data-ram="DDR5" data-size="ATX" data-hu="Z890 – LGA1851 – DDR5 – 300 €" data-en="Z890 – LGA1851 – DDR5 – €300">Z890 – LGA1851 – DDR5 – 300 €</option>
+
                 </select>
             </div>
 
             <div class="component-item">
                 <label for="ssdSelect" data-hu="SSD (Háttértár)" data-en="SSD (Storage)">SSD (Háttértár)</label>
                 <select id="ssdSelect" onchange="checkCompatibility(); calculateTotal()">
-                    <option value="45" data-hu="500 GB NVMe – 45 €" data-en="500 GB NVMe – €45">500 GB NVMe – 45 €</option>
-                    <option value="65" data-hu="1 TB NVMe – 65 €" data-en="1 TB NVMe – €65">1 TB NVMe – 65 €</option>
-                    <option value="110" data-hu="2 TB NVMe – 110 €" data-en="2 TB NVMe – €110">2 TB NVMe – 110 €</option>
-                    <option value="150" data-hu="2 TB PCIe 5.0 – 150 €" data-en="2 TB PCIe 5.0 – €150">2 TB PCIe 5.0 – 150 €</option>
+
+                    <!-- SATA SSD -->
+                    <option value="35" data-hu="500 GB SATA SSD – 35 €" data-en="500 GB SATA SSD – €35">500 GB SATA SSD – 35 €</option>
+                    <option value="55" data-hu="1 TB SATA SSD – 55 €" data-en="1 TB SATA SSD – €55">1 TB SATA SSD – 55 €</option>
+                    <option value="100" data-hu="2 TB SATA SSD – 100 €" data-en="2 TB SATA SSD – €100">2 TB SATA SSD – 100 €</option>
+
+                    <!-- NVMe PCIe 3.0 -->
+                    <option value="40" data-hu="500 GB NVMe PCIe 3.0 – 40 €" data-en="500 GB NVMe PCIe 3.0 – €40">500 GB NVMe PCIe 3.0 – 40 €</option>
+                    <option value="60" data-hu="1 TB NVMe PCIe 3.0 – 60 €" data-en="1 TB NVMe PCIe 3.0 – €60">1 TB NVMe PCIe 3.0 – 60 €</option>
+                    <option value="105" data-hu="2 TB NVMe PCIe 3.0 – 105 €" data-en="2 TB NVMe PCIe 3.0 – €105">2 TB NVMe PCIe 3.0 – 105 €</option>
+
+                    <!-- NVMe PCIe 4.0 -->
+                    <option value="50" data-hu="500 GB NVMe PCIe 4.0 – 50 €" data-en="500 GB NVMe PCIe 4.0 – €50">500 GB NVMe PCIe 4.0 – 50 €</option>
+                    <option value="70" data-hu="1 TB NVMe PCIe 4.0 – 70 €" data-en="1 TB NVMe PCIe 4.0 – €70">1 TB NVMe PCIe 4.0 – 70 €</option>
+                    <option value="120" data-hu="2 TB NVMe PCIe 4.0 – 120 €" data-en="2 TB NVMe PCIe 4.0 – €120">2 TB NVMe PCIe 4.0 – 120 €</option>
+                    <option value="210" data-hu="4 TB NVMe PCIe 4.0 – 210 €" data-en="4 TB NVMe PCIe 4.0 – €210">4 TB NVMe PCIe 4.0 – 210 €</option>
+
+                    <!-- NVMe PCIe 5.0 -->
+                    <option value="110" data-hu="1 TB NVMe PCIe 5.0 – 110 €" data-en="1 TB NVMe PCIe 5.0 – €110">1 TB NVMe PCIe 5.0 – 110 €</option>
+                    <option value="180" data-hu="2 TB NVMe PCIe 5.0 – 180 €" data-en="2 TB NVMe PCIe 5.0 – €180">2 TB NVMe PCIe 5.0 – 180 €</option>
+                    <option value="320" data-hu="4 TB NVMe PCIe 5.0 – 320 €" data-en="4 TB NVMe PCIe 5.0 – €320">4 TB NVMe PCIe 5.0 – 320 €</option>
+
                 </select>
             </div>
 
             <div class="component-item">
                 <label for="psuSelect" data-hu="Tápegység (PSU)" data-en="Power Supply (PSU)">Tápegység (PSU)</label>
                 <select id="psuSelect" onchange="checkCompatibility(); calculateTotal()">
-                    <option value="60" data-watt="550" data-hu="550 W – 60 €" data-en="550 W – €60">550 W – 60 €</option>
-                    <option value="80" data-watt="650" data-hu="650 W – 80 €" data-en="650 W – €80">650 W – 80 €</option>
-                    <option value="100" data-watt="750" data-hu="750 W – 100 €" data-en="750 W – €100">750 W – 100 €</option>
-                    <option value="130" data-watt="850" data-hu="850 W – 130 €" data-en="850 W – €130">850 W – 130 €</option>
-                    <option value="170" data-watt="1000" data-hu="1000 W – 170 €" data-en="1000 W – €170">1000 W – 170 €</option>
+
+                    <!-- 80+ Bronze -->
+                    <option value="55" data-watt="550" data-hu="550 W 80+ Bronze – 55 €" data-en="550 W 80+ Bronze – €55">550 W 80+ Bronze – 55 €</option>
+                    <option value="70" data-watt="650" data-hu="650 W 80+ Bronze – 70 €" data-en="650 W 80+ Bronze – €70">650 W 80+ Bronze – 70 €</option>
+                    <option value="85" data-watt="750" data-hu="750 W 80+ Bronze – 85 €" data-en="750 W 80+ Bronze – €85">750 W 80+ Bronze – 85 €</option>
+
+                    <!-- 80+ Gold -->
+                    <option value="80" data-watt="550" data-hu="550 W 80+ Gold – 80 €" data-en="550 W 80+ Gold – €80">550 W 80+ Gold – 80 €</option>
+                    <option value="95" data-watt="650" data-hu="650 W 80+ Gold – 95 €" data-en="650 W 80+ Gold – €95">650 W 80+ Gold – 95 €</option>
+                    <option value="110" data-watt="750" data-hu="750 W 80+ Gold – 110 €" data-en="750 W 80+ Gold – €110">750 W 80+ Gold – 110 €</option>
+                    <option value="140" data-watt="850" data-hu="850 W 80+ Gold – 140 €" data-en="850 W 80+ Gold – €140">850 W 80+ Gold – 140 €</option>
+                    <option value="180" data-watt="1000" data-hu="1000 W 80+ Gold – 180 €" data-en="1000 W 80+ Gold – €180">1000 W 80+ Gold – 180 €</option>
+
+                    <!-- 80+ Platinum -->
+                    <option value="160" data-watt="850" data-hu="850 W 80+ Platinum – 160 €" data-en="850 W 80+ Platinum – €160">850 W 80+ Platinum – 160 €</option>
+                    <option value="210" data-watt="1000" data-hu="1000 W 80+ Platinum – 210 €" data-en="1000 W 80+ Platinum – €210">1000 W 80+ Platinum – 210 €</option>
+                    <option value="260" data-watt="1200" data-hu="1200 W 80+ Platinum – 260 €" data-en="1200 W 80+ Platinum – €260">1200 W 80+ Platinum – 260 €</option>
+
                 </select>
             </div>
 
             <div class="component-item">
                 <label for="caseSelect" data-hu="Számítógépház" data-en="PC Case">Számítógépház</label>
                 <select id="caseSelect" onchange="checkCompatibility(); calculateTotal()">
-                    <option value="50" data-size="mATX" data-gpu-max="250" data-cooler-max="150" data-hu="Micro-ATX ház – 50 €" data-en="Micro-ATX Case – €50">Micro-ATX ház – 50 €</option>
-                    <option value="75" data-size="mATX" data-gpu-max="280" data-cooler-max="160" data-hu="Kompakt gaming ház – 75 €" data-en="Compact Gaming Case – €75">Kompakt gaming ház – 75 €</option>
-                    <option value="95" data-size="ATX" data-gpu-max="350" data-cooler-max="165" data-hu="Montech XR – 95 €" data-en="Montech XR – €95">Montech XR – 95 €</option>
-                    <option value="130" data-size="ATX" data-gpu-max="380" data-cooler-max="175" data-hu="Prémium ATX RGB ház – 130 €" data-en="Premium ATX RGB Case – €130">Prémium ATX RGB ház – 130 €</option>
-                    <option value="150" data-size="EATX" data-gpu-max="400" data-cooler-max="180" data-hu="Nagy E-ATX ház – 150 €" data-en="Large E-ATX Case – €150">Nagy E-ATX ház – 150 €</option>
+
+                    <!-- Micro-ATX -->
+                    <option value="50" data-size="mATX" data-gpuMax="250" data-coolerMax="150" data-hu="Alap Micro-ATX ház – 50 €" data-en="Basic Micro-ATX Case – €50">Alap Micro-ATX ház – 50 €</option>
+                    <option value="70" data-size="mATX" data-gpuMax="280" data-coolerMax="160" data-hu="Kompakt gaming ház – 70 €" data-en="Compact Gaming Case – €70">Kompakt gaming ház – 70 €</option>
+                    <option value="95" data-size="mATX" data-gpuMax="320" data-coolerMax="165" data-hu="Prémium Micro-ATX RGB – 95 €" data-en="Premium Micro-ATX RGB – €95">Prémium Micro-ATX RGB – 95 €</option>
+
+                    <!-- ATX Mid Tower -->
+                    <option value="85" data-size="ATX" data-gpuMax="320" data-coolerMax="165" data-hu="ATX Mid Tower – 85 €" data-en="ATX Mid Tower – €85">ATX Mid Tower – 85 €</option>
+                    <option value="95" data-size="ATX" data-gpuMax="350" data-coolerMax="175" data-hu="Montech XR – 95 €" data-en="Montech XR – €95">Montech XR – 95 €</option>
+                    <option value="120" data-size="ATX" data-gpuMax="380" data-coolerMax="180" data-hu="ATX panoráma RGB ház – 120 €" data-en="ATX Panoramic RGB Case – €120">ATX panoráma RGB ház – 120 €</option>
+                    <option value="150" data-size="ATX" data-gpuMax="400" data-coolerMax="185" data-hu="Prémium ATX gaming ház – 150 €" data-en="Premium ATX Gaming Case – €150">Prémium ATX gaming ház – 150 €</option>
+
+                    <!-- Full Tower / E-ATX -->
+                    <option value="140" data-size="EATX" data-gpuMax="400" data-coolerMax="185" data-hu="Full Tower ház – 140 €" data-en="Full Tower Case – €140">Full Tower ház – 140 €</option>
+                    <option value="180" data-size="EATX" data-gpuMax="450" data-coolerMax="190" data-hu="Prémium E-ATX RGB ház – 180 €" data-en="Premium E-ATX RGB Case – €180">Prémium E-ATX RGB ház – 180 €</option>
+                    <option value="220" data-size="EATX" data-gpuMax="480" data-coolerMax="200" data-hu="Nagy panoráma Full Tower – 220 €" data-en="Large Panoramic Full Tower – €220">Nagy panoráma Full Tower – 220 €</option>
+
                 </select>
             </div>
 
             <div class="component-item">
                 <label for="coolerSelect" data-hu="Processzorhűtő" data-en="CPU Cooler">Processzorhűtő</label>
                 <select id="coolerSelect" onchange="checkCompatibility(); calculateTotal()">
-                    <option value="25" data-height="45" data-hu="AMD gyári hűtő – 25 €" data-en="AMD Stock Cooler – €25">AMD gyári hűtő – 25 €</option>
-                    <option value="45" data-height="155" data-hu="120 mm toronyhűtő – 45 €" data-en="120 mm Tower Cooler – €45">120 mm toronyhűtő – 45 €</option>
-                    <option value="70" data-height="160" data-hu="Nagy toronyhűtő – 70 €" data-en="Large Tower Cooler – €70">Nagy toronyhűtő – 70 €</option>
-                    <option value="100" data-height="165" data-hu="Prémium toronyhűtő – 100 €" data-en="Premium Tower Cooler – €100">Prémium toronyhűtő – 100 €</option>
+
+                    <!-- Gyári hűtők -->
+                    <option value="0" data-height="45" data-hu="AMD gyári hűtő – 0 €" data-en="AMD Stock Cooler – €0">AMD gyári hűtő – 0 €</option>
+                    <option value="20" data-height="45" data-hu="Intel gyári hűtő – 20 €" data-en="Intel Stock Cooler – €20">Intel gyári hűtő – 20 €</option>
+
+                    <!-- Léghűtők -->
+                    <option value="35" data-height="150" data-hu="120 mm toronyhűtő – 35 €" data-en="120 mm Tower Cooler – €35">120 mm toronyhűtő – 35 €</option>
+                    <option value="50" data-height="155" data-hu="Dupla ventilátoros toronyhűtő – 50 €" data-en="Dual Fan Tower Cooler – €50">Dupla ventilátoros toronyhűtő – 50 €</option>
+                    <option value="70" data-height="160" data-hu="Prémium toronyhűtő – 70 €" data-en="Premium Tower Cooler – €70">Prémium toronyhűtő – 70 €</option>
+                    <option value="95" data-height="165" data-hu="Nagy teljesítményű léghűtő – 95 €" data-en="High Performance Air Cooler – €95">Nagy teljesítményű léghűtő – 95 €</option>
+
+                    <!-- AIO vízhűtések -->
+                    <option value="80" data-height="0" data-hu="240 mm AIO vízhűtés – 80 €" data-en="240 mm AIO Liquid Cooler – €80">240 mm AIO vízhűtés – 80 €</option>
+                    <option value="110" data-height="0" data-hu="280 mm AIO vízhűtés – 110 €" data-en="280 mm AIO Liquid Cooler – €110">280 mm AIO vízhűtés – 110 €</option>
+                    <option value="130" data-height="0" data-hu="360 mm AIO vízhűtés – 130 €" data-en="360 mm AIO Liquid Cooler – €130">360 mm AIO vízhűtés – 130 €</option>
+                    <option value="180" data-height="0" data-hu="Prémium 360 mm ARGB AIO – 180 €" data-en="Premium 360 mm ARGB AIO – €180">Prémium 360 mm ARGB AIO – 180 €</option>
+
                 </select>
             </div>
 
