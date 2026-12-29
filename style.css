@@ -2010,7 +2010,8 @@ footer {
     justify-content: space-between;
     background: #0d1423;
     border-bottom: 1px solid #1c2a40;
-    position: relative;
+    position: sticky;
+    top: 0;
     z-index: 1000;
 }
 
@@ -2043,7 +2044,8 @@ footer {
 }
 
 .ssd-guide-header .language-button {
-    position: relative;
+    position: sticky;
+    top: 0;
     min-width: 65px;
     padding: 10px 17px;
     background: linear-gradient(145deg, #142b49, #0b1729);
