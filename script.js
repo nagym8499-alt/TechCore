@@ -20,7 +20,13 @@ function applyLanguage(language) {
     const isPcBuilderPage = window.location.pathname.endsWith("pc-builder.html");
     const isRyzenPage = window.location.pathname.endsWith("ryzen-vs-intel.html");
     const isContactPage = window.location.pathname.endsWith("contact.html");
+    const isVramPage = window.location.pathname.includes("vram-guide.html");
     if (pageTitle) {
+        if (isVramPage) {
+        pageTitle.textContent = language === "hu"
+            ? "Mennyi VRAM kell a játékokhoz? – TechCore"
+            : "How Much VRAM Do You Need for Gaming? – TechCore";
+        } else
         if (isContactPage) {
         pageTitle.textContent = language === "hu"
             ? "Kapcsolat | TechCore"
@@ -60,6 +66,11 @@ function applyLanguage(language) {
     }
 
     if (pageDescription) {
+        if (isVramPage) {
+        pageDescription.content = language === "hu"
+            ? "Mennyi VRAM kell a játékokhoz? Ismerd meg a 8 GB, 12 GB és 16 GB videómemória közötti különbségeket, a modern játékok igényeit és a 2027-es ajánlásokat!"
+            : "How much VRAM do you need for gaming? Discover the differences between 8 GB, 12 GB and 16 GB graphics memory, modern game requirements and our 2027 recommendations.";
+        } else
         if (isContactPage) {
         pageDescription.content = language === "hu"
             ? "Lépj kapcsolatba a TechCore csapatával! Küldd el kérdésedet vagy észrevételedet."
