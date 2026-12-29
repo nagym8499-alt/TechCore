@@ -143,7 +143,7 @@ function checkCompatibility() {
     }
 
     // Videókártya hossza
-    if (Number(gpu.dataset.length) > Number(pcCase.dataset.gpuMax)) {
+    if (Number(gpu.dataset.length) > Number(pcCase.data-gpu-max)) {
         errors.push(tcText(
             "A videókártya túl hosszú ehhez a házhoz!",
             "The graphics card is too long for this case!"
@@ -151,7 +151,7 @@ function checkCompatibility() {
     }
 
     // CPU-hűtő magassága
-    if (Number(cooler.dataset.height) > Number(pcCase.dataset.coolerMax)) {
+    if (Number(cooler.dataset.height) > Number(pcCase.data-cooler-max)) {
         errors.push(tcText(
             "A CPU-hűtő túl magas ehhez a házhoz!",
             "The CPU cooler is too tall for this case!"
