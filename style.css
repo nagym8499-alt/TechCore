@@ -3677,3 +3677,19 @@ a.category-card:focus-visible {
     transform: translateY(-2px);
     box-shadow: 0 7px 20px rgba(37, 99, 235, 0.3);
 }
+@media (max-width: 700px) {
+
+    .ssd-guide-header .navigation {
+        display: none;
+    }
+
+    .ssd-guide-header .navigation.is-open {
+        display: flex;
+    }
+
+    .ssd-guide-header .mobile-menu-button {
+        display: block;
+        position: relative;
+        z-index: 1001;
+    }
+}
