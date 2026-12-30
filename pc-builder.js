@@ -278,8 +278,26 @@ function applyBuild(build) {
     checkCompatibility();
 }
 
+
 // KONFIGURÁCIÓ MENTÉSE
 async function saveBuild() {
+
+    // Ellenőrizzük, hogy minden alkatrész ki van-e választva
+    const allSelected = componentIds.every(id => {
+        return document.getElementById(id).value !== "";
+    });
+
+    if (!allSelected) {
+        showSaveMessage(
+            tcText(
+                "Válassz ki minden alkatrészt a mentéshez!",
+                "Select all components before saving!"
+            ),
+            "#f59e0b"
+        );
+        return;
+    }
+
     const build = getCurrentBuild();
 
     // Helyi mentés
@@ -351,6 +369,7 @@ async function saveBuild() {
         );
     }
 }
+
 
 // KONFIGURÁCIÓ BETÖLTÉSE
 async function loadBuild() {
