@@ -88,8 +88,39 @@ function calculateTotal() {
 }
 
 
+
 // KOMPATIBILITÁS ELLENŐRZÉSE
 function checkCompatibility() {
+    const selectIds = [
+        "cpuSelect",
+        "gpuSelect",
+        "ramSelect",
+        "motherboardSelect",
+        "ssdSelect",
+        "psuSelect",
+        "caseSelect",
+        "coolerSelect"
+    ];
+
+    const result = document.getElementById("compatibilityResult");
+    const errors = [];
+
+    // Ellenőrizzük, hogy minden alkatrész ki van-e választva
+    const allSelected = selectIds.every(id => {
+        return document.getElementById(id).value !== "";
+    });
+
+    if (!allSelected) {
+        result.textContent = tcText(
+            "Válassz alkatrészeket az ellenőrzéshez!",
+            "Choose components to check compatibility!"
+        );
+
+        result.style.color = "#f59e0b";
+        return;
+    }
+
+    // Alkatrészek lekérése
     const cpu = document.getElementById("cpuSelect").selectedOptions[0];
     const motherboard = document.getElementById("motherboardSelect").selectedOptions[0];
     const ram = document.getElementById("ramSelect").selectedOptions[0];
@@ -97,9 +128,6 @@ function checkCompatibility() {
     const psu = document.getElementById("psuSelect").selectedOptions[0];
     const pcCase = document.getElementById("caseSelect").selectedOptions[0];
     const cooler = document.getElementById("coolerSelect").selectedOptions[0];
-
-    const result = document.getElementById("compatibilityResult");
-    const errors = [];
 
     const compatibleSizes = {
         mATX: ["mATX", "Mini-ITX"],
@@ -158,6 +186,7 @@ function checkCompatibility() {
         ));
     }
 
+    // Eredmény megjelenítése
     if (errors.length > 0) {
         result.textContent =
             tcText(
@@ -167,7 +196,6 @@ function checkCompatibility() {
             errors.map(error => "• " + error).join("\n");
 
         result.style.color = "#ef4444";
-
     } else {
         result.textContent = tcText(
             "✓ Minden alkatrész megfelel az alapellenőrzésnek!",
@@ -177,6 +205,7 @@ function checkCompatibility() {
         result.style.color = "#22c55e";
     }
 }
+
 
 
 // OLDAL BETÖLTÉSE
