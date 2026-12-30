@@ -131,7 +131,11 @@
                     Processzor (CPU)
                 </label>
                 <select id="cpuSelect" onchange="checkCompatibility(); calculateTotal()">
-
+                    <option value="" data-id="none" disabled selected
+                        data-hu="Válassz processzort..."
+                        data-en="Choose a processor...">
+                        Válassz processzort...
+                    </option>
                     <option value="90" data-id="cpu-ryzen-5-5600" data-socket="AM4"
                         data-hu="AMD Ryzen 5 5600 – 90 €"
                         data-en="AMD Ryzen 5 5600 – €90">
@@ -222,7 +226,11 @@
             <div class="component-item">
                 <label for="gpuSelect" data-hu="Videókártya (GPU)" data-en="Graphics Card (GPU)">Videókártya (GPU)</label>
                 <select id="gpuSelect" onchange="checkCompatibility(); calculateTotal()">
-
+                    <option value="" data-id="none" disabled selected
+                        data-hu="Válassz videókártyát..."
+                        data-en="Choose a graphics card...">
+                        Válassz videókártyát...
+                    </option>
                     <!-- NVIDIA RTX 50 Series -->
                     <option value="300" data-id="gpu-rtx-5060" data-power="550" data-length="220"
                         data-hu="RTX 5060 – 300 €" data-en="RTX 5060 – €300">
@@ -286,7 +294,11 @@
             <div class="component-item">
                 <label for="ramSelect" data-hu="Memória (RAM)" data-en="Memory (RAM)">Memória (RAM)</label>
                 <select id="ramSelect" onchange="checkCompatibility(); calculateTotal()">
-
+                    <option value="" data-id="none" disabled selected
+                        data-hu="Válassz RAM-ot..."
+                        data-en="Choose RAM...">
+                        Válassz RAM-ot...
+                    </option>
                     <!-- DDR4 -->
                     <option value="35" data-id="ram-ddr4-8gb-3200" data-ram="DDR4" data-hu="8 GB DDR4 3200 MHz – 35 €" data-en="8 GB DDR4 3200 MHz – €35">8 GB DDR4 3200 MHz – 35 €</option>
 
@@ -321,7 +333,11 @@
             <div class="component-item">
                 <label for="motherboardSelect" data-hu="Alaplap" data-en="Motherboard">Alaplap</label>
                 <select id="motherboardSelect" onchange="checkCompatibility(); calculateTotal()">
-
+                    <option value="" data-id="none" disabled selected
+                        data-hu="Válassz alaplapot..."
+                        data-en="Choose a motherboard...">
+                        Válassz alaplapot...
+                    </option>
                     <!-- AMD AM4 -->
                     <option value="75" data-id="mb-a520m-am4-ddr4" data-socket="AM4" data-ram="DDR4" data-size="mATX"
                         data-hu="A520M – AM4 – DDR4 – 75 €" data-en="A520M – AM4 – DDR4 – €75">A520M – AM4 – DDR4 – 75 €</option>
@@ -377,7 +393,11 @@
             <div class="component-item">
                 <label for="ssdSelect" data-hu="SSD (Háttértár)" data-en="SSD (Storage)">SSD (Háttértár)</label>
                 <select id="ssdSelect" onchange="checkCompatibility(); calculateTotal()">
-
+                    <option value="" data-id="none" disabled selected
+                        data-hu="Válassz SSD-t..."
+                        data-en="Choose an SSD...">
+                        Válassz SSD-t...
+                    </option>
                     <!-- SATA SSD -->
                     <option value="35" data-id="ssd-sata-500gb"
                         data-hu="500 GB SATA SSD – 35 €" data-en="500 GB SATA SSD – €35">500 GB SATA SSD – 35 €</option>
@@ -427,7 +447,11 @@
             <div class="component-item">
                 <label for="psuSelect" data-hu="Tápegység (PSU)" data-en="Power Supply (PSU)">Tápegység (PSU)</label>
                 <select id="psuSelect" onchange="checkCompatibility(); calculateTotal()">
-
+                    <option value="" data-id="none" disabled selected
+                        data-hu="Válassz tápegységet..."
+                        data-en="Choose a power supply...">
+                        Válassz tápegységet...
+                    </option>
                     <!-- 80+ Bronze -->
                     <option value="55" data-id="psu-550w-bronze" data-watt="550"
                         data-hu="550 W 80+ Bronze – 55 €" data-en="550 W 80+ Bronze – €55">550 W 80+ Bronze – 55 €</option>
@@ -470,7 +494,11 @@
             <div class="component-item">
                 <label for="caseSelect" data-hu="Számítógépház" data-en="PC Case">Számítógépház</label>
                 <select id="caseSelect" onchange="checkCompatibility(); calculateTotal()">
-
+                    <option value="" data-id="none" disabled selected
+                        data-hu="Válassz számítógépházat..."
+                        data-en="Choose a PC case...">
+                        Válassz számítógépházat...
+                    </option>
                     <!-- Micro-ATX -->
                     <option value="50" data-id="case-basic-matx" data-size="mATX" data-gpu-max="250" data-cooler-max="150"
                         data-hu="Alap Micro-ATX ház – 50 €" data-en="Basic Micro-ATX Case – €50">Alap Micro-ATX ház – 50 €</option>
@@ -510,7 +538,11 @@
             <div class="component-item">
                 <label for="coolerSelect" data-hu="Processzorhűtő" data-en="CPU Cooler">Processzorhűtő</label>
                 <select id="coolerSelect" onchange="checkCompatibility(); calculateTotal()">
-
+                    <option value="" data-id="none" disabled selected
+                        data-hu="Válassz CPU-hűtőt..."
+                        data-en="Choose a CPU cooler...">
+                        Válassz CPU-hűtőt...
+                    </option>
                     <!-- Gyári hűtők -->
                     <option value="0" data-id="cooler-amd-stock" data-height="45"
                         data-hu="AMD gyári hűtő – 0 €" data-en="AMD Stock Cooler – €0">AMD gyári hűtő – 0 €</option>
