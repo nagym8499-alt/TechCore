@@ -150,7 +150,24 @@ function checkCompatibility() {
             "Incompatible RAM type!"
         ));
     }
+    // SSD és alaplap kompatibilitása
+    const ssd = document.getElementById("ssdSelect").selectedOptions[0];
 
+    const ssdType = ssd.dataset.type;
+
+    if (ssdType === "SATA" && motherboard.dataset.sata !== "true") {
+        errors.push(tcText(
+            "Az alaplap nem támogatja a kiválasztott SATA SSD-t!",
+            "The motherboard does not support the selected SATA SSD!"
+        ));
+    }
+
+    if (ssdType === "NVMe" && motherboard.dataset.nvme !== "true") {
+        errors.push(tcText(
+            "Az alaplap nem támogatja a kiválasztott NVMe SSD-t!",
+            "The motherboard does not support the selected NVMe SSD!"
+        ));
+    }
     // Tápegység
     if (Number(psu.dataset.watt) < Number(gpu.dataset.power)) {
         errors.push(tcText(
@@ -214,7 +231,6 @@ function checkCompatibility() {
         result.style.color = "#22c55e";
     }
 }
-
 
 
 // OLDAL BETÖLTÉSE
