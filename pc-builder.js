@@ -177,7 +177,16 @@ function checkCompatibility() {
             "The graphics card is too long for this case!"
         ));
     }
+    // Processzor és CPU-hűtő foglalatkompatibilitása
+    const cpuSocket = cpu.dataset.socket;
+    const coolerSockets = cooler.dataset.sockets.split(",");
 
+    if (!coolerSockets.includes(cpuSocket)) {
+        errors.push(tcText(
+            "A CPU-hűtő nem kompatibilis a processzor foglalatával!",
+            "The CPU cooler is not compatible with the processor socket!"
+        ));
+    }
     // CPU-hűtő magassága
     if (Number(cooler.dataset.height) > Number(pcCase.dataset.coolerMax)) {
         errors.push(tcText(
