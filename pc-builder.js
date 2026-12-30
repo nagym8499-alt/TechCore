@@ -475,62 +475,80 @@ function loadLocalBuild() {
     }
 }
 
+
 // KONFIGURÁCIÓ TÖRLÉSE
 async function deleteBuild() {
 
     const confirmed = confirm(
         tcText(
-            "Biztosan törölni szeretnéd a mentett konfigurációdat? Ez a helyi és az összes felhőmentést is törli!",
-            "Are you sure you want to delete your saved configuration? This will delete the local save and all cloud saves!"
+            "Biztosan törölni szeretnéd a mentett konfigurációdat?",
+            "Are you sure you want to delete your saved configuration?"
         )
     );
 
-    if (!confirmed) {
+    if (!confirmed) return;
+
+    // Helyi mentés törlése
+    localStorage.removeItem("techcoreBuild");
+
+    // Alkatrészek visszaállítása
+    componentIds.forEach(id => {
+        const select = document.getElementById(id);
+
+        if (select) {
+            select.selectedIndex = 0;
+        }
+    });
+
+    calculateTotal();
+    checkCompatibility();
+
+    // Felhőmentés kezelése
+    if (!supabaseClient) {
+        showSaveMessage(
+            tcText(
+                "✓ A helyi konfiguráció sikeresen törölve!",
+                "✓ Local configuration successfully deleted!"
+            ),
+            "#22c55e"
+        );
         return;
     }
 
     try {
-        // Felhőmentések törlése, ha van Supabase kapcsolat
-        if (supabaseClient) {
-            const { data: { user }, error: userError } =
-                await supabaseClient.auth.getUser();
+        const { data: { user }, error: userError } =
+            await supabaseClient.auth.getUser();
 
-            if (userError) {
-                throw userError;
-            }
-
-            if (user) {
-                const { error } = await supabaseClient
-                    .from("pc_builds")
-                    .delete()
-                    .eq("user_id", user.id);
-
-                if (error) {
-                    throw error;
-                }
-            }
+        if (userError) {
+            throw userError;
         }
 
-        // Helyi mentés törlése
-        localStorage.removeItem("techcoreBuild");
+        // Ha nincs bejelentkezve, csak a helyi mentést töröljük
+        if (!user) {
+            showSaveMessage(
+                tcText(
+                    "✓ A helyi konfiguráció törölve! A felhőmentéshez jelentkezz be.",
+                    "✓ Local configuration deleted! Log in to manage cloud saves."
+                ),
+                "#f59e0b"
+            );
+            return;
+        }
 
-        // Alkatrészek visszaállítása
-        componentIds.forEach(id => {
-            const select = document.getElementById(id);
+        // Bejelentkezett felhasználó összes mentésének törlése
+        const { error } = await supabaseClient
+            .from("pc_builds")
+            .delete()
+            .eq("user_id", user.id);
 
-            if (select) {
-                select.selectedIndex = 0;
-            }
-        });
-
-        // Ár és kompatibilitás frissítése
-        calculateTotal();
-        checkCompatibility();
+        if (error) {
+            throw error;
+        }
 
         showSaveMessage(
             tcText(
-                "✓ A konfiguráció sikeresen törölve!",
-                "✓ Configuration successfully deleted!"
+                "✓ A helyi és felhőkonfiguráció sikeresen törölve!",
+                "✓ Local and cloud configurations successfully deleted!"
             ),
             "#22c55e"
         );
@@ -540,10 +558,10 @@ async function deleteBuild() {
 
         showSaveMessage(
             tcText(
-                "Hiba történt a konfiguráció törlésekor!",
-                "An error occurred while deleting the configuration!"
+                "A helyi konfiguráció törölve, de a felhőmentés törlése nem sikerült.",
+                "Local configuration deleted, but cloud deletion failed."
             ),
-            "#ef4444"
+            "#f59e0b"
         );
     }
 }
