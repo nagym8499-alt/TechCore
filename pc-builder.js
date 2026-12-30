@@ -87,6 +87,7 @@ function calculateTotal() {
     updateBuildDetails();
 }
 
+
 // KOMPATIBILITÁS ELLENŐRZÉSE
 function checkCompatibility() {
     const cpu = document.getElementById("cpuSelect").selectedOptions[0];
@@ -98,7 +99,6 @@ function checkCompatibility() {
     const cooler = document.getElementById("coolerSelect").selectedOptions[0];
 
     const result = document.getElementById("compatibilityResult");
-
     const errors = [];
 
     const compatibleSizes = {
@@ -143,7 +143,7 @@ function checkCompatibility() {
     }
 
     // Videókártya hossza
-    if (Number(gpu.dataset.length) > Number(pcCase.data-gpu-max)) {
+    if (Number(gpu.dataset.length) > Number(pcCase.dataset.gpuMax)) {
         errors.push(tcText(
             "A videókártya túl hosszú ehhez a házhoz!",
             "The graphics card is too long for this case!"
@@ -151,7 +151,7 @@ function checkCompatibility() {
     }
 
     // CPU-hűtő magassága
-    if (Number(cooler.dataset.height) > Number(pcCase.data-cooler-max)) {
+    if (Number(cooler.dataset.height) > Number(pcCase.dataset.coolerMax)) {
         errors.push(tcText(
             "A CPU-hűtő túl magas ehhez a házhoz!",
             "The CPU cooler is too tall for this case!"
@@ -177,6 +177,7 @@ function checkCompatibility() {
         result.style.color = "#22c55e";
     }
 }
+
 
 // OLDAL BETÖLTÉSE
 document.addEventListener("DOMContentLoaded", () => {
