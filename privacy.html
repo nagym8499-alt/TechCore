@@ -8,17 +8,106 @@
     <title id="page-title">Adatvédelmi tájékoztató – TechCore</title>
 
     <meta id="page-description" name="description"
-        content="A TechCore adatvédelmi tájékoztatója: információk az adatkezelésről, sütikről, Google Analyticsről és felhasználói jogokról.">
+        content="A TechCore adatvédelmi tájékoztatója.">
 
     <link rel="canonical" href="https://techcorepc.eu/privacy.html">
     <link rel="stylesheet" href="style.css">
     <link rel="icon" href="favicon.ico" type="image/x-icon">
+
+    <style>
+        /* PRIVACY PAGE */
+
+        .privacy-page {
+            width: min(100% - 40px, 1050px);
+            margin: 65px auto 90px;
+            color: #e5eaf5;
+        }
+
+        .privacy-hero {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .privacy-hero h1 {
+            font-size: clamp(30px, 5vw, 46px);
+            margin-bottom: 12px;
+            color: #ffffff;
+            text-shadow: 0 0 20px rgba(0, 140, 255, 0.25);
+        }
+
+        .privacy-hero p {
+            color: #8999b5;
+            font-size: 14px;
+        }
+
+        .privacy-line {
+            width: 75px;
+            height: 4px;
+            background: #168cff;
+            border-radius: 10px;
+            margin: 20px auto 0;
+            box-shadow: 0 0 15px rgba(22, 140, 255, 0.6);
+        }
+
+        .privacy-section {
+            background: #101a2b;
+            border: 1px solid #1e3452;
+            border-radius: 14px;
+            padding: 25px 28px;
+            margin-bottom: 18px;
+            transition: border-color 0.25s, transform 0.25s;
+        }
+
+        .privacy-section:hover {
+            border-color: #168cff;
+            transform: translateY(-2px);
+        }
+
+        .privacy-section h2 {
+            color: #4da8ff;
+            font-size: 21px;
+            margin-bottom: 13px;
+        }
+
+        .privacy-section p {
+            color: #c1ccdc;
+            font-size: 15px;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        .privacy-number {
+            color: #168cff;
+            margin-right: 7px;
+        }
+
+        @media (max-width: 600px) {
+            .privacy-page {
+                width: calc(100% - 28px);
+                margin: 35px auto 60px;
+            }
+
+            .privacy-section {
+                padding: 20px;
+            }
+
+            .privacy-section h2 {
+                font-size: 19px;
+            }
+
+            .privacy-section p {
+                font-size: 14px;
+                line-height: 1.7;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
 <header class="header">
     <a href="index.html" class="logo">TechCore</a>
+
     <button class="mobile-menu-button" id="mobileMenuButton"
         aria-label="Menü megnyitása" aria-expanded="false"
         aria-controls="mainNavigation">☰</button>
@@ -33,78 +122,98 @@
 
 <main class="privacy-page">
 
-    <h1 id="privacy-title"
-        data-hu="Adatvédelmi tájékoztató"
-        data-en="Privacy Policy">Adatvédelmi tájékoztató</h1>
+    <div class="privacy-hero">
+        <h1 id="privacy-title"
+            data-hu="Adatvédelmi tájékoztató"
+            data-en="Privacy Policy">Adatvédelmi tájékoztató</h1>
 
-    <p data-hu="Utolsó frissítés: 2026. december 31."
-       data-en="Last updated: December 31, 2026">
-       Utolsó frissítés: 2026. december 31.
-    </p>
+        <p data-hu="Utolsó frissítés: 2026. december 31."
+           data-en="Last updated: December 31, 2026">
+           Utolsó frissítés: 2026. december 31.
+        </p>
 
-    <h2 data-hu="1. Az adatkezelő"
-        data-en="1. Data Controller">1. Az adatkezelő</h2>
+        <div class="privacy-line"></div>
+    </div>
 
-    <p data-hu="A TechCore weboldal üzemeltetője. Kapcsolat: [IDE ÍRD BE A KAPCSOLATI E-MAIL-CÍMET]."
-       data-en="The operator of the TechCore website. Contact: [INSERT CONTACT EMAIL ADDRESS].">
-       A TechCore weboldal üzemeltetője. Kapcsolat: [IDE ÍRD BE A KAPCSOLATI E-MAIL-CÍMET].
-    </p>
+    <section class="privacy-section">
+        <h2 data-hu="01. Az adatkezelő"
+            data-en="01. Data Controller">01. Az adatkezelő</h2>
 
-    <h2 data-hu="2. Milyen adatokat kezelünk?"
-        data-en="2. What Data Do We Process?">2. Milyen adatokat kezelünk?</h2>
+        <p data-hu="A TechCore weboldal üzemeltetője. Kapcsolat: [IDE ÍRD BE A KAPCSOLATI E-MAIL-CÍMET]."
+           data-en="The operator of the TechCore website. Contact: [INSERT CONTACT EMAIL ADDRESS].">
+            A TechCore weboldal üzemeltetője. Kapcsolat: [IDE ÍRD BE A KAPCSOLATI E-MAIL-CÍMET].
+        </p>
+    </section>
 
-    <p data-hu="A weboldal használata során technikai adatokat, például IP-címet, böngészőadatokat és a látogatás időpontját is kezelhetjük, a szolgáltatások működésétől és a hozzájárulásodtól függően."
-       data-en="When using the website, technical information such as IP address, browser information and visit timestamps may be processed, depending on the services used and your consent.">
-       A weboldal használata során technikai adatokat, például IP-címet, böngészőadatokat és a látogatás időpontját is kezelhetjük, a szolgáltatások működésétől és a hozzájárulásodtól függően.
-    </p>
+    <section class="privacy-section">
+        <h2 data-hu="02. Milyen adatokat kezelünk?"
+            data-en="02. What Data Do We Process?">02. Milyen adatokat kezelünk?</h2>
 
-    <h2 data-hu="3. Google Analytics 4"
-        data-en="3. Google Analytics 4">3. Google Analytics 4</h2>
+        <p data-hu="A weboldal használata során technikai adatokat, például IP-címet, böngészőadatokat és a látogatás időpontját is kezelhetjük, a szolgáltatások működésétől és a hozzájárulásodtól függően."
+           data-en="When using the website, technical information such as IP address, browser information and visit timestamps may be processed, depending on the services used and your consent.">
+            A weboldal használata során technikai adatokat, például IP-címet, böngészőadatokat és a látogatás időpontját is kezelhetjük, a szolgáltatások működésétől és a hozzájárulásodtól függően.
+        </p>
+    </section>
 
-    <p data-hu="A TechCore a Google Analytics 4 szolgáltatást használja a weboldal látogatottságának és használatának elemzésére. A szolgáltatás statisztikai adatokat gyűjthet az oldalhasználatról. Az analitikai sütik használata a látogató hozzájárulásától függ."
-       data-en="TechCore uses Google Analytics 4 to analyse website traffic and usage. The service may collect statistical information about website activity. Analytics cookies are used subject to the visitor's consent.">
-       A TechCore a Google Analytics 4 szolgáltatást használja a weboldal látogatottságának és használatának elemzésére. A szolgáltatás statisztikai adatokat gyűjthet az oldalhasználatról. Az analitikai sütik használata a látogató hozzájárulásától függ.
-    </p>
+    <section class="privacy-section">
+        <h2 data-hu="03. Google Analytics 4"
+            data-en="03. Google Analytics 4">03. Google Analytics 4</h2>
 
-    <h2 data-hu="4. Cookie-k és hozzájárulás"
-        data-en="4. Cookies and Consent">4. Cookie-k és hozzájárulás</h2>
+        <p data-hu="A TechCore a Google Analytics 4 szolgáltatást használja a weboldal látogatottságának és használatának elemzésére. A szolgáltatás statisztikai adatokat gyűjthet az oldalhasználatról. Az analitikai sütik használata a látogató hozzájárulásától függ."
+           data-en="TechCore uses Google Analytics 4 to analyse website traffic and usage. The service may collect statistical information about website activity. Analytics cookies are used subject to the visitor's consent.">
+            A TechCore a Google Analytics 4 szolgáltatást használja a weboldal látogatottságának és használatának elemzésére. A szolgáltatás statisztikai adatokat gyűjthet az oldalhasználatról. Az analitikai sütik használata a látogató hozzájárulásától függ.
+        </p>
+    </section>
 
-    <p data-hu="A weboldal a Cookiebot hozzájáruláskezelő szolgáltatást használja. A látogatók elfogadhatják, elutasíthatják vagy személyre szabhatják a nem szükséges sütik használatát. A szükséges sütik a weboldal alapvető működéséhez szükségesek."
-       data-en="The website uses Cookiebot for consent management. Visitors can accept, reject or customise the use of non-essential cookies. Necessary cookies are required for the basic operation of the website.">
-       A weboldal a Cookiebot hozzájáruláskezelő szolgáltatást használja. A látogatók elfogadhatják, elutasíthatják vagy személyre szabhatják a nem szükséges sütik használatát. A szükséges sütik a weboldal alapvető működéséhez szükségesek.
-    </p>
+    <section class="privacy-section">
+        <h2 data-hu="04. Cookie-k és hozzájárulás"
+            data-en="04. Cookies and Consent">04. Cookie-k és hozzájárulás</h2>
 
-    <h2 data-hu="5. Supabase"
-        data-en="5. Supabase">5. Supabase</h2>
+        <p data-hu="A weboldal a Cookiebot hozzájáruláskezelő szolgáltatást használja. A látogatók elfogadhatják, elutasíthatják vagy személyre szabhatják a nem szükséges sütik használatát. A szükséges sütik a weboldal alapvető működéséhez szükségesek."
+           data-en="The website uses Cookiebot for consent management. Visitors can accept, reject or customise the use of non-essential cookies. Necessary cookies are required for the basic operation of the website.">
+            A weboldal a Cookiebot hozzájáruláskezelő szolgáltatást használja. A látogatók elfogadhatják, elutasíthatják vagy személyre szabhatják a nem szükséges sütik használatát. A szükséges sütik a weboldal alapvető működéséhez szükségesek.
+        </p>
+    </section>
 
-    <p data-hu="A TechCore bizonyos funkcióihoz a Supabase szolgáltatást használja, például felhasználói regisztrációhoz, bejelentkezéshez és PC-konfigurációk mentéséhez. Az ezekhez szükséges adatokat a szolgáltatás a funkciók működtetéséhez kezelheti."
-       data-en="Certain TechCore features use Supabase, for example user registration, login and saving PC configurations. Information necessary for these features may be processed to provide the services.">
-       A TechCore bizonyos funkcióihoz a Supabase szolgáltatást használja, például felhasználói regisztrációhoz, bejelentkezéshez és PC-konfigurációk mentéséhez. Az ezekhez szükséges adatokat a szolgáltatás a funkciók működtetéséhez kezelheti.
-    </p>
+    <section class="privacy-section">
+        <h2 data-hu="05. Supabase"
+            data-en="05. Supabase">05. Supabase</h2>
 
-    <h2 data-hu="6. Adatmegőrzés és adatbiztonság"
-        data-en="6. Data Retention and Security">6. Adatmegőrzés és adatbiztonság</h2>
+        <p data-hu="A TechCore bizonyos funkcióihoz a Supabase szolgáltatást használja, például felhasználói regisztrációhoz, bejelentkezéshez és PC-konfigurációk mentéséhez. Az ezekhez szükséges adatokat a szolgáltatás a funkciók működtetéséhez kezelheti."
+           data-en="Certain TechCore features use Supabase, for example user registration, login and saving PC configurations. Information necessary for these features may be processed to provide the services.">
+            A TechCore bizonyos funkcióihoz a Supabase szolgáltatást használja, például felhasználói regisztrációhoz, bejelentkezéshez és PC-konfigurációk mentéséhez. Az ezekhez szükséges adatokat a szolgáltatás a funkciók működtetéséhez kezelheti.
+        </p>
+    </section>
 
-    <p data-hu="Az adatokat csak a szükséges ideig kezeljük, és megfelelő technikai és szervezési intézkedéseket alkalmazunk azok védelmére."
-       data-en="Data is processed only for as long as necessary, and appropriate technical and organisational measures are used to protect it.">
-       Az adatokat csak a szükséges ideig kezeljük, és megfelelő technikai és szervezési intézkedéseket alkalmazunk azok védelmére.
-    </p>
+    <section class="privacy-section">
+        <h2 data-hu="06. Adatmegőrzés és adatbiztonság"
+            data-en="06. Data Retention and Security">06. Adatmegőrzés és adatbiztonság</h2>
 
-    <h2 data-hu="7. A látogatók jogai"
-        data-en="7. Visitors' Rights">7. A látogatók jogai</h2>
+        <p data-hu="Az adatokat csak a szükséges ideig kezeljük, és megfelelő technikai és szervezési intézkedéseket alkalmazunk azok védelmére."
+           data-en="Data is processed only for as long as necessary, and appropriate technical and organisational measures are used to protect it.">
+            Az adatokat csak a szükséges ideig kezeljük, és megfelelő technikai és szervezési intézkedéseket alkalmazunk azok védelmére.
+        </p>
+    </section>
 
-    <p data-hu="Az alkalmazandó adatvédelmi jogszabályok alapján a látogatók jogosultak lehetnek személyes adataikhoz hozzáférni, azok helyesbítését vagy törlését kérni, az adatkezelés korlátozását kérni, illetve tiltakozni az adatkezelés ellen."
-       data-en="Under applicable data protection laws, visitors may have the right to access, correct or request deletion of their personal data, restrict processing or object to processing.">
-       Az alkalmazandó adatvédelmi jogszabályok alapján a látogatók jogosultak lehetnek személyes adataikhoz hozzáférni, azok helyesbítését vagy törlését kérni, az adatkezelés korlátozását kérni, illetve tiltakozni az adatkezelés ellen.
-    </p>
+    <section class="privacy-section">
+        <h2 data-hu="07. A látogatók jogai"
+            data-en="07. Visitors' Rights">07. A látogatók jogai</h2>
 
-    <h2 data-hu="8. Kapcsolat"
-        data-en="8. Contact">8. Kapcsolat</h2>
+        <p data-hu="Az alkalmazandó adatvédelmi jogszabályok alapján a látogatók jogosultak lehetnek személyes adataikhoz hozzáférni, azok helyesbítését vagy törlését kérni, az adatkezelés korlátozását kérni, illetve tiltakozni az adatkezelés ellen."
+           data-en="Under applicable data protection laws, visitors may have the right to access, correct or request deletion of their personal data, restrict processing or object to processing.">
+            Az alkalmazandó adatvédelmi jogszabályok alapján a látogatók jogosultak lehetnek személyes adataikhoz hozzáférni, azok helyesbítését vagy törlését kérni, az adatkezelés korlátozását kérni, illetve tiltakozni az adatkezelés ellen.
+        </p>
+    </section>
 
-    <p data-hu="Adatvédelmi kérdések esetén írj nekünk: [IDE ÍRD BE A KAPCSOLATI E-MAIL-CÍMET]."
-       data-en="For privacy questions, contact us at: [INSERT CONTACT EMAIL ADDRESS].">
-       Adatvédelmi kérdések esetén írj nekünk: [IDE ÍRD BE A KAPCSOLATI E-MAIL-CÍMET].
-    </p>
+    <section class="privacy-section">
+        <h2 data-hu="08. Kapcsolat"
+            data-en="08. Contact">08. Kapcsolat</h2>
+
+        <p data-hu="Adatvédelmi kérdések esetén írj nekünk: [IDE ÍRD BE A KAPCSOLATI E-MAIL-CÍMET]."
+           data-en="For privacy questions, contact us at: [INSERT CONTACT EMAIL ADDRESS].">
+            Adatvédelmi kérdések esetén írj nekünk: [IDE ÍRD BE A KAPCSOLATI E-MAIL-CÍMET].
+        </p>
+    </section>
 
 </main>
 
