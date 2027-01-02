@@ -51,9 +51,11 @@ function applyLanguage(language) {
                 ? "Milyen SSD-t válassz 2026-ban? | TechCore"
                 : "Which SSD Should You Choose in 2026? | TechCore";
         } else if (isRtxPage) {
-            pageTitle.textContent = language === "hu"
-                ? "NVIDIA GeForce RTX 5070 teszt és bemutató | TechCore"
-                : "NVIDIA GeForce RTX 5070 Review and Overview | TechCore";
+                   pageDescription.content = language === "hu"
+                        ? "NVIDIA GeForce RTX 5070 bemutató: 12 GB GDDR7 memória, Blackwell architektúra, DLSS 4 és ray tracing. Ismerd meg a videókártya főbb tulajdonságait a TechCore-on!"
+                        : "NVIDIA GeForce RTX 5070 overview: 12 GB GDDR7 memory, Blackwell architecture, DLSS 4 and ray tracing. Discover the graphics card's key features with TechCore!";
+}
+            
         } else if (isComparisonPage) {
             pageTitle.textContent = language === "hu"
                 ? "GPU összehasonlító – Videókártyák és FPS tesztek | TechCore"
@@ -94,11 +96,12 @@ function applyLanguage(language) {
             pageDescription.content = language === "hu"
                 ? "Milyen SSD-t válassz 2026-ban? Ismerd meg a SATA, NVMe, PCIe 3.0, 4.0 és 5.0 SSD-k közötti különbségeket, a tárhelyméreteket és a vásárlási szempontokat!"
                 : "Which SSD should you choose in 2026? Learn the differences between SATA, NVMe, PCIe 3.0, 4.0 and 5.0 SSDs, storage capacities and key buying considerations!";
-        } else if (isRtxPage) {
-            pageDescription.content = language === "hu"
-                ? "NVIDIA GeForce RTX 5070 teszt: 12 GB GDDR7 memória, műszaki adatok, DLSS 4, teljesítmény és játékbeli tapasztalatok. Ismerd meg a videókártyát a TechCore-on!"
-                : "NVIDIA GeForce RTX 5070 review: 12 GB GDDR7 memory, specifications, DLSS 4, performance and gaming experience. Discover this graphics card with TechCore!";
-        } else if (isComparisonPage) {
+        } else  if (isRtxPage) {
+                   pageDescription.content = language === "hu"
+                        ? "NVIDIA GeForce RTX 5070 bemutató: 12 GB GDDR7 memória, Blackwell architektúra, DLSS 4 és ray tracing. Ismerd meg a videókártya főbb tulajdonságait a TechCore-on!"
+                        : "NVIDIA GeForce RTX 5070 overview: 12 GB GDDR7 memory, Blackwell architecture, DLSS 4 and ray tracing. Discover the graphics card's key features with TechCore!";
+                }
+           
             pageDescription.content = language === "hu"
                 ? "Hasonlítsd össze az NVIDIA, AMD Radeon és Intel Arc videókártyákat! Nézd meg a specifikációkat, teljesítményt és játékbeli FPS-becsléseket a TechCore-on."
                 : "Compare NVIDIA, AMD Radeon and Intel Arc graphics cards! Explore specifications, performance and estimated in-game FPS results with TechCore.";
